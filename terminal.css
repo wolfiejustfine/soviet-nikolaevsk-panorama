@@ -1,0 +1,106 @@
+#station{box-sizing:border-box;width:min(1390px,96vw);height:min(930px,94dvh);max-width:96vw;max-height:94dvh;border:1px solid #ffffff25;border-radius:20px;box-shadow:0 12px 52px #0005;padding:0;background:#19222a;color:#fff9ed;overflow:hidden}
+#station::backdrop{background:#0e161ee0;backdrop-filter:blur(8px)}
+#station[open]{display:flex;flex-direction:column}
+#station button:focus-visible,#station a:focus-visible,#stCanvas:focus-visible{outline:2px solid #5997c0;outline-offset:-3px}
+#station button{font-weight:550;font-size:13px;justify-content:center;text-align:center;line-height:1.2}
+.stHead,.stModes,.stCopy,#stStrip,#stDetails,#stActions,#stTools{display:flex;align-items:center}
+.stHead{padding:18px 26px;gap:22px;position:relative}
+.stHead>div:first-child{margin-right:auto}
+.stOverline{font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:1.6px;color:#edce9e}
+#stationTitle{font:500 clamp(23px,2.4vw,36px)/1.07 Georgia,serif;letter-spacing:-.4px;margin:5px 0 0}
+.stModes{background:#0e161f;padding:4px;gap:2px;border-radius:11px}
+.stModes button{color:#d5dce1;padding:12px 16px}
+#station #stExit{background:#ffffff10;height:38px;width:38px;font:26px/1 system-ui}
+#station button:hover{background:#ffffff15}
+.stModes button[aria-pressed=true],#station .stModes button[aria-pressed=true]:hover{background:#f7d8a3;color:#36291c}
+#stStage{flex:1;min-height:180px;display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;background:#10171e}
+#stPhotoBox,#stRender{position:relative;overflow:hidden;min-width:0;min-height:0}
+#stPhotoBox{background:#0e1419}
+#stPhoto{position:absolute;display:block;max-width:none;transform-origin:top left;user-select:none;pointer-events:none}
+#stRender{background:radial-gradient(ellipse at 42% 34%,#fffcf2,#e6dcc8 94%)}
+.stTag,.stYearLeft,.stYearRight{position:absolute;left:16px;top:15px;display:block;padding:7px 12px;border-radius:5px;background:#172329dd;font-size:12px;font-weight:580;letter-spacing:.03em;pointer-events:none}
+#stModelLabel{color:#604d3b;background:#fffbefcb}
+#stCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+#stCanvas:active{cursor:grabbing}
+#stTools{position:absolute;right:17px;bottom:15px;background:#fff9eeeb;color:#523d29;border:1px solid #48341d32;border-radius:10px}
+#station #stTools button{height:34px;padding:0 11px;font-size:17px}
+#station #stTools #stReset{font-size:12px}
+#station #stTools button:hover{background:#53351b16}
+#stVeil{position:absolute;inset:0;pointer-events:none}
+#stLine{position:absolute;left:50%;height:100%;width:2px;top:0;background:#fff;box-shadow:0 0 7px #3e342778;transform:translateX(-1px)}
+#stLine span{position:absolute;top:75%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;color:#fff;font-size:22px;background:#22333d;border-radius:50%;box-shadow:0 1px 5px #0003;border:2px solid white}
+.stYearLeft,.stYearRight{font:23px Georgia,serif;left:21px;top:20px}
+.stYearRight{left:auto;right:21px}
+#stScrub{margin:0;opacity:0;cursor:ew-resize;pointer-events:auto;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#stVeil:focus-within #stLine span{outline:3px solid #259fbc}
+.stInfo{padding:17px 26px 19px;background:#202b35}
+#stDetails{flex-wrap:wrap;gap:7px;margin-bottom:12px}
+#station #stDetails button{background:#ffffff0b;border:1px solid #ffffff21;color:#e5e9ec;padding:9px 14px}
+#station #stDetails button[aria-pressed=true]{color:#a7e5df;border-color:#76cfcc8f;background:#65d6d71c}
+.stCopy{gap:20px;justify-content:space-between}
+#stCaption{margin:0;line-height:1.52;color:#dde2e4;max-width:83ch;font-size:14px}
+#stActions{gap:19px;flex-shrink:0;justify-content:space-between}
+#stSource{color:#f3d9b2;text-underline-offset:4px;font-size:13px}
+#stSource::after{content:' ↗'}
+#stMap{background:#f6d29b;color:#35271a;padding:12px 18px}
+#station #stMap:hover{background:#ffe5bd}
+#stStrip{gap:10px;padding:16px 26px}
+#stStrip button{height:66px;display:flex;flex:1;gap:11px;min-width:0;border:1px solid #fff1;background:#ffffff04;padding:6px;justify-content:flex-start;text-align:left;color:#fff}
+#stStrip button[aria-pressed=true]{border-color:#f6d29b;background:#efd7ad15;color:#f6d29b}
+#stStrip img{height:52px;width:40%;object-fit:cover;border-radius:4px}
+#stStrip small{display:block;color:#a8b8c2;font-size:11px;font-weight:400;margin-top:4px}
+#station[data-mode=compare] #stRender,#station[data-mode=hall] #stRender{grid-column:1/-1}
+#station[data-mode=compare] #stStrip,#station[data-mode=hall] #stStrip{display:none}
+#station[data-mode=compare] #stStage{padding:0 2px}
+#station[data-mode=compare] #stTools,#station[data-mode=compare] #stModelLabel{display:none}
+#station[data-mode=compare] #stStage canvas{pointer-events:none}
+#station .stModes button:hover{color:#fff}
+#station .stModes button[aria-pressed=true]{color:#35271a}
+.stationAccess{background:#83dfdd1a;color:#b9eeea;width:100%;padding:11px;font-weight:570;margin:10px 0;text-align:center;justify-content:center}
+#station #stStrip button:hover{border-color:#e0bb81}
+@media(max-width:1020px){
+ #stStrip button{height:auto;flex-direction:column;align-items:stretch}
+ #stStrip img{width:100%;height:48px}
+ #stStrip small{display:none}
+ .stHead{gap:12px}
+ .stModes button{padding:10px}
+ #stActions{gap:11px}
+ #stCaption{font-size:13px}
+}
+@media(max-width:760px){
+ #station{width:100%;height:100dvh;max-height:100dvh;max-width:100%;border:0;border-radius:0;overflow-y:auto}
+ .stHead{padding:12px 14px;gap:10px;display:block}
+ #stationTitle{font-size:22px}
+ #station #stExit{position:absolute;right:14px;top:13px}
+ .stOverline{font-size:9px;letter-spacing:.9px}
+ .stModes{margin-top:11px}
+ #station .stModes button{font-size:12px;flex:1 0 auto;padding:10px 5px}
+ #stStage{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:322px}
+ #station[data-mode=compare] #stStage,#station[data-mode=hall] #stStage{grid-template-rows:1fr;min-height:250px}
+ .stTag{top:6px;left:7px;font-size:10px;padding:4px 7px}
+ #stTools{bottom:4px;right:6px}
+ #station #stTools button{height:28px;padding:0 9px}
+ #station #stTools #stReset{font-size:11px}
+ #stStrip{gap:5px;padding:9px 12px;order:2}
+ #stStrip button{padding:3px;gap:4px}
+ #stStrip img{height:42px}
+ #stStrip span{display:none}
+ .stInfo{order:3;padding:11px 14px max(14px,env(safe-area-inset-bottom))}
+ #stDetails{gap:5px;margin-bottom:8px}
+ #station #stDetails button{font-size:11px;padding:8px}
+ .stCopy{display:block}
+ #stCaption{font-size:12px;line-height:1.43}
+ #stActions{margin-top:11px}
+ #stMap{padding:10px 13px}
+ .stYearLeft,.stYearRight{font-size:19px;top:14px}
+}
+@media(max-height:570px) and (min-width:600px){
+ #station{height:100dvh;max-height:100dvh;overflow-y:auto}
+ .stHead,.stInfo,#stStrip{padding:9px 14px}
+ #stStage{min-height:235px;grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+ #stStrip button{flex-direction:row;height:48px}
+ #stStrip img{height:37px;width:65px}
+ #stStrip span{display:none}
+ .stModes{margin:0}.stHead{display:flex}
+ #station #stExit{position:static}
+}

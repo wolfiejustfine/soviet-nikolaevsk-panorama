@@ -6,6 +6,15 @@
 
 [![Панорама Николаевска-на-Амуре в 1984 году](panorama-preview.jpg)](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/)
 
+## Версия 202 · Озерпах с воды
+
+- [Прогулка по берегу](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#coast/1945) ведёт от мастерских 1941 года до рыбобазы и лесоучастка 1989 года.
+- [Рабочие берега](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#shores/ozerpakh) позволяют сравнить Озерпах на трёх картах и открыть источники по каждому объекту.
+- В [консервном цехе](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#architecture/ozcans@1945) можно сопоставить пуск, наладку и работу завода в путину.
+- У [причала с краном](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#architecture/ozcrane) можно сменить ракурс и проследить за движением катера с кунгасами.
+
+[План развития и материалы исследований](ROADMAP.md)
+
 ## С чего начать
 
 - Передвиньте ползунок внизу экрана или нажмите на год. Кнопка воспроизведения запустит смену лет.

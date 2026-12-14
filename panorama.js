@@ -10,11 +10,11 @@ const palette=[
  ['#433f62','#243955','#7b6f74','#45565a','#806b68','#535567','#e59c89','#fab38b','#61586d'],
  ['#13213c','#07162b','#263047','#182b38','#31394a','#252c39','#596480','#635c59','#292b43']
 ];
-let W,H,F,A,B,S,C,midY,px,ratio,colors,night,winter,twilight,area='city',data=city,selected=null,hit=[],rides=[],dirty=true,fast=false;
+let focusHeight=0,W,H,F,A,B,S,C,midY,px,ratio,colors,night,winter,twilight,area='city',data=city,selected=null,hit=[],rides=[],dirty=true,fast=false;
 const planPicture=new Image();planPicture.onload=()=>dirty=true;planPicture.src='centre-1900.png';
-const valid=(e,y=opts.year)=>(!e.year||e.year<=y)&&(!e.last||e.last>=y)&&(!e.attestedYears||e.attestedYears.includes(y));
+const valid=(e,y=opts.year)=>((e.year??e.visibleFrom??1918)<=y)&&(!e.last||e.last>=y)&&(!e.attestedYears||e.attestedYears.includes(y));
 const here=e=>(e.sheet||'city')===area;
-const allPlaces=[...byId.values()];
+const allPlaces=[...new Set(byId.values())];
 const candidates=new Map(),placed=new Map();
 for(const e of allPlaces){
  if(!e.xy)continue;
@@ -64,6 +64,85 @@ for(const [e,p] of placed){
   if(clear(...q)){placed.set(e,q);break outer}
  }
 }
+// Keep schematic addresses inside their attested blocks, away from surveyed footprints.
+// Only the drawing position can move. Source coordinates and boundaries stay intact.
+function spaceBlockModels(){
+ const inside=([x,z],p)=>{
+  let yes=false;
+  for(let i=0,j=p.length-1;i<p.length;j=i++){
+   const [u,v]=p[i],[r,s]=p[j];
+   if((v>z)!==(s>z)&&x<(r-u)*(z-v)/(s-v)+u)yes=!yes
+  }
+  return yes
+ };
+ const extent=p=>{
+  let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+  for(const [x,z] of p){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,z);b=Math.max(b,z)}
+  return [l,t,r,b]
+ };
+ const fixed=city.footprints.map(extent);
+ for(const [e,q] of placed)if(!e.sheet&&e.p)fixed.push(extent(e.p));
+ for(const [e,q] of placed){
+  if(e.sheet||e.p||!e.landmarkBoundary?.length||!e.searchOnSelection)continue;
+  const border=e.landmarkBoundary,[left,top,right,bottom]=extent(border);
+  const local=fixed.filter(([l,t,r,b])=>l<right&&r>left&&t<bottom&&b>top);
+  const clear=([x,z])=>!local.some(([l,t,r,b])=>x+.46>l&&x-.46<r&&z+.27>t&&z-.27<b)
+    &&box(x,z,.8,.42,.04).every(a=>inside(a,border)&&dry(...a));
+  if(!clear(q)){
+   outer:for(let r=.25;r<=4;r+=.25)for(let i=0;i<24;i++){
+    const point=[q[0]+Math.cos(i*2.4)*r,q[1]+Math.sin(i*2.4)*r];
+    if(clear(point)){placed.set(e,point);break outer}
+   }
+  }
+  fixed.push(extent(box(...placed.get(e),.76,.38,.04)))
+ }
+ // Keep uncertain markers outside the footprints of the new individual models.
+ // Work only within the record's declared search area. Never change its source point.
+ for(const [kind,name,p] of city.roads)if(kind==='pedestrian'&&name.includes('площадь'))fixed.push(extent(p));
+ const landmarks=['culture-hall','95491679','executive','red-hospital','house-613158160'].map(id=>extent(byId.get(id).p));
+ const inWay=([x,z])=>landmarks.some(([l,t,r,b])=>x+.53>l&&x-.53<r&&z+.39>t&&z-.39<b);
+ for(const [e,q] of placed){
+  if(e.sheet||e.p||!e.radius||e.landmarkBoundary||e.landmarkLine||!inWay(q))continue;
+  const near=fixed.filter(([l,t,r,b])=>l<q[0]+5&&r>q[0]-5&&t<q[1]+5&&b>q[1]-5);
+  outer:for(let radius=.32;radius<3.8;radius+=.18)for(let i=0;i<24;i++){
+   const x=q[0]+Math.cos(i*2.4)*radius,z=q[1]+Math.sin(i*2.4)*radius;
+   if(inWay([x,z])||dist(x-e.xy[0],z-e.xy[1])+.45>e.radius)continue;
+   if(near.some(([l,t,r,b])=>x+.51>l&&x-.51<r&&z+.32>t&&z-.32<b))continue;
+   if(!box(x,z,.94,.52).every(p=>dry(...p)))continue;
+   placed.set(e,[x,z]);fixed.push(extent(box(x,z,.8,.42)));break outer
+  }
+ }
+}
+spaceBlockModels();
+// The club sits inside the block between 61 and 65, facing the street.
+// The first bus route is an event at the mill, not a second mill.
+placed.set(byId.get('sailors'),[-35.64,24.13]);
+placed.set(byId.get('first-bus-mill'),placed.get(byId.get('flour')));
+// Consecutive uses of the same building share the same approximate position.
+placed.set(byId.get('nautical-school'),placed.get(byId.get('nautical-college')));
+// Keep all uses of a study on one site, even when the chronicle has
+// separate entries for its construction phases.
+for(const d of yardAlbum)for(const id of [d.id,...d.also||[]])placed.set(byId.get(id),d.point);
+placed.set(byId.get('locality-city-35'),[-23.11,36.76]);
+
+placed.set(byId.get('shipyard-foundry-1962'),[13.8,35.63]);
+placed.set(byId.get('shipyard-tent-workshop'),[8.29,36.73]);
+for(const d of airAlbum)for(const id of [d.id,...d.also||[]])placed.set(byId.get(id),d.point);
+for(const d of riverAlbum)placed.set(byId.get(d.id),d.point);
+placed.set(earlyRiver,earlyRiver.xy);
+const studies=[...portAlbum,...yardAlbum,...airAlbum,...riverAlbum];
+const airportClear=(x,z,h)=>{
+ if(x< -227||x> -130||z< -51||z> -11)return false;
+ const s=fieldAxis(x);
+ if(x> -216&&x< -161&&Math.abs(z-s)<1.9+h)return true;
+ if(x> -187&&x< -170&&z> -36.8&&z< -30.4)return true;
+ return airAlbum.some(d=>nearStudy(d,x,z,h*.7+.09))
+};
+function nearStudy(d,x,z,margin){
+ const [cx,cz]=placed.get(byId.get(d.id)),[w,h,a]=d.site;
+ const ca=Math.cos(a*rad),sa=Math.sin(a*rad);
+ return Math.abs((x-cx)*ca+(z-cz)*sa)<w/2+margin&&Math.abs((z-cz)*ca-(x-cx)*sa)<h/2+margin
+}
 let buildings=[],green=[],streets=[],land=[],forests=[],piers=[],lamps=[],trafficRoads=[];
 function prepare(){
  const random=rng(174),district=area==='district';
@@ -72,6 +151,10 @@ function prepare(){
  const pack=seq=>seq.filter(p=>p?.[0]?.length).map(p=>[p,...bounds(p[0])]);
  land=pack(district?data.land:area==='city'?amurGeography.near.land:[...(data.land||[]).map(r=>[r]),...data.landAreas||[]]);
  forests=pack(district?data.wood:area==='city'?[...amurGeography.near.wood,...airfieldData.wood]:[]);
+ // Puír survey stops at the frame. The district coastline here runs
+ // SE at slope 2/3. Keep the surveyed streets and footprints inland,
+ // allowing for generalisation of the shore at district scale.
+ if(area==='puir')land=pack([[[[-9,-8],[.825,-8],[9,-2.55],[9,8],[-9,8],[-9,-8]]]]);
  if(villageTiles[area]){
   land=pack(villageTiles[area].land);
   forests=pack(villageTiles[area].wood);
@@ -82,22 +165,33 @@ function prepare(){
  const known=new Set(),key=(x,z)=>Math.round(x*6)+':'+Math.round(z*6);
  let num=0;
  for(const e of allPlaces.filter(here)){
+  if(e.areaOnly)continue;
   let p=e.p;
-  if(e.id==='port'||e.id.startsWith('port-19'))continue;
+  if(e.id==='port'||e.id.startsWith('port-19')&&!e.id.endsWith('1942'))continue;
   if(!p){
    const [x,z]=placed.get(e),factory=/цех|рыбобаз|завод|фабрик|склад|гараж/i.test(e.name);
-   p=box(x,z,factory?1.13:.76,factory?.49:.38,.04);
+   const site=albumById.get(e.id)?.site;
+   p=site?box(x,z,site[0],site[1],site[2]*rad):box(x,z,factory?1.13:.76,factory?.49:.38,.04);
   }
-  const b=model(p,++num,e);
+  const b=model(p,e.id==='port-1942'?99142:e===regionalParty?99000:quayRecords.includes(e)?99001+quayRecords.indexOf(e):++num,e);b.style=styleOf(b);attachMiniature(b);housing(b);
   if(e.p)known.add(key(b.x,b.z));
   buildings.push(b);
  }
- for(const p of data.footprints||[]){
+ const sites=studies.filter(d=>here(byId.get(d.id)));
+ for(const p of (area==='city'?[...data.footprints,...airportFootprints]:data.footprints||[])){
   if(p.length<3)continue;
-  const b=model(p,++num);
+  // Suppress the composite modern hospital footprint beneath the protected wings.
+  const oldHospital=area==='city'&&p.some(([x,z])=>Math.abs(x+24.258)<.001&&Math.abs(z-8.119)<.001);
+  if(oldHospital){num++;continue}
+  const b=model(p,++num);b.style=styleOf(b);
+  // Keep the modern context off a staged building while the latter is visible.
+  for(const d of sites)if(d.yard&&nearStudy(d,b.x,b.z,.04)){
+   b.coveredBy=[d.id,...d.also||[]].map(id=>byId.get(id));break
+  }
+  if(area==='city'&&b.x< -130&&b.z< -20&&b.r>3.1)continue;
   if(!known.has(key(b.x,b.z))&&b.r>.105&&b.r<13)buildings.push(b);
  }
- for(const [kind,name,p] of data.roads||[]){
+ for(const [kind,name,p] of (area==='city'?[...data.roads,...airportRoads]:data.roads||[])){
   const [x,z,r]=bounds(p),w=({tertiary:.49,residential:.34,unclassified:.31,service:.17,track:.14})[kind]||.085;
   streets.push({p,w,x,z,r,kind,name});
   if(w<.28)continue;
@@ -107,8 +201,31 @@ function prepare(){
    for(let q=.38;q<l;q+=1.46)lamps.push([u+(a-u)*q/l+(b-v)*.2/l,v+(b-v)*q/l-(a-u)*.2/l]);
   }
  }
- if(area==='city')green=canopy.map(([x,z,h,k],i)=>({x,z,h,k,i,tree:true,r:h}));
+ if(area==='city')checkCircuits();
+ const yards=sites.map(d=>{
+  const [x,z]=placed.get(byId.get(d.id)),[w,h,a]=d.site;
+  const ca=Math.cos(a*rad),sa=Math.sin(a*rad);
+  return (u,v,r)=>Math.abs((u-x)*ca+(v-z)*sa)<w/2+r&&Math.abs((v-z)*ca-(u-x)*sa)<h/2+r
+ });
+ if(area==='city')green=canopy.map(([x,z,h,k],i)=>({x,z,h,k,i,tree:true,r:h,y:landscape.height(x,z)})).filter(({x,z,h})=>{
+  if(airportClear(x,z,h)||yards.some(inside=>inside(x,z,h*.65)))return false;
+  // The sheltered courtyard of the historic hospital is behind the front wing.
+  // Leave a small gap where a crown would penetrate the roof along Lenin Street.
+  return !(x>-24.32&&x<-23.57&&z>6.56&&z<7.74)
+ }).concat(landscape.grove.filter(b=>!airportClear(b.x,b.z,b.h)));
  else for(const {p,w} of streets)if(w>.25)for(const [x,z] of p)if(random()<.7)green.push({x:x-.34,z:z+.27,h:.25+random()*.2,k:1,i:num++,tree:true,r:.35});
+ if(area==='ozerpakh'){
+  const [x,z]=placed.get(byId.get('ozerpakh-housing-1965'));
+  const a=-56*rad;
+  for(const s of [-1,1])for(let n=-2;n<=2;n++){
+   const u=n*.67,v=s*1.52;
+   const xx=x+u*Math.cos(a)-v*Math.sin(a),zz=z+u*Math.sin(a)+v*Math.cos(a);
+   // Keep the symbolic fruit trees within the residential strip.
+   if(xx<3.36||xx>5.99)continue;
+   green.push({x:xx,z:zz,h:.31+random()*.12,k:1,i:num++,tree:true,r:.35,since:1965})
+  }
+ }
+ if(area!=='city'&&yards.length)green=green.filter(({x,z,h})=>!yards.some(inside=>inside(x,z,h*.65)));
 }
 function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,1.7,2400/W);
@@ -116,17 +233,20 @@ function resize(){
  dirty=true;
 }
 function setup(){
- midY=H*(W<=700&&selected&&!$('panel').hidden&&$('panel').dataset.mode==='record'?.382:.5);
+ focusHeight=opt.relief&&area==='city'?landscape.height(cam.x,cam.z)*clamp((50-cam.d)/27,0,1):0;
+ if(riverFocus!==null)focusHeight=riverFocus;
+ midY=H*(W<=700&&!$('panel').hidden&&(selected&&$('panel').dataset.mode==='record'||$('panel').dataset.mode==='coast')?.382:.5);
  A=Math.cos(cam.a*rad);B=Math.sin(cam.a*rad);S=Math.sin(cam.p*rad);C=Math.cos(cam.p*rad);
  F=Math.max(H*1.02,Math.min(H*1.52,W*1.55));px=F/cam.d;
  night=opts.light===3;twilight=opts.light>=2;winter=opts.weather===2;colors=palette[opts.light];
 }
 function project(x,z,y=0){
+ y-=focusHeight;
  const u=x-cam.x,v=z-cam.z,near=-B*u+A*v,k=F/Math.max(cam.d*.07,cam.d-C*near-S*y);
  return [W*.5+k*(A*u+B*v),midY+k*(S*near-C*y),k];
 }
 function unproject(x,y){
- const q=(y-midY)/F,near=cam.d*q/Math.max(.09,S+C*q),side=(x-W*.5)*(cam.d-C*near)/F;
+ const q=(y-midY)/F,h=focusHeight,near=(cam.d*q-h*C+h*S*q)/Math.max(.09,S+C*q),side=(x-W*.5)*(cam.d-C*near+S*h)/F;
  return [cam.x+A*side-B*near,cam.z+B*side+A*near];
 }
 function visible(x,z,r){
@@ -187,12 +307,10 @@ function base(){
  }
  c.fillStyle=gradient(c,0,H,colors[0],colors[1]);c.fillRect(0,0,W,H);
  c.globalAlpha=night?.27:.84;c.fillStyle=pattern('wave');c.fillRect(0,0,W,H);c.globalAlpha=1;
+ if(winter&&area==='city')riverIce();
  const landColor=winter?(night?'#53637a':'#d7dce0'):colors[2];
  if(!land.length){c.fillStyle=landColor;c.fillRect(0,0,W,H)}
  areas(land,landColor,twilight?'#333e50':'#cab38a',clamp(px*.23,1.5,9));
- if(area==='city'&&cam.d>85){
-  for(let i=0;i<contourLayers.length;i+=2)areas(contourLayers[i],'rgba(91,106,82,.12)','rgba(65,75,60,.13)',1.5,i*.28);
- }
  areas(forests,winter?(night?'#29354b':'#9aaea8'):colors[3]);
  if(area==='district'){
   for(const p of amurDistrict.border)line(ground(p),'#fff4d679',1.3);
@@ -204,15 +322,37 @@ function base(){
  if(area==='city'&&cam.x<-50){
   for(const p of airfieldData.gardens)poly(ground(p),twilight?'#37444a':'#9b955c');
   poly(ground(airfieldData.cemetery),twilight?'#263c40':'#708560');
-  line(ground(airfieldData.runway),colors[5],px*1.55);
-  c.setLineDash([8,6]);line(ground(airfieldData.runway),'#ffffffb0',1.5);c.setLineDash([]);
+  airfieldSurface();
  }
- for(const p of data.streams||[])line(ground(p),colors[0],px*.12);
- if((area==='city'&&opts.year>=1923)||area!=='city')for(const p of piers)poly(ground(p),colors[4],colors[5],1.2);
+ // The mapped channel continues downstream through the water polygon.
+ // Only draw river centre lines where they actually cross dry terrain.
+ if(data.streams?.length){
+  c.save();
+  if(area==='city'){
+   c.beginPath();
+   for(const [shape,x,z,r] of land)if(dist(x-cam.x,z-cam.z)<=r*.6+cam.d*4)
+    for(const ring of shape)if(ring.length>2)path(c,ground(ring));
+   c.clip('evenodd')
+  }
+  for(const p of data.streams)line(ground(p),winter?(night?'#38495d':'#a6becb'):colors[0],px*.12);
+  c.restore()
+ }
+ if(area==='city'){
+  // Cover the shoreline stroke at the river mouth, leaving a continuous inlet.
+  if(visible(-128.389,-.503,.1)){
+   const [x,y,k]=project(-128.389,-.503);
+   ellipse(c,x,y,k*.059,k*.059*S,winter?(night?'#38495d':'#a6becb'):colors[0])
+  }
+  kamoraBank()
+ }
+ if((area==='city'&&opts.year>=1923)||area!=='city')for(const p of piers){
+  if(area==='city'&&opts.year===1942&&opts.approx&&opts.buildings&&dist(p[0][0]+23.14,p[0][1]-37.58)<1.9)continue;
+  poly(ground(p),colors[4],colors[5],1.2)
+ }
  for(const s of streets)s.q=visible(s.x,s.z,s.r)?ground(s.p):null;
  c.lineJoin=c.lineCap='round';
- for(let pass=0;pass<2;pass++)for(const {q,w,kind} of streets){
-  if(!q||fast&&w<.12)continue;
+ for(let pass=0;pass<2;pass++)for(const {q,w,kind,p:streetPath} of streets){
+  if(!q||fast&&w<.12||area==='city'&&opts.year<1941&&q.length&&pavedAirportRoads.has(streetPath))continue;
   const scale=clamp(q[q.length>>1][2],.4,px*3);
   if(!pass)line(q,twilight?'#605869':winter?'#edece8':'#d8c6a9',Math.max(.55,(w+.126)*scale));
   else{
@@ -246,8 +386,26 @@ const roofs=['#a36d50','#bd7860','#976e5e','#bea48c','#978780','#916b59','#7e848
 function shadow(b){
  const {x,z,h,tree}=b,k=project(x,z)[2],m=opts.light===0?1.06:2.55;
  if(tree){
-  const [u,v]=project(x+h*m*.25,z+h*m*.055);
+  const [u,v]=project(x+h*m*.25,z+h*m*.055,opt.relief?b.y||0:0);
   ellipse(c,u,v,k*h*.63,k*h*S*.46,'#17203245');return;
+ }
+ // Project each solid onto the ground. Use a single winding and fill once so
+ // the roofs, silo tops and galleries do not cast overlapping black marks.
+ if(b.parts&&b.ref?.site&&(cam.d<19||b.ref.airport&&cam.d<50)){
+  c.beginPath();
+  for(const f of activeParts(b)){
+   if(f.detail)continue;
+   const pts=f.p.map(([x,y,z])=>project(x+y*m,z+y*m*.22));
+   let winding=0;
+   for(let i=0;i<pts.length;i++){
+    const [u,v]=pts[i],[x,z]=pts[(i+1)%pts.length];winding+=u*z-v*x
+   }
+   if(winding<0)pts.reverse();
+   c.moveTo(pts[0][0],pts[0][1]);
+   for(let j=1;j<pts.length;j++)c.lineTo(pts[j][0],pts[j][1]);
+   c.closePath()
+  }
+  c.fillStyle=opts.weather?'#18273730':'#19223c4f';c.fill();return
  }
  const foot=ground(b.p),end=b.p.map(([x,z])=>project(x+h*m,z+h*m*.22));
  // The convex envelope of the two projections avoids cancellation for opposite wall windings.
@@ -268,11 +426,13 @@ function shadow(b){
  line([...foot,foot[0]],'#17223742',clamp(k*.145,1,7));
 }
 function building(b){
+ if(b.parts){mapMiniature(b);return}
  const {x,z,r,h,p,id,levels,tone,e}=b;
  const roof=ground(p,h),floor=ground(p),mid=project(x,z,h),k=mid[2],size=k*r;
  const detail=(!fast||size>32||twilight)&&size>8,lit=e&&selected===e;
  let wallLight=night?'#33374b':twilight?'#ad8075':opts.light===0?'#ead9be':['#e6b38b','#f2ca99','#ffe1b7','#ecbf9a'][id%4],
  wallDark=night?'#202737':twilight?'#504966':['#827477','#927f77','#908787','#92817c'][id%4];
+ if(!twilight){wallLight=houseColor(b);wallDark=b.style==='timber'?'#73665b':b.style==='mill'?'#876655':wallDark}
  if(lit){wallLight='#f9cc77';wallDark='#b8733d'}
  const cap=lit?'#ffcd70':winter?(night?'#7286a5':'#f6f7ee'):night?'#293147':twilight?'#725a63':b.type==='flat'&&levels>=3?'#c5b5a3':roofs[id%roofs.length];
  let sign=0;
@@ -292,6 +452,7 @@ function building(b){
   for(let f=0;f<rows;f++){
    const h1=(f+.28)/rows,h2=(f+.68)/rows;
    const point=(m,n)=>[(ax+(bx-ax)*m)*(1-n)+(cx+(ex-cx)*m)*n,(ay+(by-ay)*m)*(1-n)+(cy+(ey-cy)*m)*n];
+   if(f===0)detailedFacade(b,i,width,rows,count,point);
    if(width>30&&rows>=2)line([point(0,(f+1)/rows),point(1,(f+1)/rows)],'#29263a39',.7);
    for(let q=0;q<count;q+=step){
     const t=(q+.5)/count,w=.23/count;
@@ -301,6 +462,8 @@ function building(b){
     else poly([point(t-w,h1),point(t+w,h1),point(t+w,h2),point(t-w,h2)],fill,'#f8e6d542',.45);
    }
   }
+  if(b.fronts?.[i]&&width>42&&(!fast||width>106))
+   paintMiniature(c,b.fronts[i],([x,h,z])=>project(x,z,h),W,H,1,opts.light,lit,1);
  }
  poly(roof,cap,lit?'#ffedb5':'#372a334b',lit?1.8:.65);
  if(b.type==='gable'&&size>5){
@@ -321,12 +484,13 @@ function building(b){
    }
   }
  }
+ if(detail&&size>23)ridgeChimney(b);
  if(lit||e&&e.year===opts.year&&opts.mark)line([...roof,roof[0]],'#ffe098',2);
  hit.push({x:mid[0],y:mid[1],b,p:roof,f:floor});
 }
 const sprites=new Map();
 function tree(b){
- const [x,y,k]=project(b.x,b.z),h=b.h*k*(.93+.3*C),w=h*(b.k>2?.58:.76);
+ const [x,y,k]=project(b.x,b.z,opt.relief?b.y||0:0),h=b.h*k*(.93+.3*C),w=h*(b.k>2?.58:.76);
  if(h<1.6)return;
  const key=[b.k,b.i%5,opts.light,winter].join();
  if(!sprites.has(key)){
@@ -353,8 +517,10 @@ function tree(b){
 }
 function cranes(){
  if(area!=='city'||opts.year<1923||!opts.buildings)return;
- for(const [x,z,dx,dz] of [[-23.8,37,-1.45,.84],[-20,43,-1.65,.3],[-37.8,32.6,-.6,1.52],[-49.7,33.6,.27,1.48]]){
+ for(const [x,z,dx,dz] of [[-23.8,37,-1.45,.84],[-20,43,-1.65,.3],[-38.15,32.57,-.6,1.52],[-49.7,33.6,.27,1.48]]){
   if(!visible(x,z,4))continue;
+  // Do not overlay a generic crane on the five 1942 decks.
+  if(x===-23.8&&opts.year===1942&&opts.approx)continue;
   poly(ground(box(x,z,.97,.85)),colors[5],colors[4],1);
   const t=(a,h,r=0)=>project(x+a*dx+dz*r,z+a*dz-dx*r,h),k=t(0,0)[2],ink=night?'#161c2e':'#56484a',orange=night?'#ac7556':'#ce773a';
   const rod=(a,b,color,width)=>line([a,b],color,Math.max(.7,k*width));
@@ -377,28 +543,51 @@ function tagAt(x,y,name,main=false){
  c.font=(main?'600 13':'12')+'px system-ui';c.textAlign='center';c.lineJoin='round';
  c.strokeStyle='#151a23a3';c.lineWidth=3.1;c.strokeText(name,x,y);c.fillStyle=main?'#ffe9b8':'#fff';c.fillText(name,x,y);
 }
+function drawSearchArea(){
+ if(!selected||!here(selected)||selected.p)return;
+ const e=selected,[x,z]=placed.get(e),site=albumById.get(e.id)?.site;
+ const polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
+ c.setLineDash([6,5]);
+ if(site&&(cam.d<14||albumById.get(e.id)?.yard&&cam.d<29)){
+  const p=box(x,z,site[0]+.09,site[1]+.09,site[2]*rad);
+  c.setLineDash([4,5]);line(ground([...p,p[0]]),'#fff2c3',1.65)
+ }else if(polyline)line(ground(polyline),'#ffdf97',2.4);
+ else{
+  const r=e.radius||1.4;
+  line(Array.from({length:81},(_,i)=>project(e.xy[0]+Math.cos(i*PI/40)*r,e.xy[1]+Math.sin(i*PI/40)*r)),'#ffe3a2',2);
+ }
+ c.setLineDash([])
+}
 function signage(){
  const rects=[];
- function place(x,z,h,name,e,focus=false){
-  const [u,v]=project(x,z,h),y=v-12,w=name.length*6.7+12;
+ function place(x,z,h,name,e,focus=false,ceiling=Infinity){
+  const [u,v0]=project(x,z,h),v=Math.min(v0,ceiling),y=v-12,w=name.length*6.7+12;
   if(u<w/2||u>W-w/2||y<20||y>H-30||!focus&&(u<350&&y<(W<701?146:116)||y<78&&u>W-380||y>H-250&&u<300||rects.some(([x0,y0,r])=>Math.abs(u-x0)<(r+w)*.5&&Math.abs(y0-y)<29)))return;
   rects.push([u,y,w]);tagAt(u,y,name,focus);
   ellipse(c,u,v,focus?4:2.6,focus?4:2.6,focus?'#ffbe72':'#fff');
   hit.push({x:u,y,w,e});
  }
+ if(riverFocus!==null)return;
+ if(area==='city'&&opts.labels&&opts.approx&&opts.year>=1941&&cam.d>26&&selected?.id!=='airport-1941')
+  place(-188.5,-41.04,.04,'Сергеевка · аэродром',byId.get('airport-1941'));
  if(selected&&here(selected)){
   const [x,z]=placed.get(selected);
-  if(!selected.p){
-   const e=selected,polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
-   c.setLineDash([6,5]);
-   if(polyline)line(ground(polyline),'#ffdf97',2.4);
-   else{
-    const r=e.radius||1.4;
-    line(Array.from({length:81},(_,i)=>project(e.xy[0]+Math.cos(i*PI/40)*r,e.xy[1]+Math.sin(i*PI/40)*r)),'#ffe3a2',2);
-   }
-   c.setLineDash([]);
-  }
-  place(x,z,.35+(selected.levels||1)*.15,(selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
+  const b=buildings.find(b=>b.e===selected&&b.parts);
+  const anchor=b?b.h+.1:.35+(selected.levels||1)*.15;
+  if(b?.ref?.site&&(cam.d<14||b.ref.yard&&cam.d<29)){
+   // Anchor to the actual high point instead of the centre of a long factory.
+   const [u,h,v]=b.highPoint;
+   const top=b.phases?.findLast(stage=>stage.year<=opts.year)?.maxHeight||h;
+   if(b.ref.yard){
+    // Use the top of the projected silhouette, including raised crane arms.
+    let ceiling=Infinity;
+    for(const f of activeParts(b))if(!f.detail)for(const [x,y,z] of f.p)ceiling=Math.min(ceiling,project(x,z,y)[1]-10);
+    if(b.ref.key==='landing'){
+     const x=b.x-.29,z=b.z+.11;
+     place(x,z,.17,'Гидроаэропорт',selected,true)
+    }else place(b.x,b.z,0,selected.mapLabel||b.ref.title,selected,true,ceiling)
+   }else place(u,v,top+.07,selected.mapLabel||selected.name,selected,true)
+  }else place(x,z,anchor,(selected.namesByYear?.[opts.year]||selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
  }
  if(area==='district'){
   for(const t of [...riverPlaces].sort((a,b)=>Number(b.id==='city')-Number(a.id==='city'))){
@@ -408,26 +597,78 @@ function signage(){
    if(opts.labels||t.id==='city')place(x,z,0,t.name,t,t.id==='city')
   }
  }else if(opts.labels){
-  if(area==='city'&&opts.year>=1923&&selected!==port)place(...city.pier,1.6,'Морской порт',port);
+  if(area==='city'&&opts.year>=1923&&selected?.archive!=='portArchive')place(...city.pier,1.6,'Морской порт',portEventForYear(opts.year));
   for(const b of buildings){
-   if(!opts.buildings||!b.e||b.e===selected||!b.e.year||!valid(b.e)||b.e.registryAddress&&!b.e.archive||!b.e.p&&!b.e.archive||b.e.id.startsWith('port'))continue;
+   if((b.ref?.airport||b.ref?.hydro)&&b.e!==selected&&opts.buildings&&visibleRecord(b)){
+    if(cam.d<48||!b.ref.number){
+     const compact=W<700&&b.ref.number;
+     const rise=compact&&['6','1'].includes(b.ref.number)?1.21:.16;
+     place(b.x,b.z,b.h+rise,b.ref.number?'№ '+b.ref.number+(compact?'':' · '+b.ref.year):b.e.mapLabel,b.e)
+    }
+    continue
+   }
+   if(!opts.buildings||!b.e||!visibleRecord(b)||b.e===selected||!(b.e.year||b.e.visibleFrom)||!valid(b.e)||b.e.registryAddress&&!b.e.archive||!b.e.p&&!b.e.archive&&!b.ref?.site||b.e.id.startsWith('port')&&!b.ref?.yard)continue;
    if(!opts.approx&&b.approx)continue;
-   const name=b.e===mobil?'Завод «Мобиль»':b.e.name.split(' · ')[0].split(' (')[0];if(name.length<32&&!/Николаевск-на-Амуре|портовиков|Переезд|будущий|^Мыс/.test(name)&&!/улица|, \d|номер|советская/i.test(name))place(b.x,b.z,b.h+.22,name,b.e);
+   if(b.ref?.fishery){
+    const label=b.ref.short;
+    if(label&&cam.d<50)place(b.x,b.z,b.h+.16,label,b.e);
+    continue
+   }
+   const name=b.e===mobil?'Завод «Мобиль»':(b.e.namesByYear?.[opts.year]||b.e.name).split(' · ')[0].split(' (')[0];if(name.length<32&&!/Николаевск-на-Амуре|портовиков|Переезд|будущий|^Мыс/.test(name)&&!/улица|, \d|номер|советская/i.test(name))place(b.x,b.z,b.h+.22,name,b.e);
   }
  }
 }
+function visibleRecord(b){
+ if(b.ref?.key==='f13'&&riverFocus!==null)return false;
+ if(!riverSeasonMatches(b.e))return false;
+ if(!b.e)return opts.context&&!(opts.approx&&b.coveredBy?.some(e=>valid(e)));
+ if(b.ref?.key==='mill'&&b.e!==(selected?.id==='first-bus-mill'&&valid(selected)?selected:byId.get('flour')))return false;
+ if(b.ref?.key==='rdk')return b.e===(albumById.get(selected?.id)?.key==='rdk'&&valid(selected)?selected:byId.get('culture-hall'))&&valid(b.e);
+ if(pairYear&&!b.e.year)return false;
+ return b.e===selected||valid(b.e)&&(!b.approx||opts.approx&&!!(b.e.year||b.e.visibleFrom))
+}
 function render(low=false){
  setup();fast=low;hit=[];base();
- let draw=[];
- if(opts.buildings)for(const b of buildings){
-  if(b.e?(!valid(b.e)&&selected!==b.e||b.approx&&!opts.approx&&selected!==b.e||b.approx&&!b.e.year&&selected!==b.e):!opts.context)continue;
-  if(visible(b.x,b.z,b.r+b.h))draw.push(b)
+ const useGPU=area==='city'&&!pairYear&&townEngine.ready();
+ if(!useGPU)landscape.fallback(low);
+ const draw=opts.buildings?buildings.filter(b=>visibleRecord(b)&&visible(b.x,b.z,b.r+b.h)):[];
+ if(opts.trees&&(!useGPU||(!low||cam.d<22)&&!night))for(const b of green){
+  if(b.since&&opts.year<b.since)continue;
+  if((low&&cam.d>22||b.forest&&cam.d>150)&&b.i%3)continue;
+  if(Math.abs(b.x-cam.x)>cam.d*3.4||Math.abs(b.z-cam.z)>cam.d*3.4)continue;
+  if(visible(b.x,b.z,b.h+(opt.relief?b.y||0:0)))draw.push(b)
  }
- if(opts.trees)for(const b of green)if((!low||b.i%3===0)&&visible(b.x,b.z,b.h))draw.push(b);
- if(!night&&area!=='district')for(const b of draw)if(!low||!b.tree)shadow(b);
+ if(!night&&area!=='district')for(const b of draw)if(!low||cam.d<22||!b.tree)shadow(b);
+ // A dashed footprint marks a provisional location even without a selection.
+ if(area!=='city'&&area!=='district'&&cam.d<36&&opts.approx){
+  c.save();c.setLineDash([4.3,4.6]);
+  for(const b of draw)if(b.ref?.fishery&&b.approx&&b.e!==selected){
+   const [w,d,a]=b.ref.site;
+   const p=box(b.x,b.z,w+.095,d+.095,a*rad);
+   const outline=ground([...p,p[0]]);
+   line(outline,'#664c30a0',2.24);
+   line(outline,'#fff6d8dd',1.12)
+  }
+  c.restore()
+ }
+ drawSearchArea();
  draw.sort((a,b)=>A*(a.z-b.z)-B*(a.x-b.x));
- for(const b of draw)if(b.tree)tree(b);else building(b);
- cranes();
+ if(useGPU&&townEngine.paint()){
+  for(const b of draw)if(!b.tree){
+   const mid=project(b.x,b.z,b.h);
+   hit.push({x:mid[0],y:mid[1],b,p:ground(b.p,b.h),f:ground(b.p)})
+  }
+ }else{
+  if(useGPU){render(low);return}
+  for(const b of draw)if(b.tree)tree(b);else building(b)
+ }
+ indexRoofs();
+ if(!pairYear){
+  quayside();
+  if(A>0)cranes();
+  if(!winter)harborDetails();
+  if(A<=0)cranes()
+ }
  c.fillStyle=gradient(c,0,H*.69,night?'#36476367':opts.weather===1?'#adb6bfaa':winter?'#f5f6f8c7':opts.light===1?'#ffdbb65a':opts.light===0?'#dfedf580':'#a290ab78','#ebd9ce00');
  c.fillRect(0,0,W,H);
  if(!low){c.fillStyle=pattern('grain');c.fillRect(0,0,W,H)}
@@ -442,11 +683,26 @@ function route(name,since,points,speed,offset,kind){
  const lengths=[0];
  for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+dist(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
  const len=lengths.at(-1);
- return {name,since,kind,at(t){
-  const u=(t*speed+offset*len)%(len*2),back=u>len,d=back?2*len-u:u;
+ const sample=d=>{
   let i=1;while(lengths[i]<d&&i<lengths.length-1)i++;
-  const [x,z]=points[i-1],[a,b]=points[i],q=(d-lengths[i-1])/(lengths[i]-lengths[i-1]);
-  return [x+(a-x)*q,z+(b-z)*q,Math.atan2(b-z,a-x)+(back?PI:0)];
+  const [x,z]=points[i-1],[a,b]=points[i],q=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);
+  return [x+(a-x)*q,z+(b-z)*q];
+ };
+ const turn=kind==='om'?8:kind==='air'?0:4,leg=len/speed,period=leg+turn;
+ return {name,since,kind,at(t){
+  const u=(t+offset*period)%(2*period),back=u>=period,local=u%period;
+  let d=Math.min(leg,local)*speed;
+  if(turn){
+   const ramp=Math.min(3,leg*.15),edge=Math.min(local,leg-local);
+   if(edge<ramp){
+    const q=clamp(edge/ramp,0,1),delta=ramp*speed*q*q*(2-q);
+    d=local<leg*.5?delta:len-delta;
+   }
+  }
+  if(back)d=len-d;
+  const [x,z]=sample(d),[a,b]=sample(Math.max(0,d-.8)),[f,g]=sample(Math.min(len,d+.8));
+  const q=turn?clamp((local-leg)/turn*1.6-.3,0,1):0;
+  return [x,z,Math.atan2(g-b,f-a)+(back?PI:0)+PI*q*q*(3-2*q)];
  }};
 }
 const crossRoute=historicalRoutes.find(r=>r.kind==='water'&&r.towns.includes('podgornoe'));
@@ -471,18 +727,8 @@ function vessel(r,t){
   part(airframe,white,dark);part([[-1,0],[-1,0,.32],[-.88,0,.28],[-.6,0]],'#ad4833',dark);
   for(const s of [-1,1])line([pt(.3,s*.54),pt(-.23,s*.54)],dark,k*.1,g);
  }else{
-  const rear=r.kind==='fast'?4.5:2.38;
-  for(let i=0;i<6;i++)for(const side of [-1,1]){
-   const ripple=.05*Math.sin(t*5+i);
-   line([pt(.68,.08*side),pt(-.68,side*(.21+i*.02)),pt(-rear+i*.12,(.35+i*.066+ripple)*side)],'#f4ffff48',.98,g);
-  }
-  part([[-.85,-.16],[.52,-.17],[.96,0],[.52,.17],[-.85,.16]],dark,dark);
-  part([[-.81,-.165,.09],[.54,-.17,.09],[.95,0,.11],[.54,.17,.09],[-.81,.165,.09]],white,dark);
-  for(const side of [-1,1])part([[-.61,.12*side,.09],[.48,.12*side,.09],[.44,.12*side,.25],[-.61,.12*side,.25]],dark);
-  part([[-.61,-.13,.26],[.43,-.13,.26],[.5,.13,.26],[-.61,.13,.26]],white);
-  part([[.16,-.1,.37],[.39,-.1,.37],[.39,.1,.37],[.16,.1,.37]],white,dark);
-  line([pt(-.27,0,.26),pt(-.27,0,.49)],'#ba4934',Math.max(1.6,k*.11),g);
-  line([pt(.29,0,.35),pt(.29,0,.64)],dark,.9,g);
+  const [lastX,lastZ]=r.at(t+.12);
+  drawShip(g,r.kind,x,z,a,scale,t,dist(lastX-x,lastZ-z)<.017)
  }
  rides.push({x:u,y:v,r});
  if(twilight){glow(g,u,v,10,'#ffc460cc');ellipse(g,u,v,1.7,1,'#ffecb3')}
@@ -491,7 +737,7 @@ const drops=Array.from({length:630},(_,i)=>[Math.random(),Math.random(),Math.ran
 function animate(t){
  g.clearRect(0,0,W,H);rides=[];
  if(area==='city'){
-  if(twilight&&opts.water&&opts.year>=1923){
+  if(!winter&&twilight&&opts.water&&opts.year>=1923){
    for(const [x,z] of [[-23.8,37],[-20,43],[-37.8,32.6],[-49.7,33.6],[-31,31.8],[-44,32]]){
     const [u,v,k]=project(x,z,.1);
     glow(g,u,v,k*.53,'#ffb45595');
@@ -504,17 +750,13 @@ function animate(t){
     }
    }
   }
-  if(opts.water)for(let i=0;i<340;i++){
-   const [q,p,r]=drops[i],x=-62+q*80,z=34+p*27;
-   if(z<39&&x>-32||z<52&&x>-21||x>-19||z>47&&x<-30||dry(x,z))continue;
-   const [u,v,k]=project(x,z+.04*Math.sin(t*1.6+i));
-   if(u<0||u>W||v<0||v>H)continue;
-   const a=.48*(.5+.5*Math.sin(i+3*t))**2;
-   g.fillStyle='rgba('+(twilight?'255,187,94':'247,254,233')+','+a+')';g.fillRect(u,v,clamp(k*r*.32,.5,13),.8)
-  }
-  if(opts.traffic)for(const r of fleet)if(opts.year>=r.since)vessel(r,t);
+  if(opts.traffic&&opts.approx&&opts.year>=1948&&cam.x< -90)airfieldFlight(t);
+  if(!winter){amurLight(t);kamoraLight(t)}
+  riverMotion(t);
+  streetMotion(t);
+  if(opts.traffic)for(const r of fleet)if((!winter||r.kind==='air')&&opts.year>=r.since)vessel(r,t);
  }
- if(opts.traffic&&area!=='district'&&opts.year>=1926&&px>4){
+ if(opts.traffic&&area!=='district'&&area!=='city'&&opts.year>=1926&&px>4){
   for(const [x,z,a,b,q,len] of trafficRoads){
    if(q>.38||!visible(x,z,len))continue;
    let pos=(t*.33/len+q*8)%2;

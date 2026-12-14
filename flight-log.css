@@ -1,0 +1,95 @@
+#airLog{width:min(1190px,95vw);max-width:95vw;max-height:93dvh;height:min(800px,93dvh);margin:auto;padding:0;overflow:hidden;background:#16222b;color:#f8f6ef;border:1px solid #ffffff30;border-radius:20px;box-shadow:0 12px 64px #0e162a77}
+#airLog[open]{display:flex;flex-direction:column}
+#airLog::backdrop{background:#0b1520db;backdrop-filter:blur(8px)}
+.logTop,#logYears,.logFoot,.logGo,.logAngles{display:flex;align-items:center}
+.logTop,.logFoot{justify-content:space-between}
+.logTop{padding:21px 29px 18px}
+.logTop h2,#logStory h3{font:normal clamp(27px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-.4px;margin:6px 0 0}
+.logKicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:#f7d8a4}
+#logClose{background:#ffffff0b;font:26px/1 system-ui;width:40px;height:40px}
+#logYears{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;background:#0d1922}
+#airLog .logYear{text-align:left;align-items:flex-start;justify-content:center;flex-direction:column;padding:13px 10px 15px 26px;color:#acbdc8;border-radius:0;gap:4px;box-shadow:inset 1px 0 #ffffff10}
+#logYears strong{font:normal 21px Georgia,serif;color:#fff4dc}
+#logYears span{font-size:14px}
+#airLog .logYear[aria-pressed=true]{background:#2b404c;box-shadow:inset 0 -3px #f4cd94;color:#ffdea9}
+#airLog .logYear[aria-pressed=true] strong{color:inherit}
+.logSpread{flex:1;min-height:0;display:grid;grid-template-columns:1.28fr 1fr}
+#logArt{min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#faf6e9 8%,#dde3d8 90%)}
+#logCanvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#logArt[data-view=model] #logCanvas{height:calc(100% - 65px);top:22px;cursor:grab;touch-action:none}
+#logArt[data-view=model] #logCanvas:active{cursor:grabbing}
+.logFoot,.logAngles,.mapTag{position:absolute;z-index:1}
+.logFoot{bottom:0;padding:14px 20px;width:100%;gap:8px;font-size:14px;color:#294656;font-weight:600;letter-spacing:.04em}
+.logFoot button,.logAngles button{padding:10px 15px;border-radius:7px;background:#22495812;color:#213e4b;font-size:14px;font-weight:580}
+.logFoot button{color:#fff;background:#214756}
+.logAngles{top:16px;left:18px;gap:4px}
+#logArt[data-view=map] .logFoot{background:#132533e6;color:#fffcf4;letter-spacing:0;font-weight:500}
+#logArt[data-view=map] .logFoot button{background:#c9ebea;color:#18323f;white-space:nowrap}
+.mapTag{background:#193542d9;padding:5px 10px;top:10px;left:12px;border-radius:5px;font-size:12px}
+#logStory{padding:clamp(20px,2vw,34px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6e828c transparent;font-size:16px;line-height:1.55;overscroll-behavior:contain}
+#logStory h3{font-size:clamp(26px,2.2vw,32px)}
+#logStory p{margin:12px 0 18px;color:#e9eef0}
+.logGo{gap:7px;flex-wrap:wrap}
+.logGo button,.logGo a{font-size:14px;min-height:40px;padding:10px 15px;font-weight:600;background:#ffffff0c;border-radius:9px;color:#cbe9eb}
+.logGo .logAction:first-child{background:#f6d29b;color:#2c251b}
+#logStory dl{margin:23px 0 16px}
+#logStory dt{font-size:15px;position:relative;color:#a6e2de;padding-left:22px;font-weight:620}
+#logStory dt:before{content:'';position:absolute;top:.52em;left:0;width:8px;height:8px;border-radius:50%;background:#a6e2de}
+#logStory dd{margin:0 0 0 3px;padding:3px 0 15px 18px;color:#e4e9ec}
+#logStory dd:not(:last-child){border-left:1px solid #acdcd54f}
+#logStory dd:last-child{padding-bottom:0}
+#logStory aside{font-size:14px;border-left:3px solid #f6d29b;padding:10px 15px;background:#f6d29b0b;color:#efd9be}
+#logStory summary{font-weight:550;cursor:pointer;padding:15px 0 7px;color:#e7e9ed;font-size:15px}
+#logStory details a{display:block;font-size:14px;color:#c8e8ec;padding:7px 0}
+#logArt[data-view=press]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:20px;background:repeating-linear-gradient(90deg,transparent 0 28px,#eee5 29px),linear-gradient(130deg,#d9e3da,#8ca7a7)}
+.newsLink{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;height:82%;color:#142835;font-weight:580}
+.newsLink svg{width:100%;height:calc(100% - 40px);font-family:Georgia,serif;fill:#332d27;filter:drop-shadow(3px 7px 8px #2c302f44)}
+.newsLink span{padding:7px 16px;border-radius:6px;background:#1a3b46;color:#fff}
+#logArt[data-view=press] small{font-size:14px;color:#10242f;text-align:center}
+#airLog button:hover{filter:brightness(1.09);box-shadow:inset 0 0 0 1px #abc3c699}
+#airLog :focus-visible{outline:2px solid #dd935a;outline-offset:-3px}
+#skyControl{display:none}
+#ride.inFlight #skyControl{display:flex;align-items:center;gap:7px}
+#skyControl button{height:35px;font-size:14px;padding:6px 10px;background:#ffffff0e}
+#ride.inFlight #skyCam{min-width:78px;color:#abebed}
+#ride.inFlight #skyPause{color:var(--accent)}
+#skyPhase{accent-color:#f6d29b;width:136px;cursor:ew-resize;height:30px}
+#ride.inFlight span{display:inline-block;width:234px;font-size:14px}
+#ride.inFlight{padding:7px 8px 7px 16px;gap:6px}
+.riverChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){
+ #logYears span{font-size:13px}
+ #airLog .logYear{padding:12px 8px 12px 13px}
+ .logSpread{grid-template-columns:1fr 1.1fr}
+ #ride.inFlight #skyPhase{width:94px}
+ #ride.inFlight{bottom:85px}
+}
+@media(max-width:740px){
+ #airLog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;overflow-y:auto;border:0;border-radius:0}
+ .logTop{padding:13px 15px 12px}
+ .logTop h2{font-size:24px}
+ .logTop .logKicker{font-size:10px}
+ #logYears{flex-shrink:0;position:sticky;top:0;z-index:3;grid-template-columns:1fr 1.24fr 1fr 1.24fr 1fr}
+ #airLog .logYear{align-items:center;padding:11px 1px}
+ #logYears strong{font:600 clamp(13px,3.8vw,16px)/1.4 system-ui}
+ #logYears span{display:none}
+ .logSpread{flex:auto;display:flex;flex-direction:column;min-height:auto}
+ #logArt{height:clamp(252px,35dvh,355px);flex:none}
+ #logStory{padding:20px 19px 28px;overflow:visible}
+ .logFoot{font-size:13px;letter-spacing:0;padding:9px 13px}
+ .logAngles{top:10px;left:10px}
+ .logAngles button,.logFoot button{font-size:13px;padding:8px 12px}
+ #logArt[data-view=press]{height:clamp(260px,37dvh,363px);padding:11px;gap:7px}
+ #logArt[data-view=press] small{font-size:13px}
+ .newsLink{gap:4px;font-size:13px}
+ #ride.inFlight{display:grid;grid-template-columns:1fr auto;width:min(370px,95vw);padding:4px 9px 10px 14px;gap:0;bottom:80px;z-index:3}
+ #ride.inFlight #skyControl{grid-row:2;grid-column:1/3;gap:5px;min-width:0}
+ #ride.inFlight #exitRide{grid-area:1 / 2}
+ #ride.inFlight #skyPhase{min-width:42px;width:auto;flex:1}
+ #skyControl button{padding:6px 8px;font-size:13px}
+ body:has(#ride.inFlight) #zoom{display:none}
+}
+@media(max-height:500px){
+ #ride.inFlight{bottom:7px}
+ body:has(#ride.inFlight) #bar{display:none}
+}

@@ -3,18 +3,80 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Советский Николаевск · Город на Амуре</title>
 <meta name="description" content="Интерактивная панорама Николаевска-на-Амуре и района. Летопись города, здания и транспорт с 1918 по 1991 год.">
-<link rel="stylesheet" href="panorama.css">
+<link rel="stylesheet" href="panorama.css?v=202">
+<link rel="stylesheet" href="terminal.css?v=202">
+<link rel="stylesheet" href="flight-log.css?v=202">
+<link rel="stylesheet" href="shore-view.css?v=202">
 </head><body>
 <canvas id="world" aria-label="Трёхмерная панорама Николаевска-на-Амуре" tabindex="0"></canvas>
+<canvas id="before" aria-hidden="true" hidden></canvas>
 <canvas id="motion" aria-hidden="true"></canvas>
 <div id="sky"></div>
+<div id="comparison" hidden>
+<button id="divider" role="slider" aria-label="Граница сравнения" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span>↔</span></button>
+<div id="dates" class="glass"><select aria-label="Год слева" id="baseline"></select><button title="Поменять годы местами" aria-label="Поменять годы местами" id="swapYears">⇄</button><select aria-label="Год справа" id="later"></select><button title="Закрыть сравнение" aria-label="Закрыть сравнение" id="endPair">×</button></div>
+</div>
+<dialog id="station" aria-labelledby="stationTitle">
+ <div class="stHead">
+  <div><div class="stOverline">Сергеевка &nbsp; / &nbsp; Николаевск-на-Амуре</div><h2 id="stationTitle">Аэровокзал</h2></div>
+  <div class="stModes" role="group" aria-label="Режим просмотра">
+   <button id="stViews">Фото и 3D</button><button id="stCompare">Два фасада</button><button id="stHall">Столовая · 1957</button>
+  </div>
+  <button id="stExit" aria-label="Закрыть аэровокзал">×</button>
+ </div>
+ <div id="stStage">
+  <div id="stPhotoBox"><img id="stPhoto" alt=""><span class="stTag" id="stDate"></span></div>
+  <div id="stRender">
+   <canvas id="stCanvas" tabindex="0" aria-label="Трёхмерная реконструкция. Вращение мышью или стрелками"></canvas>
+   <span class="stTag" id="stModelLabel">Реконструкция</span>
+   <div id="stTools"><button id="stLess" aria-label="Уменьшить">−</button><button id="stReset">Исходный вид</button><button id="stMore" aria-label="Увеличить">+</button></div>
+   <div id="stVeil" hidden>
+    <div class="stYearLeft">1952</div><div class="stYearRight">1991</div>
+    <div id="stLine"><span>↔</span></div>
+    <input id="stScrub" type="range" min="0" max="100" step="1" value="50" aria-label="Доля фасада 1952 года">
+   </div>
+  </div>
+ </div>
+ <div class="stInfo">
+  <div id="stDetails" role="group" aria-label="Детали реконструкции"></div>
+  <div class="stCopy"><p id="stCaption" aria-live="polite"></p><div id="stActions"><a id="stSource" target="_blank" rel="noopener">Оригинал</a><button id="stMap"></button></div></div>
+ </div>
+ <div id="stStrip" role="group" aria-label="Архивные фотографии"></div>
+</dialog>
+<dialog id="architecture" aria-labelledby="modelName">
+ <div class="archHead"><span class="archBrand">Архитектура</span><div class="archStep"><button id="modelPrev" aria-label="Предыдущая модель">‹</button><span id="modelCount"></span><button id="modelNext" aria-label="Следующая модель">›</button></div><button id="modelClose" aria-label="Закрыть галерею">×</button></div>
+ <div id="modelBody">
+  <div id="maquette"><div id="maquetteTitle"><div id="modelPlace"></div><h2 id="modelName"></h2><div id="modelEras" role="group" aria-label="Год модели" hidden></div></div>
+   <canvas id="modelPreview" tabindex="0" aria-label="Модель. Вращайте перетаскиванием или стрелками"></canvas>
+   <div class="archFoot"><span id="turnHint">Вращайте модель</span><button type="button" id="beltPlay" hidden></button><div><button id="modelMinus" aria-label="Уменьшить модель">−</button><button id="modelHome">Сбросить</button><button id="modelPlus" aria-label="Увеличить модель">+</button></div></div>
+  </div>
+  <div id="reference">
+   <section id="ozLens" hidden aria-label="Съёмка у причала"></section>
+   <section id="shiftLog" hidden aria-label="Дневник смены"></section>
+   <button id="enlargePhoto" aria-label="Увеличить архивный снимок"><img id="refPhoto" alt=""><span>+</span></button>
+   <div id="photoTabs"></div><div id="refCaption"></div>
+   <p id="modelNote"></p><div id="modelDates" aria-label="Перейти к году на карте"></div>
+   <strong id="modelAnchor"></strong><p id="modelBasis"></p>
+   <small>Цвет, высота и скрытые от камеры детали восстановлены условно.</small>
+   <div id="archGo"><button id="modelYear"></button><a id="modelSources">Источники</a></div>
+  </div>
+ </div>
+ <div id="modelIndex" aria-label="Здания"></div>
+</dialog>
+<dialog id="album" aria-label="Архив порта"><button id="dismiss" aria-label="Закрыть снимок">×</button><img id="plate"><p id="legend"></p></dialog>
 <header><h1>Советский Николаевск</h1>
 <div><b id="locale">Николаевск-на-Амуре</b> <span id="heading"></span></div>
 <div id="climate"></div></header>
 <nav id="tools" aria-label="Управление панорамой"></nav>
 <section id="panel" class="glass" hidden><div id="panelHead"><h2></h2><button title="Закрыть" id="close" aria-label="Закрыть">×</button></div><div id="content"></div></section>
 <aside id="feed"><button id="newsTitle"></button><div id="items"></div></aside>
-<div id="ride" class="glass" hidden><span></span><button aria-label="Завершить" id="exitRide">×</button></div>
+<div id="ride" class="glass" hidden><span></span>
+<div id="skyControl">
+<button id="skyPause" aria-label="Приостановить полёт"></button>
+<input id="skyPhase" type="range" min="0" max="999" value="0" aria-label="Положение самолёта на круге">
+<button id="skyCam" title="Сменить ракурс полёта">Сбоку</button>
+<button id="skyNote" title="История полётов">История</button>
+</div><button aria-label="Завершить" id="exitRide">×</button></div>
 <div id="bar" class="glass">
 <button id="playback" title="Воспроизвести летопись"></button>
 <button id="date" title="Выбрать год">1984</button>
@@ -23,7 +85,28 @@
 <div id="zoom" class="glass"><button id="north" title="Север сверху"><svg viewBox="0 0 32 32"><path fill="#f3b78a" d="M16 2L22 17L16 14L10 17Z"/><path fill="#f9faf7" d="M16 30L22 17L16 14L10 17Z"/></svg></button><button id="closer" aria-label="Приблизить">+</button><button id="farther" aria-label="Отдалить">−</button></div>
 <footer><button id="about"><i></i><span id="total"></span></button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></footer>
 <div id="toast" role="status" hidden></div>
+<dialog id="shoreBook" aria-labelledby="shoreTitle">
+ <div class="logTop"><div><div class="logKicker">Нижний Амур &nbsp; / &nbsp; 1924–1989</div><h2 id="shoreTitle">Рабочие берега</h2></div><button id="shoreClose" aria-label="Закрыть карты берегов">×</button></div>
+ <div id="shoreTabs" role="group" aria-label="Выбрать место"></div>
+ <div id="shoreLayout">
+  <figure>
+   <div id="shoreFrame" tabindex="0" role="group" aria-label="Историческая карта. Перетаскивайте мышью или используйте стрелки, плюс и минус.">
+    <img id="shoreScan" alt="" draggable="false"><div id="shoreZones" aria-hidden="true"></div><span id="shoreSheet"></span><div id="shoreMaps" hidden role="group" aria-label="Выбрать карту"></div>
+   </div>
+   <figcaption><span id="shoreCredit">U.S. Army Map Service · 1950 · 1∶250 000</span>
+    <div><button id="shoreMinus" aria-label="Отдалить карту">−</button><button id="shoreAll">Весь лист</button><button id="shoreReset">К месту</button><button id="shorePlus" aria-label="Приблизить карту">+</button></div>
+   </figcaption>
+  </figure>
+  <article id="shoreStory" aria-live="polite"></article>
+ </div>
+</dialog>
+<dialog id="airLog" aria-labelledby="logTitle">
+ <div class="logTop"><div><div class="logKicker">Нижний Амур &nbsp; / &nbsp; 1930–1948</div><h2 id="logTitle">Полёты над Амуром</h2></div>
+ <button id="logClose" aria-label="Закрыть хронику полётов">×</button></div>
+ <div id="logYears" role="group" aria-label="Эпизоды авиационной истории"></div>
+ <div class="logSpread"><div id="logArt"></div><article id="logStory" aria-live="polite"></article></div>
+</dialog>
 <div id="load">Советский Николаевск<small>Строим панораму Амура…</small></div>
 <noscript>Для просмотра карты включите JavaScript.</noscript>
-<script src="city.js"></script><script src="survey.js"></script><script src="chronicle.js"></script><script src="plan.js"></script><script src="centre.js"></script><script src="housing.js"></script><script src="register-houses.js"></script><script src="places.js"></script><script src="amur-geography.js"></script><script src="amur-district.js"></script><script src="towns.js"></script><script src="historical-routes.js"></script><script src="district-routes.js"></script><script src="airfield-data.js"></script><script src="paper-terrain.js"></script><script src="canopy.js"></script><script src="panorama.js"></script><script src="explore.js"></script>
+<script src="city.js"></script><script src="survey.js"></script><script src="chronicle.js?v=202"></script><script src="plan.js"></script><script src="centre.js"></script><script src="housing.js"></script><script src="register-houses.js"></script><script src="places.js"></script><script src="amur-geography.js"></script><script src="amur-district.js"></script><script src="towns.js"></script><script src="historical-routes.js"></script><script src="district-routes.js"></script><script src="airfield-data.js"></script><script src="paper-terrain.js"></script><script src="canopy.js"></script><script src="three.js"></script><script src="landscape.js?v=202"></script><script src="centre-records.js?v=202"></script><script src="port-records.js?v=202"></script><script src="working-shores.js?v=202"></script><script src="fisheries.js?v=202"></script><script src="liman-records.js?v=202"></script><script src="ozero.js?v=202"></script><script src="yard-records.js?v=202"></script><script src="airport-records.js?v=202"></script><script src="river-records.js?v=202"></script><script src="panorama.js?v=202"></script><script src="harbor.js"></script><script src="scene.js?v=202"></script><script src="port-designs.js?v=202"></script><script src="yard-designs.js?v=202"></script><script src="airport-designs.js?v=202"></script><script src="junkers.js?v=202"></script><script src="river-designs.js?v=202"></script><script src="terminal-study.js?v=202"></script><script src="architecture.js?v=202"></script><script src="terminal-view.js?v=202"></script><script src="flight-log.js?v=202"></script><script src="shore-view.js?v=202"></script><script src="explore.js?v=202"></script>
 </body></html>
