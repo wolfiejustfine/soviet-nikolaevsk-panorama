@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Советский Николаевск · Город на Амуре</title>
+<meta name="description" content="Интерактивная панорама Николаевска-на-Амуре и района. Летопись города, здания и транспорт с 1918 по 1991 год.">
+<link rel="stylesheet" href="panorama.css">
+</head><body>
+<canvas id="world" aria-label="Трёхмерная панорама Николаевска-на-Амуре" tabindex="0"></canvas>
+<canvas id="motion" aria-hidden="true"></canvas>
+<div id="sky"></div>
+<header><h1>Советский Николаевск</h1>
+<div><b id="locale">Николаевск-на-Амуре</b> <span id="heading"></span></div>
+<div id="climate"></div></header>
+<nav id="tools" aria-label="Управление панорамой"></nav>
+<section id="panel" class="glass" hidden><div id="panelHead"><h2></h2><button title="Закрыть" id="close" aria-label="Закрыть">×</button></div><div id="content"></div></section>
+<aside id="feed"><button id="newsTitle"></button><div id="items"></div></aside>
+<div id="ride" class="glass" hidden><span></span><button aria-label="Завершить" id="exitRide">×</button></div>
+<div id="bar" class="glass">
+<button id="playback" title="Воспроизвести летопись"></button>
+<button id="date" title="Выбрать год">1984</button>
+<label class="slider"><span>1918</span><input id="year" type="range" min="1918" max="1991" value="1984" aria-label="Год панорамы"><span>1991</span></label>
+<button id="today" title="Перейти к записям года">Летопись</button></div>
+<div id="zoom" class="glass"><button id="north" title="Север сверху"><svg viewBox="0 0 32 32"><path fill="#f3b78a" d="M16 2L22 17L16 14L10 17Z"/><path fill="#f9faf7" d="M16 30L22 17L16 14L10 17Z"/></svg></button><button id="closer" aria-label="Приблизить">+</button><button id="farther" aria-label="Отдалить">−</button></div>
+<footer><button id="about"><i></i><span id="total"></span></button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></footer>
+<div id="toast" role="status" hidden></div>
+<div id="load">Советский Николаевск<small>Строим панораму Амура…</small></div>
+<noscript>Для просмотра карты включите JavaScript.</noscript>
+<script src="city.js"></script><script src="survey.js"></script><script src="chronicle.js"></script><script src="plan.js"></script><script src="centre.js"></script><script src="housing.js"></script><script src="register-houses.js"></script><script src="places.js"></script><script src="amur-geography.js"></script><script src="amur-district.js"></script><script src="towns.js"></script><script src="historical-routes.js"></script><script src="district-routes.js"></script><script src="airfield-data.js"></script><script src="paper-terrain.js"></script><script src="canopy.js"></script><script src="panorama.js"></script><script src="explore.js"></script>
+</body></html>
