@@ -120,6 +120,7 @@ const mnogStation={
  sourceURL:'https://drive.google.com/file/d/1FGsaNNlm0JJJUtrY32YUnFESGASxEe6e/view?usp=drive_open',sourceLabel:'Мемуары · архив В. В. Шевченко',
  evidence:[['Зимняя панорама посёлка','https://drive.google.com/file/d/1Iv_UQsLyYgWE2FHk1ssQ76Aa28g3h6ZJ/view']]
 };
+vershinka.station(mnogStation);
 const polovinkaPoultry={
  id:'polovinka-poultry-farm',name:'Половинка · Птицеферма',sheet:'polovinka',
  xy:[0,0],radius:7,mapSize:28,searchOnSelection:true,mapLabel:'Половинка · участок птицефермы уточняется',

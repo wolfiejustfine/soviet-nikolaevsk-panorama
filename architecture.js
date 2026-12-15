@@ -443,7 +443,7 @@ function makeMiniature(key){
  buildAirport(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
  buildTerminal(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
  buildRiver(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
- buildKrasnoe(key,{wall,strip,roof,plane,windowAt,body,porch,stack,ivory,stone,trim,dark,wood,grey});
+ buildKrasnoe(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,stack,ivory,stone,trim,dark,wood,grey});
  const pts=surfaces.flatMap(f=>f.p),ranges=[0,1,2].map(i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))]);
  const size=ranges.map(([a,b])=>b-a),centre=ranges.map(([a,b])=>(a+b)/2);
  const model={surfaces,size,centre};miniatureCache.set(key,model);return model
@@ -508,6 +508,7 @@ function attachMiniature(b){
  b.yaw=angle/rad+ref.angle
 }
 function activeParts(b){
+ if(b.cutaway&&b.e===selected)return b.interior??=b.parts.filter(f=>!f.cover);
  return b.phases?.findLast(stage=>stage.year<=opts.year)?.parts||b.parts
 }
 const miniColors=new Map();

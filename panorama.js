@@ -156,6 +156,10 @@ function prepare(){
  // SE at slope 2/3. Keep the surveyed streets and footprints inland,
  // allowing for generalisation of the shore at district scale.
  if(area==='puir')land=pack([[[[-9,-8],[.825,-8],[9,-2.55],[9,8],[-9,8],[-9,-8]]]]);
+ if(vershinka.sheets.has(area)){
+  // Inland sheets have no visible ocean at the boundary of the survey.
+  land=pack([[[[-360,-360],[360,-360],[360,360],[-360,360]]]])
+ }
  if(villageTiles[area]){
   land=pack(villageTiles[area].land);
   forests=pack(villageTiles[area].wood);
@@ -228,7 +232,7 @@ function prepare(){
   }
  }
  if(area!=='city'&&yards.length)green=green.filter(({x,z,h})=>!yards.some(inside=>inside(x,z,h*.65)));
- if(['red',rightBank.K,rightBank.P].includes(area))villageLandscape();
+ if(['red',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area))villageLandscape();
 }
 function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,1.7,2400/W);
@@ -322,6 +326,7 @@ function base(){
   for(const r of historicalRoutes)if(r.kind==='water')line(ground(r.points.map(p=>regionPoint(...p))),'#b5ecfe',1.3);
   c.setLineDash([]);c.restore();return;
  }
+ if(vershinka.sheets.has(area)&&opt.relief)mountainContours();
  if(area==='city'&&cam.x<-50){
   for(const p of airfieldData.gardens)poly(ground(p),twilight?'#37444a':'#9b955c');
   poly(ground(airfieldData.cemetery),twilight?'#263c40':'#708560');
@@ -551,7 +556,7 @@ function drawSearchArea(){
  const e=selected,[x,z]=placed.get(e),site=e.id==='red-boarding'?[1.02,.52,2.29]:modelForPlace(e.id)?.site;
  const polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
  c.setLineDash([6,5]);
- if(site&&!(e.siteFrom>opts.year)&&(cam.d<14||albumById.get(e.id)?.yard&&cam.d<29)){
+ if(site&&!(e.siteFrom>opts.year)&&(cam.d<14||vershinka.models.has(e.id)&&cam.d<(modelForPlace(e.id).site[0]*5.5)||albumById.get(e.id)?.yard&&cam.d<29)){
   const p=box(x,z,site[0]+.09,site[1]+.09,site[2]*rad);
   c.setLineDash([4,5]);line(ground([...p,p[0]]),'#fff2c3',1.65)
  }else if(polyline)line(ground(polyline),'#ffdf97',2.4);
@@ -571,6 +576,10 @@ function signage(){
   hit.push({x:u,y,w,e});
  }
  if(riverFocus!==null)return;
+ if(pairYear&&area===vershinka.main&&[1986,1987].includes(opts.year)){
+  const school=buildings.find(b=>b.e?.id==='mnogovershinny-school-'+(opts.year===1986?1979:1987));
+  if(school&&visibleRecord(school))place(school.x,school.z,school.h+.11,opts.year===1986?'Лесная':'Черкашина, 37',school.e,true)
+ }
  if(area==='city'&&opts.labels&&opts.approx&&opts.year>=1941&&cam.d>26&&selected?.id!=='airport-1941')
   place(-188.5,-41.04,.04,'Сергеевка · аэродром',byId.get('airport-1941'));
  if(selected&&here(selected)){
@@ -771,7 +780,7 @@ function animate(t){
    if(r.kind==='om'&&follow?.crossing)vessel(follow,t);else vessel(r,t)
   }
  }
- if(opts.traffic&&area!=='district'&&area!=='city'&&opts.year>=1926&&px>4){
+ if(opts.traffic&&area!==vershinka.upper&&area!==vershinka.works&&area!=='district'&&area!=='city'&&opts.year>=1926&&px>4){
   for(const [x,z,a,b,q,len] of trafficRoads){
    if(q>.38||!visible(x,z,len))continue;
    let pos=(t*.33/len+q*8)%2;

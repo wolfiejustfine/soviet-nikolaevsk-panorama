@@ -236,3 +236,18 @@ body:has(#panel[data-mode=village],#panel[data-mode=record] .villageNav) #feed{d
 .omBoard b,.omBoard span{display:block;color:#ffda9d;font-size:21px;line-height:1.26;font-weight:500;font-variant-numeric:tabular-nums}
 .omBoard span{color:#99dcd0}
 body:has(#ride:not([hidden])) #feed{display:none}
+
+.mountainTabs button{font-size:12px;padding:9px 2px}
+.mineDates{flex-wrap:wrap}
+.mineDates button{font-variant-numeric:tabular-nums}
+#panel:has(.villageNav) .mineDates button{font-size:13px;padding:6px 8px}
+#panel:has(.villageNav) h3{margin-top:12px}
+@media(max-width:370px){.mountainTabs button{font-size:11px}}
+
+@media(max-width:700px) and (min-height:570px){
+ #panel[data-mode=village]:has(.mountainTabs){max-height:39dvh}
+ .mountainTabs{margin-bottom:5px}
+ #content:has(.mountainTabs) .archAccess,#content:has(.mountainTabs) .stationAccess{margin:4px 0;padding:9px 10px;font-size:13px}
+ #content:has(.mountainTabs) .kicker{font-size:11px;margin-bottom:4px}
+ #content:has(.mountainTabs) small{display:block;font-size:11px;margin:6px auto}
+}

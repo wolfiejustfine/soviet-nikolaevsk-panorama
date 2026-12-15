@@ -6,6 +6,17 @@
 
 [![Панорама Николаевска-на-Амуре в 1984 году](panorama-preview.jpg)](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/)
 
+## Версия 205 · Многовершинный
+
+Четыре маршрута, 46 остановок. Начните с [посёлка геологов](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny) или перейдите сразу к [дизельной станции](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny-power-station). Кнопка **«Заглянуть внутрь»** снимает крышу и переднюю стену. По воспоминаниям известны две ДГС-300. Год пуска, место здания и расположение оборудования не установлены.
+
+- [Геологи](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny) — палаточный лагерь, первая улица у Улчёнка, пожар и новый посёлок. В карточке верхнего посёлка переключайте 1964, 1966 и 1967 годы.
+- [Посёлок](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-village) — от почты и медпункта до клуба на 300 мест, больницы и Дома культуры. Сравните 1974 и 1985 годы.
+- [Школы](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-schools) — от занятий на квартире учительницы до школы на Черкашина, 37. Сравните 1986 и 1987 годы.
+- [Рудник](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-gold) — от поисков на Кварцевой сопке до первого золота. В карточке фабрики можно проследить четыре этапа с 1979 по 1991 год.
+
+Верхний посёлок и промплощадка показаны на отдельных схемах. В жилой части посёлка видны современные улицы. Пунктиром отмечены приблизительные места. [Источники и открытые вопросы](ROADMAP.md#версия-205-многовершинный).
+
 ## Версия 204 · Константиновка и Подгорное
 
 - [Константиновка](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#konstantinovka) — 11 остановок. Начните со школы 1929 года, найдите жилые дома на трёх улицах, загляните в Дом культуры и электротехнический цех. Сравните село в 1977 и 1990 годах.

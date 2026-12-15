@@ -51,15 +51,18 @@ function showPanel(k,title){
  for(const el of $('tools').children)el.classList.toggle('active',el.dataset.key===k);
 }
 function close(){mode='';panel.dataset.mode='';panel.hidden=true;for(const el of $('tools').children)el.classList.remove('active')}
-function deselect(){selected=null;dirty=true;saveSoon()}
+function deselect(){
+ if(selected===mnogStation)$('heading').textContent=' · '+opts.year+' г.';
+ selected=null;dirty=true;saveSoon()
+}
 $('close').onclick=()=>{close();deselect()};
 function refresh(){
  $('locale').textContent=localName();$('climate').textContent=pairYear?'Сравнение · только объекты с датами':clockNames[opts.light]+' · '+weatherNames[opts.weather].toLowerCase()+(opts.context&&area!=='district'?' · Фон без дат':'');
- $('heading').textContent=' · '+opts.year+' г.';$('year').value=opts.year;$('date').textContent=opts.year;
+ $('heading').textContent=(selected===mnogStation?' · фон ':' · ')+opts.year+' г.';$('year').value=opts.year;$('date').textContent=opts.year;
  $('year').style.setProperty('--pos',(opts.year-1918)/73*100+'%');
  const rows=chronicle.years[opts.year];$('newsTitle').textContent='События '+opts.year+' года  ›';
  $('items').replaceChildren();$('feed').hidden=!opts.feed;
- const local=['red',rightBank.K,rightBank.P].includes(area)?rows.filter(r=>matching(r)?.sheet===area||villageGuide.many.get(r.id)?.some(id=>byId.get(id)?.sheet===area)):[];
+ const local=(['red',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area))?rows.filter(r=>matching(r)?.sheet===area||villageGuide.many.get(r.id)?.some(id=>byId.get(id)?.sheet===area)):[];
  if(local.length)$('newsTitle').textContent=localName()+' · '+opts.year+' г.  ›';
  for(const row of (local.length?local:rows).slice(0,5)){
   const e=matching(row);
@@ -70,10 +73,14 @@ function refresh(){
 }
 function setYear(n,reset=true){
  if(follow?.crossing)stopRide();
+ if(reset&&selected===mnogStation){deselect();if(mode==='record')close()}
  if(reset&&(mode==='coast'||mode==='village'))close();
  opts.year=clamp(Math.round(+n)||1984,1918,1991);
- if(!contextChoice&&reset)opts.context=!timer&&opts.year>=1970&&!villageGuide.stops.has(selected?.id);
+ if(!contextChoice&&reset)opts.context=!timer&&!vershinka.sheets.has(area)&&opts.year>=1970&&!villageGuide.stops.has(selected?.id);
  if(reset&&selected&&!valid(selected)){
+  const stages=vershinka.stages.find(list=>list.includes(selected.id));
+  const next=stages?.map(id=>byId.get(id)).find(e=>valid(e));
+  if(next){goPlace(next,opts.year);return}
   if([rightBank.yard,rightBank.repair].includes(selected.id)&&opts.year>=1949)
    selected=byId.get(opts.year<1959?rightBank.yard:rightBank.repair);
   const ref=albumById.get(selected.id);
@@ -92,7 +99,8 @@ function announceBuild(){
  const dated=studies.filter(d=>!d.transport&&(!d.airport||d!==terminalStudy&&d.key!=='tent')).flatMap(d=>[d.id,...d.also||[]]).map(id=>byId.get(id)).filter(e=>e.year===opts.year&&!['cape-koshka-dorm-five','cape-koshka-workshops','cape-koshka-dorm-one','locality-koshka-1158','yard-mess-1940','pronge-workshops-1941'].includes(e.id));
  const news=[...new Set([...dated,...events.filter(e=>e.year===opts.year&&e.constructionEvent),...housingRecords.filter(h=>h.date===opts.year).map(h=>matching(h.row))].filter(Boolean))];
  if(!news.length)return;
- const e=news[buildAt++%news.length];
+ const localNews=vershinka.sheets.has(area)?news.filter(here):[];
+ const e=localNews.length?localNews[buildAt++%localNews.length]:news[buildAt++%news.length];
  $('toast').hidden=false;$('toast').textContent=opts.year+' · '+display(e)+(news.length>1?'  ·  ещё '+(news.length-1):'');
  $('toast').onclick=()=>{$('toast').hidden=true;journal();pause()};
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2110);
@@ -289,10 +297,12 @@ function quayControls(d){
 }
 function record(e){
  showPanel('record',display(e));const r=docIndex.get(e.record);
+ if(e===mnogStation)$('heading').textContent=' · фон '+opts.year+' г.';
  const y=e.record===93?'Открытие · 1932':e.namesByYear?.[opts.year]?opts.year:e.dateLabel||(e.attestedYears?e.attestedYears.join(' · '):e.year||'Без даты');
  add('<div class="kicker">'+esc(y)+' · '+esc(localName())+'</div>');
  const modelRef=albumById.get(e.id)||buildings.find(b=>b.e===e)?.ref;
  villageNav(e);
+ if(vershinka.stops.has(e.id))mountainControls(e,vershinka.stops.get(e.id));
  if(modelRef?.site&&!modelRef.village)quayControls(modelRef);
  if(e===earlyRiver){btn(out,'Все остановки у Каморы',riverMenu,'archAccess');riverChoices()}
  if(e.areaOnly&&!e.hydro){
@@ -310,6 +320,8 @@ function record(e){
   add('<small>В этом году показан район поиска по архивной записи. Центр сельсовета отмечен с '+e.siteFrom+' года.</small>');
  }else if(modelRef?.village&&modelRef.known){
   add('<small>За основу взят современный контур здания. Цвет, фасад и детали реконструированы условно.</small>')
+ }else if(modelRef?.village&&(e.sheet===vershinka.upper||e.sheet===vershinka.works||e===mnogStation)){
+  if(e===mnogStation)add('<small>Пунктир обозначает примерное место в посёлке.</small>')
  }else if(modelRef?.village){
   add('<small>Условная модель. Пунктир показывает примерное место. Год свидетельства может отличаться от года постройки.</small>')
  }else if(modelRef?.industry){
@@ -337,6 +349,7 @@ function record(e){
   if(modelRef===terminalStudy)btn(out,'Что известно о 1957 годе',()=>goPlace(byId.get('airport-1957'),1957));
   if(e.id==='airport-1941')btn(out,'К стоянке и аэровокзалу',()=>airOverview());
  }
+ if(e.sheet===vershinka.upper||e.sheet===vershinka.works)add('<small>Отдельная схема. Взаимное положение объектов и расстояния условны.</small>');
  if(e.noStructure)add('<small>Пунктир показывает район поиска. Отдельное здание по этой записи не установлено.</small>');
  else if(!modelRef&&!e.areaOnly&&!e.localOnly&&e.archive!=='portArchive')add('<small>'+(!e.p?'Пунктир обозначает район поиска. Место и форма модели условны.':'Контур на картографической основе. Облик здания реконструирован условно.')+'</small>');
  villageLinks(e);
@@ -361,7 +374,7 @@ function goPlace(e,y){
  const date=y&&valid(e,y)?y:valid(e)?opts.year:e.siteFrom||e.year||e.visibleFrom||opts.year;
  const guided=villageGuide.stops.has(e.id);
  if(e.id===rightBank.pier){opts.traffic=true;opts.water=true;if(opts.weather===2)opts.weather=0}
- if(!contextChoice)opts.context=date>=1970&&!guided;
+ if(!contextChoice)opts.context=date>=1970&&!guided&&!vershinka.sheets.has(area);
  setYear(date,false);
  const [x,z]=placed.get(e);let d=e.p?15:clamp((e.mapSize||17)*1.24,15,99);
  if(W<700&&e.radius)d=Math.max(d,5.4* Math.min(e.radius,12));
@@ -431,7 +444,7 @@ function query(){
  function filter(){
   results.replaceChildren();
   const q=normal(input.value),test=s=>q.split(' ').every(a=>normal(s).includes(a));
-  if(q)for(const route of villageGuide.routes)if(test([route.title,route.subtitle,route.id===rightBank.P?'Горбаза № 1 Первый номер':''].join(' ')))btn(results,route.title+' · '+route.subtitle,()=>villageOverview(route),'archAccess');
+  if(q)for(const route of villageGuide.routes)if(test([route.title,route.subtitle,route.id===rightBank.P?'Горбаза № 1 Первый номер':route.group==='mnog'?'Многовершинный Многовершинное Вершинка':''].join(' ')))btn(results,(route.group==='mnog'?'Многовершинный · ':'')+route.title+' · '+route.subtitle,()=>villageOverview(route),'archAccess');
   const matches=q?allPlaces.filter(e=>test([e.name,e.dateLabel||e.year,e.mapLabel,e.keywords,albumById.get(e.id)?.place,e.namesByYear&&Object.values(e.namesByYear)].join(' '))).sort((a,b)=>Number(normal(b.name).startsWith(q))-Number(normal(a.name).startsWith(q))):[port,postOffice,clinic,mobil,byId.get('upper-pronge-fishery'),byId.get('chardbakh-school')];
   for(const e of matches.slice(0,65))btn(results,e.name,()=>goPlace(e,e.siteFrom||e.year||e.visibleFrom),'row','<b>'+esc(e.dateLabel||e.year||'—')+'</b><span>'+esc(e.name)+'</span>');
   if(q){
@@ -468,6 +481,7 @@ function town(a){
 }
 function placesPanel(){
  showPanel('places','Город и район');
+ btn(out,'Многовершинный · '+stopCount(vershinka.stops.size),()=>villageOverview(vershinka.routes[0]),'stationAccess');
  btn(out,'Константиновка и Подгорное · 16 остановок',()=>villageOverview(rightBank.routes[0]),'stationAccess');
  btn(out,'Красное и Самоцветы · 20 остановок',()=>villageOverview(krasnoe.routes[0]),'stationAccess');
  btn(out,'Архитектура · '+cityAlbum.length+' моделей',()=>openArchitecture(),'archAccess');
@@ -520,6 +534,7 @@ function tourStop(){
 }
 function cinema(){
  showPanel('cinema','Экскурсии');
+ btn(out,'Многовершинный · '+stopCount(vershinka.stops.size),()=>villageOverview(vershinka.routes[0]),'stationAccess');
  btn(out,'Константиновка и Подгорное · 16 остановок',()=>villageOverview(rightBank.routes[0]),'stationAccess');
  btn(out,'Красное и Самоцветы · 20 остановок',()=>villageOverview(krasnoe.routes[0]),'stationAccess');
  btn(out,'Архитектура · модели, фото и схемы',()=>openArchitecture(),'archAccess');
@@ -609,13 +624,13 @@ function pick(x,y){
  close();deselect()
 }
 function manual(){
- stopRide();move=null;cam.d=clamp(cam.d,area==='city'&&cam.x< -123?1.7:5,area==='district'?950:480);cam.p=clamp(cam.p,23,86);
+ stopRide();move=null;cam.d=clamp(cam.d,vershinka.sheets.has(area)?1.6:area==='city'&&cam.x< -123?1.7:5,area==='district'?950:480);cam.p=clamp(cam.p,23,86);
  const limit=area==='district'?212:area==='city'?355:Math.max(data.w,data.d,85);
  cam.x=clamp(cam.x,-limit,limit);cam.z=clamp(cam.z,-limit,limit);
  busyUntil=performance.now()+150;dirty=true;saveSoon();
 }
 function zoomBy(f,x=W/2,y=H/2){
- setup();const p=unproject(x,y);cam.d=clamp(cam.d*f,area==='city'&&cam.x< -123?1.7:5,area==='district'?950:480);setup();const q=unproject(x,y);cam.x+=p[0]-q[0];cam.z+=p[1]-q[1];manual();
+ setup();const p=unproject(x,y);cam.d=clamp(cam.d*f,vershinka.sheets.has(area)?1.6:area==='city'&&cam.x< -123?1.7:5,area==='district'?950:480);setup();const q=unproject(x,y);cam.x+=p[0]-q[0];cam.z+=p[1]-q[1];manual();
 }
 const fingers=new Map();let moved=false,startX,startY;
 function pair(){
