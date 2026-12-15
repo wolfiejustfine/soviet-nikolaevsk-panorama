@@ -6,6 +6,16 @@
 
 [![Панорама Николаевска-на-Амуре в 1984 году](panorama-preview.jpg)](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/)
 
+## Версия 206 · По следам геологов
+
+[Открыть маршрут 1958–1986 годов](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists). На 16 остановках можно проследить, как Нижне-Амурская экспедиция переезжала из Сусанино в Половинку и Красное, а затем в Многовершинный. Нажмите на название села или посёлка на карте. Стрелки в карточке ведут к соседним остановкам, кнопка между ними возвращает к списку.
+
+- [Сусанино, 1959 год](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/base/map) — 13 остановок. Найдите пилораму, буровые вышки и квартал из 30 домов.
+- [База в Красном, 1974 год](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/yard/map) — 8 остановок. От двухэтажной конторы можно пройти к тёплым боксам и [площадке на берегу Амура](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/all/pad).
+- [Лаборатории](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/labs) — 6 остановок. В [здании 1985 года](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/all/newlab) нажмите **«Посмотреть оба этажа в разрезе»**. Наверху располагалась спектральная лаборатория, внизу — дробильный цех и помещение для будущей пробирной лаборатории.
+
+Часть остановок общая для нескольких маршрутов. Линии на обзорной карте показывают связь между местами событий. Реальный путь перевозки грузов неизвестен. Пунктир вокруг модели означает, что место приблизительное. [Источники и открытые вопросы](ROADMAP.md#версия-206-по-следам-геологов).
+
 ## Версия 205 · Многовершинный
 
 Четыре маршрута, 46 остановок. Начните с [посёлка геологов](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny) или перейдите сразу к [дизельной станции](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny-power-station). Кнопка **«Заглянуть внутрь»** снимает крышу и переднюю стену. По воспоминаниям известны две ДГС-300. Год пуска, место здания и расположение оборудования не установлены.

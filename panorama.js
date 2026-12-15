@@ -232,11 +232,12 @@ function prepare(){
   }
  }
  if(area!=='city'&&yards.length)green=green.filter(({x,z,h})=>!yards.some(inside=>inside(x,z,h*.65)));
- if(['red',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area))villageLandscape();
+ if(['red','susanino','polovinka',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area))villageLandscape();
 }
 function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,1.7,2400/W);
  for(const canvas of [view,fx]){canvas.width=W*ratio;canvas.height=H*ratio;canvas.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
+ if(mode==='expedition')fieldTrip.fit();
  dirty=true;
 }
 function setup(){
@@ -556,7 +557,7 @@ function drawSearchArea(){
  const e=selected,[x,z]=placed.get(e),site=e.id==='red-boarding'?[1.02,.52,2.29]:modelForPlace(e.id)?.site;
  const polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
  c.setLineDash([6,5]);
- if(site&&!(e.siteFrom>opts.year)&&(cam.d<14||vershinka.models.has(e.id)&&cam.d<(modelForPlace(e.id).site[0]*5.5)||albumById.get(e.id)?.yard&&cam.d<29)){
+ if(site&&!(e.siteFrom>opts.year)&&(cam.d<14||expedition.models.has(e.id)&&cam.d<17||vershinka.models.has(e.id)&&cam.d<(modelForPlace(e.id).site[0]*5.5)||albumById.get(e.id)?.yard&&cam.d<29)){
   const p=box(x,z,site[0]+.09,site[1]+.09,site[2]*rad);
   c.setLineDash([4,5]);line(ground([...p,p[0]]),'#fff2c3',1.65)
  }else if(polyline)line(ground(polyline),'#ffdf97',2.4);
@@ -602,6 +603,7 @@ function signage(){
   }else place(x,z,anchor,(villageGuide.stops.get(selected.id)?.label||selected.namesByYear?.[opts.year]||selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
  }
  if(area==='district'){
+  if(mode==='expedition'){fieldTrip.draw();return}
   for(const t of [...riverPlaces].sort((a,b)=>Number(b.id==='city')-Number(a.id==='city'))){
    const [x,z]=regionPoint(t.lon,t.lat);
    const [u,v]=project(x,z);
@@ -611,6 +613,7 @@ function signage(){
  }else if(opts.labels){
   if(area==='city'&&opts.year>=1923&&selected?.archive!=='portArchive')place(...city.pier,1.6,'Морской порт',portEventForYear(opts.year));
   for(const b of buildings){
+   if(mode==='expedition'&&(!b.e||!fieldTrip.trackFor(b.e)))continue;
    if((b.ref?.airport||b.ref?.hydro)&&b.e!==selected&&opts.buildings&&visibleRecord(b)){
     if(cam.d<48||!b.ref.number){
      const compact=W<700&&b.ref.number;

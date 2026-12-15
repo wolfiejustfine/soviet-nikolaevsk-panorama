@@ -45,6 +45,7 @@ function villageOverview(route,compare=false){
   if(route===vershinka.routes[0])btn(out,'Дизельная станция · без даты',()=>goPlace(mnogStation),'stationAccess');
   if(route===vershinka.industry)add('<small>Промплощадка показана на отдельной схеме. Расстояния и места построек условны.</small>');
  }
+ if(group===krasnoe||route===vershinka.routes[0])fieldTrip.shortcut();
  if(route.id===rightBank.P)btn(out,'Пройти рейс ОМ-5 · 30 секунд',()=>sailToLanding(1982),'sail');
  if(group!==vershinka||route!==vershinka.industry)add('<small>Годы указаны по источникам. Пунктиром отмечены примерные места построек.</small>');
  for(const [id,title,year] of route.stops){
@@ -73,6 +74,7 @@ function villageNav(e){
  arrow(1,'›');
 }
 function villageLinks(e){
+ if([expedition.S,expedition.P].includes(e.sheet)&&fieldTrip.targets.has(e.id))return;
  if(e.sheet!=='red'&&e.sheet!==rightBank.K&&e.sheet!==rightBank.P&&!vershinka.sheets.has(e.sheet)&&!e.relatedPlaces?.some(([,id])=>vershinka.stops.has(id)))return;
  const bank=e.sheet!=='red',group=vershinka.sheets.has(e.sheet)?vershinka:bank?rightBank:krasnoe;
  const stop=villageGuide.stops.get(e.id);
@@ -95,6 +97,7 @@ function villageLinks(e){
   else btn(out,'Маршрут · '+other.title,()=>villageOverview(other),'action')
  }else if(group===vershinka)btn(out,'Многовершинный · все остановки',()=>villageOverview(vershinka.routes[0]),'archAccess');
  else if(['red',rightBank.K,rightBank.P].includes(e.sheet))btn(out,group.routes.map(r=>r.title).join(' и ')+' · все остановки',()=>villageOverview(group.routes.find(r=>r.sheet===e.sheet)||group.routes[0]),'archAccess');
+ if(e.sheet==='red'&&['red-sovetskaya-41','red-klubnaya-1967','red-klubnaya-5','red-flats','khokhlova-housing','red-24-flats'].includes(e.id))fieldTrip.shortcut();
  if(e.schoolLinks)add('<h3>История школы</h3>');
  for(const [title,id] of e.relatedPlaces||[]){
   const other=byId.get(id);
@@ -106,11 +109,14 @@ function villageJournal(row){
  const ids=villageGuide.many.get(row.id);
  if(!ids)return false;
  const year=row.y||opts.year;
- let locality='Красное';
+ let locality=fieldTrip.journalTitle(row.id)||'Красное';
  if(rightBank.many.has(row.id))locality=row.id==='konst-transfer-1985'?'Правый берег':'Константиновка';
  if(vershinka.many.has(row.id))locality=[620,625,503].includes(row.id)?'Николаевский район':'Многовершинный';
  pause();showPanel('story',locality+' · '+year);
  add('<div class="kicker">'+(row.sourceLabel||'Запись № '+row.id)+'</div><h3>Открыть на карте</h3>');
+ if(row.id===453)add('<small>Управление и лаборатории заняли помещения у Половинки. Для жилья в Красном в примечании указан 1968 год.</small>');
+ if(row.id===1017)add('<small>Для домов на Клубной подтверждён год ввода. Их связь с первой застройкой требует проверки.</small>');
+ if(row.id===517)add('<small>Перечень относится к 1972–1974 годам. Связь со стоящими на Хохлова домами № 7 и 11 не установлена.</small>');
  if(row.id===1034)add('<small>Дома 1977 года по реестру. В газетной заметке адреса домов лесников не указаны. Совпадение не доказано.</small>');
  for(const id of ids){
   const e=byId.get(id);
@@ -140,8 +146,8 @@ function villageLandscape(){
  });
  const nearHome=(x,z)=>buildings.some(b=>dist(b.x-x,b.z-z)<b.r*.53+.18);
  const row=[];
- const plots=area===vershinka.main?[[-12,-5,30,26,2900],[13,4,34,32,2200],[-7,-1,88,48,3100]]:
-  vershinka.sheets.has(area)?[[0,0,31,20,2800],[0,0,58,47,2600]]:area===rightBank.K?[[0,1.5,26,27,1780],[-10,1,12,25,640]]:area===rightBank.P?[[-1,0,29,25,1570],[-5,7,23,11,410]]:[[20,25.9,14,12,510],[42.75,31,18,15,670],[9,6.6,7,5,84],[13,-2,7,6,95]];
+ const plots=area==='susanino'?[[0,0,22,22,1500]]:area==='polovinka'?[[-1,-1,22,22,1300],[2,4,43,35,1350]]:area===vershinka.main?[[-12,-5,30,26,2900],[13,4,34,32,2200],[-7,-1,88,48,3100]]:
+  vershinka.sheets.has(area)?[[0,0,31,20,2800],[0,0,58,47,2600]]:area===rightBank.K?[[0,1.5,26,27,1780],[-10,1,12,25,640]]:area===rightBank.P?[[-1,0,29,25,1570],[-5,7,23,11,410]]:[[20,25.9,14,12,510],[42.75,31,18,15,670],[9,6.6,7,5,84],[13,-2,7,6,95],[-4,-3,14,16,270],[22,-3,13,9,180],[-19.5,-19.5,15,16,290]];
  for(const [u,v,w,d,n] of plots){
   for(let i=0;i<n;i++){
    const x=u+(rand()-.5)*w,z=v+(rand()-.5)*d,h=.18+rand()*.31;

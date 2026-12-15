@@ -32,6 +32,136 @@ function buildKrasnoe(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,
   for(const s of [-1,1])for(let i=0;i<3;i++)windowAt(x+s*w/2,z+(i-1)*d*.3,h-2.67,1.85,1.68,s*PI/2,trim)
  }
  switch(type){
+  case 'thirty':{
+   // Thirty dwellings in one symbolic block. Keep detail low at district scale.
+   for(let j=0;j<5;j++)for(let i=0;i<6;i++){
+    const x=(i-2.5)*14.4,z=(j-2)*13.1+(j>=3?2:0);
+    const k=(i+j*2)%5;
+    wall(x,z,10.5,7.2,0,3.55,[wood,'#bd8653',pine,'#c89461','#bb865b'][k]);
+    roof(x,z,11.3,7.95,3.5,2,[slate,clay,teal,'#7c7261',slate][k],.08);
+    for(const dx of [-3.23,3.23])windowAt(x+dx,z+3.65,1.1,1.37,1.52);
+    wall(x,z+3.82,1.42,.46,.34,2.68,dark,1);
+    strip(x,z+4.41,2.3,1.74,0,.39,stone);
+    strip(x-3,z-1.42,.67,.67,4.52,1.53,clay)
+   }
+   break
+  }
+  case 'generator':case 'bake':case 'bunk':case 'timberoffice':{
+   const office=type==='timberoffice',bunk=type==='bunk',station=type==='generator';
+   const w=office?34:bunk?31:station?24:17;
+   if(station){
+    shed(0,0,w,12,5.25,'#b48657',slate);gate(0,6.1,5,4.18,teal);
+    for(const x of [-9,-5,5,9])windowAt(x,6.09,2.4,1.64,1.89);
+    wall(-9,-2,.68,.68,5.3,11,ink);wall(-9,-2,1.08,1.08,10.8,11.14,grey);
+    strip(7,-2,2,2,5.9,1.98,grey)
+   }else{
+    const h=cottage(0,0,w,10,1,office?'#ba723e':bunk?wood:ochre,office?teal:clay,office?11:bunk?9:5);
+    if(office){
+     wall(0,5.5,6.5,1.66,0,h+.66,pine);
+     roof(0,5.1,7.34,4.21,h+.57,1.43,teal,.045);
+     porch(0,6.37,4.94,.72);plane(2.23,6.39,1.36,2.06,1.1,0,'#933d2e')
+    }else if(bunk){for(const x of [-10,-3,6,12])stack(x,0,h+1.4)}
+    else{wall(-6,-1,1.39,1.34,h,9,clay);wall(-6,-1,1.7,1.7,8.74,9.24,stone);logs(6,7,5,4)}
+   }break
+  }
+  case 'foundation':{
+   for(let i=0;i<4;i++)wall((i-1.5)*10,0,.54,11,0,.84,stone);
+   for(const z of [-5.27,0,5.27])wall(0,z,30.5,.57,0,.85,grey);
+   for(let i=0;i<6;i++)strip(1,8,7.6,1.87,i*.22,.2,wood);
+   break
+  }
+  case 'derricks':{
+   for(const [x,z] of [[-11,1],[9,-1]]){
+    wall(x,z,8,8,0,.56,wood);
+    for(const s of [-1,1])for(const t of [-1,1]){
+     const p=(u,v)=>[x+s*(3-u*.98),u*6,z+t*(3-u*.98)+v];
+     polygon([p(0,-.28),p(0,.28),p(2.8,.18),p(2.8,-.18)],ink);
+     polygon([p(0,0),[x+s*2.52,0,z+t*3],[x-s*.18,16.8,z+t*.26],p(2.8,0)],wood);
+    }
+    for(let i=0;i<6;i++){
+     const w=6.5-i*.96;
+     wall(x,z,w,w,i*3,i*3+.26,clay);
+     for(const s of [-1,1])if(i<5){
+      const a=i%2?1:-1,b=w/2,d=b-.48;
+      polygon([[x-a*b,3*i,z+s*b],[x-a*(b-.4),3*i,z+s*b],[x+a*d,3*i+3,z+s*d],[x+a*(d+.4),3*i+3,z+s*d]],wood)
+     }
+    }
+    wall(x,z,.62,.62,.56,16.9,grey);wall(x,z,2.32,2.32,16.77,17.41,teal)
+   }
+   shed(0,3,10,6,3.21,ochre,slate);gate(0,6.06,2.62,2.5,teal);
+   break
+  }
+  case 'airlift':{
+   // Civil cargo helicopter. Cross-sections run from the glazed nose to the tail.
+   yard(0,0,36,29);
+   const red='#c8572d',blue='#34535e',snow='#f4edd8';
+   const circle=(a,r)=>[Math.cos(a)*r,.06,Math.sin(a)*r];
+   for(let i=0;i<32;i++){
+    const a=PI*i/16,b=PI*(i+1)/16;
+    polygon([circle(a,10.32),circle(b,10.32),circle(b,10),circle(a,10)],ivory)
+   }
+   for(const x of [-2,2])strip(x,0,.46,6,.06,.02,ivory);
+   strip(0,0,4,.45,.06,.02,ivory);
+   const ring=(x,h,r,d)=>Array.from({length:12},(_,i)=>[x,h+r*Math.sin(i*PI/6),d*Math.cos(i*PI/6)]);
+   const sections=[[-7.6,2.32,.32,.5],[-6.93,2.39,1.19,1.44],[-5.65,2.51,1.64,1.71],[-4.7,2.53,1.7,1.79],[.5,2.53,1.7,1.79],[2.5,2.7,1.23,1.32],[4.3,2.97,.71,.72],[11.3,3.48,.29,.29],[12.35,5.61,.26,.23]].map(s=>ring(...s));
+   for(let i=1;i<sections.length;i++)for(let j=0;j<12;j++){
+    const a=sections[i-1],b=sections[i],k=(j+1)%12;
+    const col=i<=3&&j<6?blue:i===8||i===1||i<=6&&(j===0||j===5||j>=7&&j<=10)?red:snow;
+    polygon([a[j],a[k],b[k],b[j]],col,.83+.17*Math.sin(j*PI/6))
+   }
+   for(const s of [-1,1]){
+    for(let i=0;i<4;i++)plane(-3.92+i*1.16,s*1.83,.72,2.6,.68,0,blue,0);
+    wall(-1.5,s*.66,4.8,1.06,3.87,4.8,stone);
+    wall(-1,s*1.73,6,.63,1.39,1.95,red);
+    for(const x of [-5.5,1]){
+     const z=s*(x===1?2.02:.58);
+     wall(x,z,.48,.36,.1,.76,ink);wall(x,z,.16,.17,.43,2.15,grey)
+    }
+   }
+   wall(-1.4,0,.35,.35,4.2,5.94,ink);
+   for(let i=0;i<5;i++){
+    const a=i*PI*.4+.24,blade=(r,w)=>[-1.4+r*Math.cos(a)-w*Math.sin(a),5.87,r*Math.sin(a)+w*Math.cos(a)];
+    for(const [start,end,col] of [[.1,9.66,ink],[9.66,10.15,ochre]])polygon([blade(start,-.2),blade(start,.2),blade(end,.2),blade(end,-.2)],col)
+   }
+   for(const a of [0,2.094,4.189]){
+    const p=(r,w)=>[12.33+Math.cos(a)*r,5.38+Math.sin(a)*r+w,.35];
+    polygon([p(0,-.12),p(0,.12),p(1.71,.12),p(1.71,-.12)],ink)
+   }
+   for(const [x,z] of [[-14,6],[-14,8],[-12,8],[12,8]]){wall(x,z,1.76,1.71,.05,1.54,pine);strip(x,z,.19,1.76,1.54,.06,ivory)}
+   break
+  }
+  case 'twolevels':{
+   // Only the two storeys and their functions are documented.
+   const wallCol='#d9b477';
+   wall(0,0,31,13,0,.53,stone);
+   wall(0,-6.2,30,.6,.53,9.73,wallCol);
+   for(const s of [-1,1]){
+    wall(s*14.77,0,.54,12.5,.53,9.73,wallCol);
+    for(const y of [1.71,6.52])for(const z of [-3.6,0,3.6])windowAt(s*15.05,z,y,2,2.22,s*PI/2)
+   }
+   wall(0,0,30,12.74,5.08,5.47,grey);
+   wall(1.2,0,.46,12,.53,5,wallCol);
+   for(const x of [-10,-4]){
+    wall(x,1,4.22,3.46,.53,1.1,stone);
+    wall(x,1,3.68,3,1.1,2.91,teal);
+    wall(x,1,2.58,2.5,2.91,3.44,grey);
+    wall(x,1,3.7,3.24,3.44,4.16,clay);
+   }
+   for(const x of [-10,-3,4,11]){
+    wall(x,1,5.4,2.33,5.47,6.64,teal);
+    wall(x,1,5.84,2.5,6.64,6.87,ivory);
+    wall(x,1,2.72,1.57,6.87,8.06,grey);plane(x,1.8,1.77,7.25,.55,0,ink)
+   }
+   const cut=surfaces.length;
+   wall(0,6.14,30,.57,.53,9.73,wallCol);
+   for(let i=-4;i<=4;i++)for(const y of [1.72,6.55])if(i||y>6)windowAt(i*3.23,6.46,y,2.09,2.24);
+   for(const y of [5.06,9.54])strip(0,6.5,30.18,.27,y,.37,ivory);
+   porch(0,6.45,4,.55);wall(0,0,31,13.3,9.73,10.14,slate);
+   for(const x of [-11,-7,7,11])wall(x,-3,1.05,1.17,10.14,11.73,grey);
+   for(let i=cut;i<surfaces.length;i++)surfaces[i].cover=true;
+   break
+  }
+
   case 'tents':case 'survey':case 'trench':{
    if(type!=='tents'){
     for(let i=0;i<4;i++)wall(-8-i*1.71,-4-i*1.4,28-i*4,25-i*4,i*1.16,i*1.16+1.24,['#a18663','#b6956d','#8a806b','#989463'][i]);
@@ -397,8 +527,8 @@ function buildKrasnoe(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,
    }
    break
   }
-  case 'school':case 'office':case 'dorm':{
-   const office=type==='office',school=type==='school';
+  case 'school':case 'directorate':case 'dorm':{
+   const office=type==='directorate',school=type==='school';
    const w=office?28:31,d=office?12:10;
    const h=cottage(0,0,w,d,2,office?'#e7d4a0':school?'#9b6848':'#c3845b',office?slate:school?grey:clay,office?9:11,
     {logs:school,paint:office?teal:ivory,sideCols:3});
