@@ -66,6 +66,7 @@ const cityAlbum=[
  ...portAlbum,...yardAlbum,...airAlbum,...riverAlbum
 ];
 const albumById=new Map(cityAlbum.flatMap(d=>[d.id,...d.also||[]].map(id=>[id,d])));
+const modelForPlace=id=>krasnoe.models.get(id)||albumById.get(id);
 const miniatureCache=new Map();
 function makeMiniature(key){
  if(miniatureCache.has(key))return miniatureCache.get(key);
@@ -442,6 +443,7 @@ function makeMiniature(key){
  buildAirport(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
  buildTerminal(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
  buildRiver(key,{surfaces,polygon,wall,strip,roof,plane,windowAt,body,porch,railing,gable,ivory,stone,trim,grey,dark,wood});
+ buildKrasnoe(key,{wall,strip,roof,plane,windowAt,body,porch,stack,ivory,stone,trim,dark,wood,grey});
  const pts=surfaces.flatMap(f=>f.p),ranges=[0,1,2].map(i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))]);
  const size=ranges.map(([a,b])=>b-a),centre=ranges.map(([a,b])=>(a+b)/2);
  const model={surfaces,size,centre};miniatureCache.set(key,model);return model
@@ -455,7 +457,7 @@ function timberType(b){
  return timberExamples.get(b.e.id)||cityAlbum.find(e=>e.key==='wood'+((b.levels===2?2:0)+(b.id%2)))
 }
 function attachMiniature(b){
- const shell=b.e?.id==='post-shell',ref=albumById.get(shell?'95912820':b.e?.id)||shopDesigns.get(b.e?.id)||timberType(b);
+ const shell=b.e?.id==='post-shell',ref=modelForPlace(shell?'95912820':b.e?.id)||shopDesigns.get(b.e?.id)||timberType(b);
  if(!ref)return;
  const m=makeMiniature(shell?'shell':ref.key);
  let angle=.04,scale=Math.min(1/27,b.len/(m.size[0]*.91)),x=b.x,z=b.z,sx=1,sz=1;

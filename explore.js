@@ -58,7 +58,9 @@ function refresh(){
  $('year').style.setProperty('--pos',(opts.year-1918)/73*100+'%');
  const rows=chronicle.years[opts.year];$('newsTitle').textContent='События '+opts.year+' года  ›';
  $('items').replaceChildren();$('feed').hidden=!opts.feed;
- for(const row of rows.slice(0,5)){
+ const local=area==='red'?rows.filter(r=>matching(r)?.sheet==='red'||krasnoe.many.has(r.id)):[];
+ if(local.length)$('newsTitle').textContent='Красное · '+opts.year+' г.  ›';
+ for(const row of (local.length?local:rows).slice(0,5)){
   const e=matching(row);
   const title=row.id===116?'Санитарный рейс И. Ф. Черемушникова':row.id===74?'Рейс Водопьянова на Сахалин':row.text.replace(/^\(требует уточнения\)\s*–?\s*/,'').split('. ')[0];
   btn($('items'),title,()=>read(row),'item','<b>'+(e?'<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor"><path d="M3 13 13 3M5 3h8v8"/></svg>':'·')+'</b><span>'+esc(title)+'</span>').title=row.text;
@@ -66,9 +68,9 @@ function refresh(){
  dirty=true;
 }
 function setYear(n,reset=true){
- if(reset&&mode==='coast')close();
+ if(reset&&(mode==='coast'||mode==='village'))close();
  opts.year=clamp(Math.round(+n)||1984,1918,1991);
- if(!contextChoice&&reset)opts.context=!timer&&opts.year>=1970;
+ if(!contextChoice&&reset)opts.context=!timer&&opts.year>=1970&&!krasnoe.stops.has(selected?.id);
  if(reset&&selected&&!valid(selected)){
   const ref=albumById.get(selected.id);
   if(ref?.stages&&valid(yardEntry(ref,opts.year)))selected=yardEntry(ref,opts.year)
@@ -286,7 +288,8 @@ function record(e){
  const y=e.record===93?'Открытие · 1932':e.namesByYear?.[opts.year]?opts.year:e.dateLabel||(e.attestedYears?e.attestedYears.join(' · '):e.year||'Без даты');
  add('<div class="kicker">'+esc(y)+' · '+esc(localName())+'</div>');
  const modelRef=albumById.get(e.id)||buildings.find(b=>b.e===e)?.ref;
- if(modelRef?.site)quayControls(modelRef);
+ villageNav(e);
+ if(modelRef?.site&&!modelRef.village)quayControls(modelRef);
  if(e===earlyRiver){btn(out,'Все остановки у Каморы',riverMenu,'archAccess');riverChoices()}
  if(e.areaOnly&&!e.hydro){
   btn(out,'Аэропорт · все остановки',airMenu,'archAccess');
@@ -299,7 +302,9 @@ function record(e){
  }
  add('<p>'+esc(e.note||r?.text||e.registryDetail||'Запись из городского реестра.')+'</p>');
  if(e.registryDetail&&e.registryDetail!==e.note)add('<p>'+esc(e.registryDetail)+'</p>');
- if(modelRef?.industry){
+ if(modelRef?.village){
+  add('<small>Условная модель. Пунктир показывает примерное место. Год свидетельства может отличаться от года постройки.</small>')
+ }else if(modelRef?.industry){
   add('<small>Типовая модель производства. По летописи известен вид предприятия. Положение, размеры и облик цехов условны.</small>')
  }else if(modelRef?.site){
   add('<small>'+esc(modelRef.basis)+(modelRef.known?'':' Пунктиром отмечено примерное место.')+'</small>')
@@ -324,7 +329,9 @@ function record(e){
   if(modelRef===terminalStudy)btn(out,'Что известно о 1957 годе',()=>goPlace(byId.get('airport-1957'),1957));
   if(e.id==='airport-1941')btn(out,'К стоянке и аэровокзалу',()=>airOverview());
  }
- if(!modelRef&&!e.areaOnly&&!e.localOnly&&e.archive!=='portArchive')add('<small>'+(!e.p?'Пунктир обозначает район поиска. Место и форма модели условны.':'Контур на картографической основе. Облик здания реконструирован условно.')+'</small>');
+ if(e.noStructure)add('<small>Пунктир показывает район поиска. Отдельное здание по этой записи не установлено.</small>');
+ else if(!modelRef&&!e.areaOnly&&!e.localOnly&&e.archive!=='portArchive')add('<small>'+(!e.p?'Пунктир обозначает район поиска. Место и форма модели условны.':'Контур на картографической основе. Облик здания реконструирован условно.')+'</small>');
+ villageLinks(e);
  if(e.archive==='upperProngeArchive')add('<img src="upper-pronge-ams.jpg" alt="Верхнее Пронге на листе NN 54-11">');
  if(e.archive==='portArchive')portGallery();
  if(e.attestedYears?.length>1)group(e.attestedYears,e.attestedYears.indexOf(opts.year),i=>setYear(e.attestedYears[i]));
@@ -344,7 +351,8 @@ function goPlace(e,y){
  if(e.season){opts.weather=e.season==='winter'?2:0;opts.traffic=true;opts.water=true;riverEpoch=t}
  if(!e.p)opts.approx=true;
  const date=y&&valid(e,y)?y:valid(e)?opts.year:e.year||e.visibleFrom||opts.year;
- if(!contextChoice)opts.context=date>=1970;
+ const guided=krasnoe.stops.has(e.id);
+ if(!contextChoice)opts.context=date>=1970&&!guided;
  setYear(date,false);
  const [x,z]=placed.get(e);let d=e.p?15:clamp((e.mapSize||17)*1.24,15,99);
  if(W<700&&e.radius)d=Math.max(d,5.4* Math.min(e.radius,12));
@@ -357,17 +365,22 @@ function goPlace(e,y){
  if(model){
   const yaw=model.yaw;
   const a=model.ref.key==='ped'?10:model.ref.key==='post'?25:yaw;
-  const offset=W>800?model.ref.hydro?Math.min(.145,184/Math.max(H*1.02,Math.min(H*1.52,W*1.55))):.145:0;
+  const offset=guided?villageOffset():W>800?model.ref.hydro?Math.min(.145,184/Math.max(H*1.02,Math.min(H*1.52,W*1.55))):.145:0;
   d=Math.max(4.05,model.detailSize*(W<700?4.7:3.35));
+  if(model.ref.village)d=Math.max(2.2,model.detailSize*(W<=700?4.9:3.5),model.h*6.6);
+  if(guided&&W>700)d*=Math.max(1,1.05*H/(W-388));
   if(model.ref.yard)d=Math.max(2.15,model.detailSize*(W<700?4.45:3.14),model.h*(W<700?7.4:5.75));
   if(model.ref.airport||model.ref.hydro){
    d=Math.max(1.7,model.detailSize*(W<700?4.44:3.14),model.h*(W<700?6.1:4.65))
   }
   jump({x:x+Math.cos(a*rad)*d*offset,z:z+Math.sin(a*rad)*d*offset,d,p:model.ref.key==='mess'?52:model.ref===canteenRecord?45:model.ref.hydro&&model.ref.transport?26:model.ref.key==='heli'?36:32,a},swap?1:900);
- }else jump({x,z,d,p:39,a:swap?24:cam.a},swap?1:900);
+ }else if(e.noStructure)jump(villageArea(e),swap?1:900);
+ else jump({x,z,d,p:39,a:swap?24:cam.a},swap?1:900);
+ if(guided&&!swap)move.lift=Math.max(0,dist(x-cam.x,z-cam.z)*.65-4);
  record(e)
 }
 function read(row){
+ if(villageJournal(row))return;
  const e=matching(row);
  if(e){goPlace(e,row.y||opts.year);if(row.text!==e.note&&row.text!==e.registryDetail)add('<h3>Из летописи</h3><p>'+esc(row.text)+'</p>');return}
  pause();showPanel('story','Летопись · '+(row.y||opts.year));add('<p>'+esc(row.text)+'</p>');link(row.sourceLabel||'Перейти к источнику',row.url||yearURL(row.y||opts.year,row.id));
@@ -409,6 +422,7 @@ function query(){
  function filter(){
   results.replaceChildren();
   const q=normal(input.value),test=s=>q.split(' ').every(a=>normal(s).includes(a));
+  if(q)for(const route of krasnoe.routes)if(test(route.title+' '+route.subtitle))btn(results,route.title+' · '+route.subtitle,()=>villageOverview(route),'archAccess');
   const matches=q?allPlaces.filter(e=>test([e.name,e.dateLabel||e.year,e.mapLabel,e.keywords,albumById.get(e.id)?.place,e.namesByYear&&Object.values(e.namesByYear)].join(' '))).sort((a,b)=>Number(normal(b.name).startsWith(q))-Number(normal(a.name).startsWith(q))):[port,postOffice,clinic,mobil,byId.get('upper-pronge-fishery'),byId.get('chardbakh-school')];
   for(const e of matches.slice(0,65))btn(results,e.name,()=>goPlace(e,e.year||e.visibleFrom),'row','<b>'+esc(e.dateLabel||e.year||'—')+'</b><span>'+esc(e.name)+'</span>');
   if(q){
@@ -436,6 +450,8 @@ function layers(){
 }
 function town(a){
  if(a.id==='city'){goView(0);return}
+ const route=krasnoe.routes.find(r=>r.id===a.id);
+ if(route){villageOverview(route);return}
  const e=byId.get(a.place);
  if(e){goPlace(e);return}
  district();const [x,z]=regionPoint(a.lon,a.lat);jump({x,z,p:66,a:0,d:35},1);
@@ -443,6 +459,7 @@ function town(a){
 }
 function placesPanel(){
  showPanel('places','Город и район');
+ btn(out,'Красное и Самоцветы · 20 остановок',()=>villageOverview(krasnoe.routes[0]),'stationAccess');
  btn(out,'Архитектура · '+cityAlbum.length+' моделей',()=>openArchitecture(),'archAccess');
  btn(out,'Полёты над Амуром · 1930–1948',()=>flightLog.open(1930),'stationAccess');
  btn(out,'Гидроаэропорт у Каморы',riverMenu,'archAccess');
@@ -492,6 +509,7 @@ function tourStop(){
 }
 function cinema(){
  showPanel('cinema','Экскурсии');
+ btn(out,'Красное и Самоцветы · 20 остановок',()=>villageOverview(krasnoe.routes[0]),'stationAccess');
  btn(out,'Архитектура · модели, фото и схемы',()=>openArchitecture(),'archAccess');
  btn(out,'Полёты над Амуром · 1930–1948',()=>flightLog.open(1930),'stationAccess');
  btn(out,'Гидроаэропорт у Каморы',riverMenu,'archAccess');
@@ -511,6 +529,7 @@ function cinema(){
  link('Транспортная карта и источники','atlas.html#traffic-1984')
 }
 function hashView(){
+ if(mode==='village')return '#'+villageRoute.id;
  if(mode==='coast')return '#coast/'+opts.year;
  if(follow?.hydro)return '#flight-'+flightAt(follow.since).key;
  return '#view/'+[opts.year,area,...['x','z','d','a','p'].map(k=>+cam[k].toFixed(2)),opts.light,opts.weather,selected?.id||'',...['context','trees','labels','traffic','plan','buildings','approx','mark','feed','water'].map(k=>Number(!!opts[k])),...(pairYear||opts.modernAxis?[pairYear,split,Number(!!opts.modernAxis)]:[])].join('/')
@@ -681,6 +700,8 @@ function restore(hash){
  if(hash==='#port-tour'){visitQuay(0);Object.assign(cam,move.to);move=null;return}
  if(hash==='#harbor'){harborView();Object.assign(cam,move.to);move=null;return}
  if(hash==='#district'){district();return}
+ const village=krasnoe.routes.find(route=>hash==='#'+route.id);
+ if(village){villageOverview(village);Object.assign(cam,move.to);move=null;return}
  if(hash==='#night'){opts.light=3;refresh();return}
  if(hash==='#tour'){goView(0);tour=1;tourStop();return}
  if(hash){

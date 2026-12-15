@@ -212,3 +212,17 @@ body:has(#ride.inFlight) #feed{display:none}
  .riverChoices .riverSeason,.riverStart{font-size:12px;min-height:32px}
  .riverStart{padding:7px}
 }
+.villageTabs{display:flex;padding:3px;background:#0003;border-radius:10px;margin:0 0 12px}
+.villageTabs button{flex:1;padding:9px 4px;font-size:13px;border-radius:8px}
+.villageTabs [aria-pressed=true]{color:#ffe0ac;background:#ffddaa21;font-weight:650}
+#panel[data-mode=village] .row span{flex:1}
+#panel[data-mode=village] .row:after{content:"›";color:var(--accent);line-height:1;font-size:18px}
+body:has(#panel[data-mode=village],#panel[data-mode=record] .villageNav) #feed{display:none}
+#panel[data-mode=record]:has(.villageNav) small{display:block;margin:6px 0}
+#panel[data-mode=record]:has(.villageNav) .action{margin:5px 5px 4px 0}
+@media(max-width:700px) and (min-height:570px){
+ #panel[data-mode=village]{top:auto;bottom:89px;max-height:34dvh}
+ #panel[data-mode=village] #panelHead{padding:10px 12px 5px 16px}
+ #panel[data-mode=village] h2{font-size:20px}
+ .villageTabs{position:sticky;top:0;background:#1a2029;z-index:1}
+}

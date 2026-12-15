@@ -2,8 +2,8 @@
 function makeApproximateModels(T, entries, addBuilding, scene) {
  const groups = new Map(), models = new Map();
  for (const e of new Set(entries)) {
-  if (e.p || e.sharedModel) continue;
-  const key = [e.sheet || 'city', ...e.xy].join('/');
+  if (e.p || e.sharedModel || e.noStructure) continue;
+  const key = [e.sheet || 'city', ...(e.sketch||e.xy)].join('/');
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push(e);
  }
@@ -50,7 +50,8 @@ function makeApproximateModels(T, entries, addBuilding, scene) {
   group.sort((a,b)=>(a.year||9999)-(b.year||9999)||String(a.id).localeCompare(String(b.id)));
   for (const [i,e] of group.entries()) {
    const angle=i*2.39996323, distance=gap*Math.sqrt(i);
-   const x=e.xy[0]+distance*Math.cos(angle), z=e.xy[1]+distance*Math.sin(angle);
+   const [u,v]=e.sketch||e.xy;
+   const x=u+distance*Math.cos(angle), z=v+distance*Math.sin(angle);
    const name=e.name.split(' · ').at(-1).toLowerCase();
    let kind='house';
    if (!e.id.startsWith('block-')) {
