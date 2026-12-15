@@ -226,3 +226,13 @@ body:has(#panel[data-mode=village],#panel[data-mode=record] .villageNav) #feed{d
  #panel[data-mode=village] h2{font-size:20px}
  .villageTabs{position:sticky;top:0;background:#1a2029;z-index:1}
 }
+
+#content .sail{display:flex;width:100%;margin:8px 0 12px;padding:12px;background:#a5dbd421;color:#b5eee4;gap:8px;font-size:13px;font-weight:600}
+#content .sail::before{content:'▶';font-size:11px}
+#content .sail:hover{background:#a5dbd434}
+.omBoard{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24;margin:14px 0;padding:12px 0;color:#eae5da;font-size:13px}
+.omBoard div:last-child{text-align:right}
+.omBoard div:nth-child(2){text-align:center;font-size:11px;color:#99dcd0}
+.omBoard b,.omBoard span{display:block;color:#ffda9d;font-size:21px;line-height:1.26;font-weight:500;font-variant-numeric:tabular-nums}
+.omBoard span{color:#99dcd0}
+body:has(#ride:not([hidden])) #feed{display:none}

@@ -1,5 +1,5 @@
 'use strict';
-// Visual vocabulary for the two stops. No measured façades are known.
+// Visual vocabulary for local routes. Façades are illustrative.
 function buildKrasnoe(key,{wall,strip,roof,plane,windowAt,body,porch,stack,ivory,stone,trim,dark,wood,grey}){
  if(!key.startsWith('village-'))return;
  const type=key.slice(8);
@@ -32,6 +32,122 @@ function buildKrasnoe(key,{wall,strip,roof,plane,windowAt,body,porch,stack,ivory
   for(const s of [-1,1])for(let i=0;i<3;i++)windowAt(x+s*w/2,z+(i-1)*d*.3,h-2.67,1.85,1.68,s*PI/2,trim)
  }
  switch(type){
+  case 'earlyclass':case 'office':case 'soviet':case 'music':{
+   const school=type==='earlyclass',music=type==='music',older=type==='office';
+   const col=school?pine:music?'#8fbbb2':older?ochre:'#d99a68',w=music?16:older?22:20;
+   const h=cottage(0,-1,w,9,1,col,school?slate:older?clay:teal,school?7:5,{logs:older||school});
+   if(school||older)stack(-5,-1,h+1.6);
+   if(music){wall(-5,3.98,3.35,.17,1.66,2.52,ink);for(let i=0;i<8;i++)strip(-6.47+i*.42,4.1,.35,.1,1.7,.48,ivory)}
+   if(!school&&!music){
+    wall(0,-1,.12,.12,h,h+5,wood);
+    strip(1.13,-1,2.2,.09,h+3.68,1.32,'#ab432e',0);
+    plane(2.48,3.55,1.8,1.5,.9,0,'#9b412d')
+   }
+   break
+  }
+  case 'campus':{
+   // Contemporary school footprint, with its wings aligned to the long street façade.
+   const wing=(x,z,w,d,n,cols,color)=>{
+    const h=body(x,z,w,d,n,color,cols,{win:1.9,wh:2.05,step:3.64,sideCols:3});
+    wall(x,z,w+.32,d+.32,h,h+.55,slate);
+    strip(x,z,w-.55,d-.55,h+.53,.13,'#859096');return h
+   };
+   wing(-5.4,9.1,65.8,13.3,2,20,'#dec191');
+   wing(-29.5,-.4,17.4,5.8,2,5,'#c38b63');
+   wing(6,-2.61,11.9,10.2,2,4,ochre);
+   wing(13.71,-16.2,27.29,17.25,2,8,'#ce996e');
+   wall(-3.9,15.87,8.5,1.05,0,7.53,teal);
+   for(let j=0;j<2;j++)for(let i=-1;i<=1;i++)windowAt(-3.9+i*2.35,16.42,1+j*3.47,2,2.43);
+   porch(-3.9,16.48,5.7,.67);
+   for(let i=0;i<5;i++)wall(-28+i*11,7.4,1.46,1.55,8.22,8.97,grey);
+   break
+  }
+  case 'flats':case 'club':{
+   const club=type==='club',w=club?36:28,d=club?14:10;
+   const h=body(0,-.7,w,d,2,club?'#e4be85':'#b78d65',club?10:9,{step:club?3.9:3.1,win:club?2.12:1.37,skip:(i,j)=>club?i===4||i===5:!j&&i===4});
+   if(club){
+    wall(0,6.6,8.6,1.5,.12,h+.38,teal);
+    for(let i=-1;i<=1;i++)windowAt(i*2.36,7.38,4.5,2.09,2.78);
+    porch(0,7.44,6,.68);wall(0,-.7,w+.43,d+.46,h,h+.46,slate);
+    strip(0,7.5,8.85,.22,h-.14,.51,ivory);
+   }else{roof(0,-.7,w+.62,d+.66,h,2.05,slate,.07);porch(0,4.3,3.3,.67);stack(-7,-.7,h+1.6);stack(7,-.7,h+1.6)}
+   break
+  }
+  case 'farm':case 'timber':case 'lumber':{
+   const farm=type==='farm',mill=type==='lumber';
+   yard(0,0,38,23);shed(-6,-5,22,10,farm?4.7:5.7,wood,farm?clay:slate);
+   gate(-7,.06,4.2,3.7,teal);
+   for(const i of [-14,-11,-2,2])windowAt(i,.04,1.86,1.36,1.4);
+   if(farm)cottage(11,-4,12,8,1,ochre,teal,3);
+   else{shed(11,-4,10.5,10,5.12,pine,clay);gate(11,1.1,5,4,wood)}
+   if(mill){
+    for(let i=0;i<3;i++)for(let j=0;j<8;j++)strip(-12+i*12,6,9,3.8,.12+j*.29,.22,j%2?'#deb57c':'#bb8551',0);
+    for(let s of [-1,1])strip(s*16,6,.19,4,.1,2.44,slate);
+    stack(11,-4,6.6)
+   }else if(!farm){
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)logs(-12+i*12,5+j*3.5,10,5+i+j);
+    for(const x of [-15,-4,8])strip(x,1,1.87,1.36,.1,1.16,grey)
+   }else{
+    for(let i=-5;i<=5;i++)wall(i*3.1,9,.23,.22,0,1.62,wood);
+    for(let j of [.52,1.16])strip(0,9,31,.18,j,.17,plank,0)
+   }
+   break
+  }
+  case 'electro':case 'depot':{
+   const motor=type==='electro';
+   yard(0,0,36,21);shed(0,-4,31,11,motor?7.2:5.63,motor?'#bf8063':ochre,slate);
+   if(motor){
+    for(let i=-4;i<=4;i++)windowAt(i*3.2,1.56,4.71,2.53,1.75);
+    for(let s of [-1,1])gate(s*10,1.65,5,4.14,teal);
+    wall(0,2,9,5,0,3.87,ivory);wall(0,2,9.48,5.44,3.87,4.18,teal);
+    porch(0,4.55,2.8,.44);
+    for(let s of [-1,1])for(let i=0;i<3;i++){
+     wall(s*(8+i*2.41),7,1.75,2,.1,1.88,grey);
+     for(const j of [-.47,0,.47])strip(s*(8+i*2.41)+j,7,.21,.23,1.87,.58,ivory)
+    }
+   }else{
+    for(let i=-2;i<=2;i++)gate(i*6,1.57,5,4.53,i%2?teal:grey);
+    for(const x of [-9,4]){
+     wall(x,7,5.8,2.3,.55,1.07,ink);wall(x+1.71,7,1.95,2.19,1,2.84,ochre);
+     wall(x+1.71,7,2,2.23,1.83,2.55,glass);wall(x-1.11,7,3.65,2.35,1,2.14,clay);
+     for(const i of [-2,1.92])wall(x+i,7,1.01,2.47,.05,1.08,dark)
+    }
+   }
+   break
+  }
+  case 'mechanic':case 'slip':{
+   const ship=type==='slip';
+   yard(0,0,56,28);
+   shed(-12,1,23,11,6.2,pine,slate);
+   for(let i=0;i<5;i++)windowAt(-21+i*3,6.6,2.4,1.54,2.34);
+   gate(-4.3,6.6,4.2,4.4,teal);stack(-18,1,7.87);
+   shed(-12,-9,16,6,3.6,ochre,clay);
+   if(ship){
+    shed(13,5,20,13,9.5,'#ad7459',teal);
+    gate(13,11.61,11,7,slate);
+    for(let i=0;i<5;i++)windowAt(5+4*i,11.64,7.74,2.66,1.26);
+    for(let i=0;i<13;i++)strip(13,-3.3-i*1.6,7,.5,.065,.115,wood,0);
+    for(let s of [-1,1])strip(13+s*2.3,-12, .36,22,.17,.17,slate,0);
+    for(let i=0;i<4;i++)strip(-21+i*5.61,10,3.42,1.9,.05,1.42,grey)
+   }else{
+    for(let i=0;i<3;i++)logs(-19+i*7,10,5.64,5);
+    shed(13,-5,15,9,4.6,wood,clay);gate(13,-.45,5.4,3.8,teal)
+   }
+   break
+  }
+  case 'landing':{
+   // Floating stage and a short gangway to the shore.
+   wall(0,-4,42,8,0,.91,ink);wall(0,-4,42.42,8.27,.91,1.21,plank);
+   for(const x of [-19,-14,-8,0,8,14,19])wall(x,-7.91,.54,.52,.9,1.91,dark);
+   for(let i=-9;i<=9;i++)strip(i*2.24,-4,.09,7.57,1.21,.04,pine,1);
+   wall(0,8.55,4.6,17.7,.83,1.18,wood);
+   for(const s of [-1,1]){
+    for(let i=0;i<=6;i++)strip(s*2.17,i*2.77,.16,.18,1.16,1.15,ivory);
+    strip(s*2.17,8.42,.15,17,2.26,.14,teal,0)
+   }
+   for(const x of [-16,16]){wall(x,-1,.22,.22,1.2,5.1,teal);wall(x,-1,.6,.62,5.1,5.7,ivory)}
+   break
+  }
   case 'mill':{
    yard(0,0,40,22);
    shed(-4,-2,25,11,6.6,pine,slate);

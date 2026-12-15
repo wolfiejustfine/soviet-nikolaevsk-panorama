@@ -338,6 +338,7 @@ function positionOnSheet(m){
  return true;
 }
 function modelInYear(m){
+ if(m.e.siteFrom&&year<m.e.siteFrom)return false;
  if(!m.approximate)return onDate(m.e,year);
  if(chapter&&!centreKeys.has(m.e.id))return false;
  if(m.e===port&&year===1960&&entry===port)return false;
@@ -666,7 +667,8 @@ function show(keepRiver=false,holdView=false){
  menu.add(new Option('Без даты · Дом у пристани',pier.id));if(!chapter)menu.add(new Option('Без даты · Угольный причал',coal.id));if(!chapter)for(const place of undatedRings)menu.add(new Option((place.dateLabel||'Без даты')+' · '+place.name,place.id));menu.value=entry?.id||'';
  $('eventTitle').textContent=entry?placeTitle(entry,year):'Нижний Амур';
  $('eventText').textContent=entry?(entry.note||('Год постройки — '+entry.year+'.')):'События этого года доступны в летописи. Точная привязка объектов к карте пока не установлена.';
- if(approximateModels.has(entry))$('eventText').textContent+=' Форма модели и её положение внутри района поиска условны.';
+ if(entry?.siteFrom>year)$('eventText').textContent+=' На этот год известны документы фонда. Здание пока не показано.';
+ else if(approximateModels.has(entry))$('eventText').textContent+=' Форма модели и её положение внутри района поиска условны.';
  if(entry?.registryDetail) $('eventText').textContent += ' '+entry.registryDetail;
  const sourceLink=$('source');
  sourceLink.hidden=!entry||entry===coal;

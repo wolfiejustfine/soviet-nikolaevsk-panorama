@@ -179,7 +179,7 @@ function prepare(){
   buildings.push(b);
  }
  const sites=studies.filter(d=>here(byId.get(d.id)));
- if(area==='red')sites.push(...krasnoe.models.values());
+ for(const ref of villageGuide.models.values())if(here(byId.get(ref.id)))sites.push(ref);
  for(const p of (area==='city'?[...data.footprints,...airportFootprints]:data.footprints||[])){
   if(p.length<3)continue;
   // Suppress the composite modern hospital footprint beneath the protected wings.
@@ -228,7 +228,7 @@ function prepare(){
   }
  }
  if(area!=='city'&&yards.length)green=green.filter(({x,z,h})=>!yards.some(inside=>inside(x,z,h*.65)));
- if(area==='red')villageLandscape();
+ if(['red',rightBank.K,rightBank.P].includes(area))villageLandscape();
 }
 function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,1.7,2400/W);
@@ -551,7 +551,7 @@ function drawSearchArea(){
  const e=selected,[x,z]=placed.get(e),site=e.id==='red-boarding'?[1.02,.52,2.29]:modelForPlace(e.id)?.site;
  const polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
  c.setLineDash([6,5]);
- if(site&&(cam.d<14||albumById.get(e.id)?.yard&&cam.d<29)){
+ if(site&&!(e.siteFrom>opts.year)&&(cam.d<14||albumById.get(e.id)?.yard&&cam.d<29)){
   const p=box(x,z,site[0]+.09,site[1]+.09,site[2]*rad);
   c.setLineDash([4,5]);line(ground([...p,p[0]]),'#fff2c3',1.65)
  }else if(polyline)line(ground(polyline),'#ffdf97',2.4);
@@ -575,7 +575,7 @@ function signage(){
   place(-188.5,-41.04,.04,'Сергеевка · аэродром',byId.get('airport-1941'));
  if(selected&&here(selected)){
   const [x,z]=placed.get(selected);
-  const b=buildings.find(b=>b.e===selected&&b.parts);
+  const b=buildings.find(b=>b.e===selected&&b.parts&&visibleRecord(b));
   const anchor=b?b.h+.1:.35+(selected.levels||1)*.15;
   if(b?.ref?.site&&(cam.d<14||b.ref.yard&&cam.d<29)){
    // Anchor to the actual high point instead of the centre of a long factory.
@@ -590,7 +590,7 @@ function signage(){
      place(x,z,.17,'Гидроаэропорт',selected,true)
     }else place(b.x,b.z,0,selected.mapLabel||b.ref.title,selected,true,ceiling)
    }else place(u,v,top+.07,selected.mapLabel||selected.name,selected,true)
-  }else place(x,z,anchor,(krasnoe.stops.get(selected.id)?.label||selected.namesByYear?.[opts.year]||selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
+  }else place(x,z,anchor,(villageGuide.stops.get(selected.id)?.label||selected.namesByYear?.[opts.year]||selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
  }
  if(area==='district'){
   for(const t of [...riverPlaces].sort((a,b)=>Number(b.id==='city')-Number(a.id==='city'))){
@@ -610,10 +610,10 @@ function signage(){
     }
     continue
    }
-   if(!opts.buildings||!b.e||!visibleRecord(b)||b.e===selected||!(b.e.year||b.e.visibleFrom)||!valid(b.e)||b.e.registryAddress&&!b.e.archive||!b.e.p&&!b.e.archive&&!b.ref?.site||b.e.id.startsWith('port')&&!b.ref?.yard)continue;
+   if(!opts.buildings||!b.e||!visibleRecord(b)||b.e===selected||!(b.e.year||b.e.visibleFrom)||!valid(b.e)||b.e.registryAddress&&!b.e.archive&&!b.ref?.village||!b.e.p&&!b.e.archive&&!b.ref?.site||b.e.id.startsWith('port')&&!b.ref?.yard)continue;
    if(!opts.approx&&b.approx)continue;
    if(b.ref?.village){
-    if(cam.d<36)place(b.x,b.z,b.h+.12,b.ref.short,b.e);
+    if(cam.d<49)place(b.x,b.z,b.h+.12,b.ref.short,b.e);
     continue
    }
    if(b.ref?.fishery){
@@ -626,6 +626,7 @@ function signage(){
  }
 }
 function visibleRecord(b){
+ if(b.e?.siteFrom>opts.year)return false;
  if(b.ref?.key==='f13'&&riverFocus!==null)return false;
  if(!riverSeasonMatches(b.e))return false;
  if(!b.e)return opts.context&&!(opts.approx&&b.coveredBy?.some(e=>valid(e)));
@@ -647,7 +648,7 @@ function render(low=false){
  }
  if(!night&&area!=='district')for(const b of draw)if(!low||cam.d<22||!b.tree)shadow(b);
  // A dashed footprint marks a provisional location even without a selection.
- if(area!=='city'&&area!=='district'&&cam.d<36&&opts.approx){
+ if(area!=='city'&&area!=='district'&&cam.d<49&&opts.approx){
   c.save();c.setLineDash([4.3,4.6]);
   for(const b of draw)if((b.ref?.fishery||b.ref?.village)&&b.approx&&b.e!==selected){
    const [w,d,a]=b.ref.site;
@@ -724,7 +725,7 @@ function vessel(r,t){
  const [x,z,a]=r.at(t),ca=Math.cos(a),sa=Math.sin(a),air=r.kind==='air',height=air?5.3:0;
  const [u,v,k]=project(x,z,height);
  if(u<-120||v<-120||u>W+120||v>H+120)return;
- const scale=(air?1.85:r.kind==='steam'?1.76:1.18)*clamp(23/k,1,1.8);
+ const scale=r.crossing?.79:(air?1.85:r.kind==='steam'?1.76:1.18)*clamp(23/k,1,1.8);
  const pt=(f,s,y=0)=>project(x+(f*ca-s*sa)*scale,z+(f*sa+s*ca)*scale,height+y*scale);
  const part=(points,fill,edge)=>poly(points.map(p=>pt(...p)),fill,edge,.62,g);
  const white=night?'#aab9cf':'#f9f4d9',dark=night?'#090e1b':'#354658';
@@ -743,6 +744,11 @@ function vessel(r,t){
 const drops=Array.from({length:630},(_,i)=>[Math.random(),Math.random(),Math.random()]);
 function animate(t){
  g.clearRect(0,0,W,H);rides=[];
+ if(area===rightBank.P&&opts.traffic&&opts.buildings&&opts.approx&&!winter&&valid(byId.get(rightBank.pier))){
+  drawShip(g,'om',1.85,-6.14,-4*rad,.79,t,true);
+  const [x,y]=project(1.85,-6.14);
+  rides.push({x,y,r:{landing:true}})
+ }
  if(area==='city'){
   if(!winter&&twilight&&opts.water&&opts.year>=1923){
    for(const [x,z] of [[-23.8,37],[-20,43],[-37.8,32.6],[-49.7,33.6],[-31,31.8],[-44,32]]){
@@ -761,7 +767,9 @@ function animate(t){
   if(!winter){amurLight(t);kamoraLight(t)}
   riverMotion(t);
   streetMotion(t);
-  if(opts.traffic)for(const r of fleet)if((!winter||r.kind==='air')&&opts.year>=r.since)vessel(r,t);
+  if(opts.traffic)for(const r of fleet)if((!winter||r.kind==='air')&&opts.year>=r.since){
+   if(r.kind==='om'&&follow?.crossing)vessel(follow,t);else vessel(r,t)
+  }
  }
  if(opts.traffic&&area!=='district'&&area!=='city'&&opts.year>=1926&&px>4){
   for(const [x,z,a,b,q,len] of trafficRoads){

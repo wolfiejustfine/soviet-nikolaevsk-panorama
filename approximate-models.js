@@ -3,7 +3,8 @@ function makeApproximateModels(T, entries, addBuilding, scene) {
  const groups = new Map(), models = new Map();
  for (const e of new Set(entries)) {
   if (e.p || e.sharedModel || e.noStructure) continue;
-  const key = [e.sheet || 'city', ...(e.sketch||e.xy)].join('/');
+  // A deliberately placed sketch may share its site with another historical stage.
+  const key = e.sketch ? 'sketch/'+e.id : [e.sheet || 'city', ...e.xy].join('/');
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push(e);
  }

@@ -66,7 +66,7 @@ const cityAlbum=[
  ...portAlbum,...yardAlbum,...airAlbum,...riverAlbum
 ];
 const albumById=new Map(cityAlbum.flatMap(d=>[d.id,...d.also||[]].map(id=>[id,d])));
-const modelForPlace=id=>krasnoe.models.get(id)||albumById.get(id);
+const modelForPlace=id=>villageGuide.models.get(id)||albumById.get(id);
 const miniatureCache=new Map();
 function makeMiniature(key){
  if(miniatureCache.has(key))return miniatureCache.get(key);
