@@ -12,6 +12,13 @@ function villageArea(e){
  return {x:x+d*villageOffset(),z,d,p:66,a:0}
 }
 function villageOverview(route,compare=false){
+ if(route.group==='banks')return banksView.open(route,compare);
+ if(route.group==='liman')return limanView.open(route,compare);
+ if(route.group==='ski')return skiView.open(route,compare);
+ if(route.group==='inno')return innoView.open(route,compare);
+ if(route.group==='chlya')return chlyaView.open(route,compare);
+ if(route.group==='strait')return straitView.open(route,compare);
+ if(route.group==='mago')return magoView.open(route,compare);
  const sheet=route.sheet||'red',swap=area!==sheet;
  const group=route.group==='mnog'?vershinka:route.sheet?rightBank:krasnoe;
  const earlier=route.base||(route.id==='krasnoe'?1948:1983);
@@ -75,6 +82,7 @@ function villageNav(e){
 }
 function villageLinks(e){
  if([expedition.S,expedition.P].includes(e.sheet)&&fieldTrip.targets.has(e.id))return;
+ if(banks.stops.has(e.id)||liman.stops.has(e.id)||ski.stops.has(e.id)||inno.stops.has(e.id)||chlya.stops.has(e.id))return;
  if(e.sheet!=='red'&&e.sheet!==rightBank.K&&e.sheet!==rightBank.P&&!vershinka.sheets.has(e.sheet)&&!e.relatedPlaces?.some(([,id])=>vershinka.stops.has(id)))return;
  const bank=e.sheet!=='red',group=vershinka.sheets.has(e.sheet)?vershinka:bank?rightBank:krasnoe;
  const stop=villageGuide.stops.get(e.id);
@@ -146,7 +154,7 @@ function villageLandscape(){
  });
  const nearHome=(x,z)=>buildings.some(b=>dist(b.x-x,b.z-z)<b.r*.53+.18);
  const row=[];
- const plots=area==='susanino'?[[0,0,22,22,1500]]:area==='polovinka'?[[-1,-1,22,22,1300],[2,4,43,35,1350]]:area===vershinka.main?[[-12,-5,30,26,2900],[13,4,34,32,2200],[-7,-1,88,48,3100]]:
+ const plots=banks.sheets.has(area)?banksView.plots[area]:liman.sheets.has(area)?limanView.plots[area]:ski.sheets.has(area)?skiView.plots[area]:inno.sheets.has(area)?innoView.plots[area]:chlya.sheets.has(area)?chlyaView.plots[area]:strait.sheets.has(area)?straitView.plots[area]:mago.sheets.has(area)?magoView.plots[area]:area==='susanino'?[[0,0,22,22,1500]]:area==='polovinka'?[[-1,-1,22,22,1300],[2,4,43,35,1350]]:area===vershinka.main?[[-12,-5,30,26,2900],[13,4,34,32,2200],[-7,-1,88,48,3100]]:
   vershinka.sheets.has(area)?[[0,0,31,20,2800],[0,0,58,47,2600]]:area===rightBank.K?[[0,1.5,26,27,1780],[-10,1,12,25,640]]:area===rightBank.P?[[-1,0,29,25,1570],[-5,7,23,11,410]]:[[20,25.9,14,12,510],[42.75,31,18,15,670],[9,6.6,7,5,84],[13,-2,7,6,95],[-4,-3,14,16,270],[22,-3,13,9,180],[-19.5,-19.5,15,16,290]];
  for(const [u,v,w,d,n] of plots){
   for(let i=0;i<n;i++){

@@ -291,3 +291,146 @@ body:has(#panel[data-mode=expedition]) #feed{display:none}
  #panel[data-mode=expedition]{max-height:32dvh;bottom:80px}
  #panel[data-mode=expedition] .tripIntro{display:none}
 }
+
+/* Keep both ends of the road visible when the chapter list is open. */
+body:has(#panel[data-mode=roads]) #feed{display:none}
+#content .roadTabs{grid-template-columns:repeat(3,1fr)}
+#content .roadTabs button{font-size:12px}
+#content .localStop b{flex:0 0 64px;align-self:center;line-height:1.28}
+#content .localStop small{margin-top:2px}
+#content .roadTabs + p{margin:12px 0}
+#content .tripNext span:last-child{margin-left:auto}
+@media(max-width:700px){
+ #panel[data-mode=roads]{top:auto;bottom:89px;max-height:34dvh}
+ #panel[data-mode=roads] #panelHead{padding:9px 10px 4px 16px}
+ #panel[data-mode=roads] h2{font-size:20px}
+ #content .roadTabs + p{margin:7px 0}
+}
+@media(max-width:700px) and (max-height:660px){
+ #panel[data-mode=roads]{bottom:78px;max-height:32dvh}
+}
+#roadFrames{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}
+#roadFrames button{color:#e0e6ea;background:#ffffff0f;font-weight:550;padding:9px 5px}
+#roadFrames button[aria-pressed=true]{color:#ffdc9b;background:#ffddaa22}
+@media(max-width:800px){
+ #shoreBook:has(#roadFrames) #shoreLayout figure{height:clamp(240px,40dvh,445px)}
+ #shoreBook:has(#roadFrames) #shoreSheet{font-size:10px;padding:4px 8px}
+}
+.busLines{display:grid;gap:4px;margin:9px 0}
+#content .busLine{display:grid;grid-template-columns:max-content 1fr max-content;gap:3px 11px;text-align:left;padding:8px 11px;color:#dde2e4;background:#ffffff0b;font-size:13px}
+#content .busLine small{grid-column:1/-1;color:inherit;font-size:11px;opacity:.88}
+#content .busLine[aria-pressed=true]{color:#ffdc9b;background:#ffddaa17}
+#content .busLine:enabled:hover{background:#ffffff22}
+#content .busLine:disabled{cursor:default}
+.busLine i{position:relative;width:100%;height:0;border-top:1px dashed currentColor;box-shadow:none;background:none;border-radius:0}
+.busLine i:before,.busLine i:after{content:'';position:absolute;top:-3px;height:5px;width:5px;background:currentColor;border-radius:50%}
+.busLine i:before{left:-2px}.busLine i:after{right:-2px}
+
+/* Маго · village tours and statistics from a single dated source */
+body:has(.magoTabs) #feed{display:none}
+#content .magoTabs{grid-template-columns:1fr .8fr 1.65fr .83fr}
+#content .magoTabs button{font-size:12px;padding:8px 0}
+#content .magoGraph{border:1px solid #f8deb531;background:#101b2499;border-radius:10px;margin:9px 0;padding:11px 12px;color:#edebdf;font-size:12px}
+.magoGraph figcaption{font-weight:600;margin-bottom:8px;color:#ffdea3}
+.magoGraph div{display:grid;grid-template-columns:101px 1fr 32px;align-items:center;gap:8px;margin:6px 0}
+.magoGraph i,.magoGraph em{display:block;border-radius:3px;height:7px;background:#a9d8c824}
+.magoGraph em{background:#96dbc7}
+.magoGraph div:first-of-type em{background:#ffd593}
+.magoGraph b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ #panel[data-mode=village]:has(.magoTabs){max-height:37dvh;bottom:84px}
+ #content .magoTabs button{font-size:11px;padding:7px 0}
+ #content:has(.magoTabs) .archAccess{padding:9px;font-size:12px;margin:3px 0}
+ #content .magoGraph{padding:8px;margin:5px 0}
+ .magoGraph div{margin:4px 0}
+}
+.magoGraph i{width:100%;margin-right:0;box-shadow:none}
+.magoFrames button:first-child{grid-column:span 2}
+#shoreBook:has(.magoFrames) #shoreMaps{width:max-content}
+#content .straitTabsGroup{grid-template-columns:.73fr 1fr 1fr 1.16fr}
+#content .pianoKeys{display:grid;grid-template-columns:repeat(8,1fr);margin:10px 0 7px;gap:2px;box-shadow:0 -4px 0 #8e5039;border-top:3px solid #402c26}
+#content .pianoKeys .whiteKey{min-width:0;position:relative;background:linear-gradient(#c0b9a7,#fff3db 80%);padding:37px 0 6px;color:#523d29;font:600 11px/1.1 system-ui;border:none;border-bottom:3px solid #bca88c;border-radius:0 0 4px 4px}
+#content .pianoKeys .whiteKey:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(6)):after{content:'';position:absolute;z-index:1;pointer-events:none;right:-24%;top:0;width:44%;height:52%;border-radius:0 0 2px 2px;background:linear-gradient(90deg,#1d2025,#474648 70%,#1d2025);border-bottom:4px solid #111}
+#content .pianoKeys .whiteKey:is(:active,.sounding){background:#ffc579;border-bottom-color:#b86b32}
+#content .pianoKeys .whiteKey:focus-visible{outline:2px solid #64dac9;outline-offset:1px}
+#content .chlyaTabsGroup{grid-template-columns:.6fr 1.27fr .89fr 1.22fr}
+#content .chlyaPhoto{margin:10px 0}
+#content .chlyaPhoto img{display:block;width:100%;border-radius:8px}
+#content .chlyaPhoto figcaption{font-size:12px;color:#c7c7ba;margin-top:5px}
+#content .millPanel{border-left:2px solid #f8c175;padding:0 10px;margin:9px 0}
+#content .millPanel .group{display:grid;grid-template-columns:1fr 1fr}
+#content .millPanel .choice{padding:9px 2px;font-size:12px}
+#content .millPanel .archAccess{margin-top:5px;width:100%;text-align:center}
+@media(max-width:350px){#content .chlyaTabsGroup button{font-size:10px}}
+#content .innoTabsGroup{grid-template-columns:repeat(6,1fr)}
+#content .innoTabsGroup button{grid-column:span 2;min-width:0}
+#content .innoTabsGroup button:nth-child(1),#content .innoTabsGroup button:nth-child(5){grid-column:span 3}
+#content .innoTabsGroup button:nth-child(5){grid-row:1;grid-column:4 / span 3}
+#content .schoolYears{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:9px 0}
+#content .schoolYears button,#content .powerControls button{padding:10px 0;font-size:13px}
+#content .schoolYears [aria-pressed=true],#content .powerControls button[aria-pressed=true]{color:#ffdc9b;background:#ffddaa26}
+#content .powerControls{margin:12px 0;border-left:2px solid #ffcf82;padding-left:9px}
+#content .powerControls .group{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#content .powerControls small{display:block;margin:6px 0;line-height:1.45}
+#roadFrames.compactFrames{grid-template-columns:36px minmax(0,1fr) 36px}
+#roadFrames.compactFrames select{font:500 14px/1.3 system-ui;background:#2e414b;color:#ffddab;min-width:0;padding:7px;border:1px solid #73848a;border-radius:6px}
+#roadFrames.compactFrames button{font-size:21px;padding:4px}
+#content:has(.innoTabsGroup) .tripStart + .tripStart{background:#ffdfaa20;color:#ffddaa;margin-top:3px}
+#content .skiTabsGroup{grid-template-columns:repeat(6,1fr)}
+#content .skiTabsGroup button{grid-column:span 2;min-width:0}
+#content .skiTabsGroup button:nth-child(2),#content .skiTabsGroup button:nth-child(3){grid-column:span 3;grid-row:2}
+#content .skiChapters{display:grid;grid-template-columns:1fr 1.15fr;gap:4px;margin:9px 0 4px}
+#content .skiChapters button{width:100%;margin:0;padding:7px 2px;font:600 12px/1.35 system-ui}
+#content .skiChapters button[aria-pressed=true]{color:#252929;background:#ffddaa}
+#content:has(.skiTabsGroup,.limanTabsGroup,.banksTabsGroup) small+.tripStart{background:#ffdfaa20;color:#ffddaa}
+@media(max-width:350px){#content .skiTabsGroup button,#content .skiChapters button{font-size:10px}}
+#content .skiInset{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #ffeca51c;margin:10px 0 6px;max-width:380px}
+#content .skiInset canvas{display:block;width:100%;height:auto}
+#content .skiInset .skiPin{position:absolute;margin:0;padding:4px 5px;width:auto;min-height:0;border:0;border-radius:4px;background:#1f3036e6;color:#ffdd9e;font:600 11px/1.26 system-ui;transform:translateY(-50%);white-space:nowrap;box-shadow:none}
+#content .skiInset span.skiPin{background:transparent;color:#fff4d6;text-shadow:0 1px 3px #162c36}
+#content .skiInset button.skiPin:hover,#content .skiInset button.skiPin:focus-visible{background:#ffdfaa;color:#242b33}
+@media(max-width:350px){#content .skiInset .skiPin{font-size:10px}}
+@media(max-width:700px) and (min-height:450px) and (max-height:569px){
+ #panel[data-mode=village]:has(.skiTabsGroup,.limanTabsGroup,.banksTabsGroup),#panel[data-mode=record]:has(.villageNav){top:auto;bottom:79px;max-height:33dvh}
+ #panel:has(.skiTabsGroup,.limanTabsGroup,.banksTabsGroup,.villageNav) #panelHead{padding:9px 10px 4px 14px}
+ #panel:has(.skiTabsGroup,.limanTabsGroup,.banksTabsGroup,.villageNav) h2{font-size:17px}
+}
+
+/* The Amur estuary. Filters always show the count in addition to colour. */
+#content .limanTabsGroup{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#content .limanTabsGroup button,#content .trainingTabs button{margin:0;padding:7px 3px;font:600 12px/1.26 system-ui}
+#content .trainingTabs{display:grid;gap:4px;margin:9px 0}
+#content .trainingTabs button[aria-pressed=true]{color:#252929;background:#ffddaa}
+#content .mathPanel{margin:12px 0 7px;font:13px/1.33 system-ui}
+#content .mathTitle{font-size:11px;letter-spacing:1.55px;color:#ffe4b6;text-transform:uppercase;margin:0 0 8px}
+#content .mathMarks{display:grid;grid-template-columns:1fr 1.33fr;gap:4px}
+#content .mathGrade,#content .mathReset{display:flex;align-items:center;gap:6px;min-width:0;margin:0;padding:8px;font-size:12px;line-height:1.33;border:1px solid transparent;border-radius:6px;background:#ffffff0b}
+#content .mathGrade i{display:block;width:9px;height:13px;border-radius:1px;background:var(--ink);flex:none}
+#content .mathGrade b{margin-left:auto;font-size:15px;color:var(--ink)}
+#content .mathGrade[aria-pressed=true]{background:#101f29;border-color:var(--ink)}
+#content .mathReset{margin-top:4px;justify-content:space-between;color:#fee0af;padding:6px 9px}
+#content .mathReset span{color:#dbe4e6}
+@media(max-width:365px){#content .mathGrade{font-size:11px;padding:5px;gap:4px}#content .mathGrade b{font-size:13px}}
+#content .mathPanel .mathGrade,#content .mathPanel .mathReset{width:100%;margin-left:0;margin-right:0}
+#content .mathPanel .mathGrade{padding:7px;gap:5px}
+#content .mathPanel .mathGrade i{margin:0}
+#content .mathPanel .mathGrade span{white-space:nowrap;letter-spacing:-.15px}
+@media(max-width:365px){#content .mathPanel .mathGrade{padding:4px;gap:4px}}
+
+#content .banksTabsGroup{grid-template-columns:1.32fr 1fr}
+#content .banksTabsGroup button{min-width:0;margin:0;padding:9px 3px;font-size:13px}
+#content .icePanel{margin:12px 0 5px}
+#content .icePanel .iceTitle{display:flex;align-items:center;justify-content:space-between;font:600 13px system-ui;color:#cdeef8;margin:0 0 9px}
+#content .icePanel strong{font:500 25px/1.1 Georgia,serif;color:#ddf8ff}
+#content .iceBlocks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#content .iceBlocks.fishCount{grid-template-columns:1.35fr repeat(5,1fr)}
+#content .iceBlocks .choice{margin:0;padding:8px 0;min-width:0;width:100%;text-align:center;font:600 13px system-ui;border-radius:4px;color:#dfedf2;background:#ffffff0b}
+#content .iceBlocks .filled{background:#356779;color:#d9f4f9}
+#content .iceBlocks [aria-pressed=true],#content .iceBlocks .choice:hover{color:#102f3c;background:#a6e2f2}
+#content .iceScale{color:#d0e7e9;margin-top:8px;font:13px system-ui}
+#content .bankDates{display:grid;gap:3px;margin:12px 0}
+#content .bankDates button{margin:0;padding:7px;display:flex;align-items:center;text-align:left;font-size:12px}
+#content .bankDates b,#content .bankProof b{min-width:64px;display:inline-block;color:#ffddaa}
+#content .bankDates [aria-pressed=true]{background:#e8c38b24}
+#content .bankProof{padding:10px 12px;margin:10px 0 5px;background:#ffddaa0d;border-radius:7px;font:13px/1.7 system-ui}
+@media(max-width:700px){#content .icePanel{margin-top:5px}#content .icePanel strong{font-size:21px}#content .icePanel .iceTitle{margin-bottom:5px}#content .iceScale{margin-top:4px;font-size:12px}}

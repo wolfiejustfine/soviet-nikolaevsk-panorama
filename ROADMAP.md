@@ -447,7 +447,7 @@
 
 ## Сёла и посёлки района
 
-Дополнение от 15 декабря 2026 года к разделу 1.5. Отправная точка — [летопись Николаевска и района](https://wolfiejustfine.github.io/nikolaevsk-sovet/) за 1918–1991 годы и [карта района](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#district) в версии 202. Начинаем с Красного и Самоцветов параллельно с поиском по Тнейваху и Оремифу. В первой таблице названия мест ведут к существующим карточкам карты, годы и номера записей — к летописи.
+Дополнение от 15 декабря 2026 года к разделу 1.5. Отправная точка — [летопись Николаевска и района](https://wolfiejustfine.github.io/nikolaevsk-sovet/) за 1918–1991 годы и [карта района](./index.html#district) в версии 202. Начинаем с Красного и Самоцветов параллельно с поиском по Тнейваху и Оремифу. В первой таблице названия мест ведут к существующим карточкам карты, годы и номера записей — к летописи.
 
 [Красное и Самоцветы в версии 203](#версия-203-красное-и-самоцветы) · [Константиновка и Подгорное в версии 204](#версия-204-константиновка-и-подгорное) · [Многовершинный в версии 205](#версия-205-многовершинный) · [По следам геологов в версии 206](#версия-206-по-следам-геологов). Дальше — [дороги и повседневная жизнь пригородных сёл](#следующие-населённые-пункты).
 
@@ -455,17 +455,17 @@
 
 | Место на карте | Что известно по летописи | Следующая работа |
 |---|---|---|
-| [Красное](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#red-boarding) | Школу открыли в [1918 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1918.html#e1), в [1941-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1941.html#e194) перенесли к Лесозаводу. Интернат упомянут в [1950](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e280), [1953](https://wolfiejustfine.github.io/nikolaevsk-sovet/1953.html#e315) и [1963](https://wolfiejustfine.github.io/nikolaevsk-sovet/1963.html#e407) годах. В [1958-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1958.html#e367) у лесозавода описаны пилорама, бараки, детсад, медпункт и магазин. | Сопоставить здания школы и интерната на снимках разных лет. По плану посёлка и фото уточнить расположение [медпункта](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#red-sawmill-medpoint-1958), пилорамы, детсада, магазина и бараков. |
-| [Самоцветы](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#red-samotsvety-museum) | В [записи № 643 за 1986 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e643) это жилой микрорайон Красного. Контора с музеем, столовая, котельная и мост через Нижнюю Патху уже имеют карточки. Описание частично повторяет [запись за 1967 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e454). | По фото и планам уточнить размещение [цеха](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#red-samotsvety-buildings), гаража, складов, общежития и бассейна. С версии 203 у каждого объекта своя карточка. Сверить бассейн с [водно-оздоровительным комплексом 1988 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1988.html#e656). Стройку АТС и [отвод земли под общежитие на 57 мест](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e642) учитывать в самом Красном. |
-| [Константиновка](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#konst-school-1984) | [1977](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1034) — новые дома лесников. [1984](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e618) — школа на 320 мест. [1990](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e682) — филиал музыкальной школы. [Обзор начала 1990-х](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e686) перечисляет лесозаготовки, переработку леса, электротехнический цех судостроительного завода и дорожное управление. | Для [предприятий](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#konstantinovka-industries-1990) найти отдельные площадки, названия и годы работы. По документам филиала проверить воспоминание о номерном заводе. Связь сельского цеха с городским заводом № 3 требует подтверждения. |
-| [Подгорное](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#priority-267-podgornoe) | В [1949 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1949.html#e267) на Первом Номере из мастерской ТСК создали механический завод, позднее ставший судоремонтным. Есть отдельная карточка [сельсовета](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#archive-podgornoe-council). | Искать по названиям «Первый Номер» и «Подгорное». По заводскому плану и снимкам берега уточнить мастерскую, корпуса и спуск к воде. Сопоставить место пристани с рейсом ОМ-5 по [расписанию 1982–1983 годов](https://djvu.online/file/IBgbPJQai2TSD), лист 102. |
-| [Многовершинный](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#chronicle-mnogovershinny-old-camp-1964) | [1964](https://wolfiejustfine.github.io/nikolaevsk-sovet/1964.html#e1014) — стационарный посёлок у ручья Улчёнок. [1966–1968](https://wolfiejustfine.github.io/nikolaevsk-sovet/1966.html#e1015) — пожар, восстановление и начало нового посёлка. Сопоставить с [записью об основании в 1967 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e449). Название присвоено в [1973-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1973.html#e1106). В [1979-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1979.html#e1024) заложили фабрику, в [1991-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e693) получили первое золото. | Разделить старый и новый посёлки, показать [общежития и клуб](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023), школу, рудник и фабрику по этапам. Для [дизельной электростанции](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny-power-station) найти фото и год пуска. Отдельно проверить даты ввода ЛЭП по записям [1982](https://wolfiejustfine.github.io/nikolaevsk-sovet/1982.html#e600) и [1985](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e628) годов. |
+| [Красное](./index.html#red-boarding) | Школу открыли в [1918 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1918.html#e1), в [1941-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1941.html#e194) перенесли к Лесозаводу. Интернат упомянут в [1950](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e280), [1953](https://wolfiejustfine.github.io/nikolaevsk-sovet/1953.html#e315) и [1963](https://wolfiejustfine.github.io/nikolaevsk-sovet/1963.html#e407) годах. В [1958-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1958.html#e367) у лесозавода описаны пилорама, бараки, детсад, медпункт и магазин. | Сопоставить здания школы и интерната на снимках разных лет. По плану посёлка и фото уточнить расположение [медпункта](./index.html#red-sawmill-medpoint-1958), пилорамы, детсада, магазина и бараков. |
+| [Самоцветы](./index.html#red-samotsvety-museum) | В [записи № 643 за 1986 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e643) это жилой микрорайон Красного. Контора с музеем, столовая, котельная и мост через Нижнюю Патху уже имеют карточки. Описание частично повторяет [запись за 1967 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e454). | По фото и планам уточнить размещение [цеха](./index.html#red-samotsvety-buildings), гаража, складов, общежития и бассейна. С версии 203 у каждого объекта своя карточка. Сверить бассейн с [водно-оздоровительным комплексом 1988 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1988.html#e656). Стройку АТС и [отвод земли под общежитие на 57 мест](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e642) учитывать в самом Красном. |
+| [Константиновка](./index.html#konst-school-1984) | [1977](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1034) — новые дома лесников. [1984](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e618) — школа на 320 мест. [1990](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e682) — филиал музыкальной школы. [Обзор начала 1990-х](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e686) перечисляет лесозаготовки, переработку леса, электротехнический цех судостроительного завода и дорожное управление. | Для [предприятий](./index.html#konstantinovka-industries-1990) найти отдельные площадки, названия и годы работы. По документам филиала проверить воспоминание о номерном заводе. Связь сельского цеха с городским заводом № 3 требует подтверждения. |
+| [Подгорное](./index.html#priority-267-podgornoe) | В [1949 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1949.html#e267) на Первом Номере из мастерской ТСК создали механический завод, позднее ставший судоремонтным. Есть отдельная карточка [сельсовета](./index.html#archive-podgornoe-council). | Искать по названиям «Первый Номер» и «Подгорное». По заводскому плану и снимкам берега уточнить мастерскую, корпуса и спуск к воде. Сопоставить место пристани с рейсом ОМ-5 по [расписанию 1982–1983 годов](https://djvu.online/file/IBgbPJQai2TSD), лист 102. |
+| [Многовершинный](./index.html#chronicle-mnogovershinny-old-camp-1964) | [1964](https://wolfiejustfine.github.io/nikolaevsk-sovet/1964.html#e1014) — стационарный посёлок у ручья Улчёнок. [1966–1968](https://wolfiejustfine.github.io/nikolaevsk-sovet/1966.html#e1015) — пожар, восстановление и начало нового посёлка. Сопоставить с [записью об основании в 1967 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e449). Название присвоено в [1973-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1973.html#e1106). В [1979-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1979.html#e1024) заложили фабрику, в [1991-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e693) получили первое золото. | Разделить старый и новый посёлки, показать [общежития и клуб](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023), школу, рудник и фабрику по этапам. Для [дизельной электростанции](./index.html#mnogovershinny-power-station) найти фото и год пуска. Отдельно проверить даты ввода ЛЭП по записям [1982](https://wolfiejustfine.github.io/nikolaevsk-sovet/1982.html#e600) и [1985](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e628) годов. |
 
 **Каменка.** В [1983 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1983.html#e607) здесь упомянут выпуск первой продукции филиала объединения «Самоцветы». Проверить по ведомственным документам и старой карте, где находился филиал и был ли он связан с цехом в Красном. Пока вести эту запись отдельно.
 
 ### Как связать историю нескольких сёл
 
-В версии 206 появился [маршрут «По следам геологов»](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists). Карточки разделяют переезды базы, сотрудников, руководства и лабораторий.
+В версии 206 появился [маршрут «По следам геологов»](./index.html#geologists). Карточки разделяют переезды базы, сотрудников, руководства и лабораторий.
 
 1. **Сусанино.** В [1958 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1958.html#e1008) начали строить базу экспедиции с дизельной станцией, гаражом и пилорамой. К [весне 1959-го](https://wolfiejustfine.github.io/nikolaevsk-sovet/1959.html#e1009) появились 30 домов, пекарня, баня и клуб. Найти план базы и жилых улиц.
 2. **Половинка и Красное.** В [1967 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e453) управление и лаборатории размещались у Половинки, мехцех — у нефтебазы. Приказ о передаче техники на стройку вышел в [1967-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e450) и предшествовал [перевозке базы в 1968 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1968.html#e1017). Последние сотрудники геологосъёмочных партий переехали в [1970-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e481). Уточнить [гаражи и мастерские 1972–1974 годов](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e517) и [вертолётную площадку](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e518) на Амуре.
@@ -475,7 +475,7 @@
 
 | Где продолжить | Что искать и показывать |
 |---|---|
-| Половинка, Красное, Сергеевка | Восстановить [грунтовые дороги 1939 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1939.html#e1056), уточнить остановки [автобуса начала 1950-х](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e347) и места сеансов [кинопередвижки № 487](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e346). Для [птицефермы Половинки](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#polovinka-poultry-farm) проверить годы и участок по хозяйственным документам. |
+| Половинка, Красное, Сергеевка | Восстановить [грунтовые дороги 1939 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1939.html#e1056), уточнить остановки [автобуса начала 1950-х](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e347) и места сеансов [кинопередвижки № 487](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e346). Для [птицефермы Половинки](./index.html#polovinka-poultry-farm) проверить годы и участок по хозяйственным документам. |
 | Маго и Гырман | Найти [школу и медпункт 1950 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e279), проследить застройку [Студенческой улицы с 1972 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1972.html#e493). Выяснить, сколько из [59 зданий](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e479) в сводке за 1970 год приходилось на Маго и сколько на Лазарев. |
 | Лазарев, Нигирь, Виданово | Уточнить места [порта в 1953 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1953.html#e316), [портовой библиотеки в 1955-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1955.html#e337) и [музыкальной школы в 1991-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e691). Уточнить базу [Нигирского леспромхоза](https://wolfiejustfine.github.io/nikolaevsk-sovet/1951.html#e301). В [1977-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e554) библиотека в Виданове уже построена, в Нигире и Оремифе строительство ещё шло. |
 | Чля, Белая Гора, Колчан, Орель-Чля | Сверить расположение [рудника и фабрики на Белой Горе](https://wolfiejustfine.github.io/nikolaevsk-sovet/1934.html#e111) с картами 1930-х годов. Выяснить, где находились [хозяйства Колчанского золотопродснаба](https://wolfiejustfine.github.io/nikolaevsk-sovet/1942.html#e1078). Проверить [площадку Ан-2 в Чле с 1971 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1971.html#e487), [историю восьмилетней школы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1973.html#e503) и [смену назначения детсада, построенного в 1989 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1989.html#e670). |
@@ -497,7 +497,7 @@
 
 ### Красное
 
-[Маршрут вдоль Амура](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#krasnoe) связывает школу у лесозавода в 1941 году со школой у Нижней Патхи в 1967-м. Из карточек доступны сведения о школе в 1918 и 1924 годах. В обзоре можно сравнить посёлок в 1948 и 1958 годах.
+[Маршрут вдоль Амура](./index.html#krasnoe) связывает школу у лесозавода в 1941 году со школой у Нижней Патхи в 1967-м. Из карточек доступны сведения о школе в 1918 и 1924 годах. В обзоре можно сравнить посёлок в 1948 и 1958 годах.
 
 - [«Красный маяк», № 255 за 1948 год, с. 2, пп. 32–33](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_255.pdf#page=2) называет Николая Конюхова с нефтебазы и Петра Колмагорова с лесозавода села Красного. [4 марта 1949 года, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1949/1949_043.pdf#page=3) газета публикует фотографию рамщика Михаила Панова и сообщает о поставках лесозавода предприятиям рыбной промышленности.
 - По [записи № 314](https://wolfiejustfine.github.io/nikolaevsk-sovet/1953.html#e314) в 1953 году сельской библиотеке отвели комнату в красном уголке. Модель служит ориентиром для этой комнаты. Отдельное здание библиотеки на заводе не подтверждено.
@@ -505,7 +505,7 @@
 
 ### Самоцветы
 
-[Маршрут по микрорайону Красного](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#samotsvety) показывает базу экспедиции, камнерезный цех, контору с музеем, столовую, общежитие, бассейн, гараж, склады, котельную и мост. Старая ссылка на общую карточку ведёт к [камнерезному цеху](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#red-samotsvety-buildings). Для сравнения выбраны 1983 и 1986 годы.
+[Маршрут по микрорайону Красного](./index.html#samotsvety) показывает базу экспедиции, камнерезный цех, контору с музеем, столовую, общежитие, бассейн, гараж, склады, котельную и мост. Старая ссылка на общую карточку ведёт к [камнерезному цеху](./index.html#red-samotsvety-buildings). Для сравнения выбраны 1983 и 1986 годы.
 
 - [Николаевский музей](https://nik-mkm.ru/publications/public.php?id=73) и [летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1979.html#e566) указывают 1979 год создания экспедиции. В [истории Корфовского](https://korfovskiy.1c-umi.ru/biblioteka/istoriya_posyolka_korfovskij/) фигурирует 1981 год. Нужен приказ о создании экспедиции.
 - [Автобиография Александра Терзиева](https://skurlov.blogspot.com/2011/09/blog-post_9957.html?m=0) подтверждает работу цеха в Красном в 1983 году. Связь с производством в Каменке из [записи № 607](https://wolfiejustfine.github.io/nikolaevsk-sovet/1983.html#e607) не установлена.
@@ -521,19 +521,19 @@
 
 ### Константиновка
 
-[Маршрут по селу](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#konstantinovka) объединяет 11 остановок. Для сравнения выбраны 1977 и 1990 годы.
+[Маршрут по селу](./index.html#konstantinovka) объединяет 11 остановок. Для сравнения выбраны 1977 и 1990 годы.
 
-- По [истории школы](https://konstantinovka.khbschool.ru/?section_id=8) занятия начались 1 октября 1929 года. В 1956/57 учебном году школа стала семилетней, в 1961/62 — восьмилетней. Для раннего периода сделана условная модель. На Строительной, 3а показан [корпус на 320 мест](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#konst-school-1984), сданный леспромхозом в 1984 году. Статус средней школа получила в 1985-м.
+- По [истории школы](https://konstantinovka.khbschool.ru/?section_id=8) занятия начались 1 октября 1929 года. В 1956/57 учебном году школа стала семилетней, в 1961/62 — восьмилетней. Для раннего периода сделана условная модель. На Строительной, 3а показан [корпус на 320 мест](./index.html#konst-school-1984), сданный леспромхозом в 1984 году. Статус средней школа получила в 1985-м.
 - Из [записи № 1034](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1034) можно открыть восемь домов 1977 года на Киевской, Лесной и Строительной. Чтобы установить, в каких домах жили лесники, нужны акты приёмки или ордера с адресами.
 - [Обзор хозяйства](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e686) теперь открывает отдельные карточки леспромхоза, переработки древесины, электротехнического цеха и дорожного управления. В [описании фонда Р-637-Н](https://libinfo.org/index/index.php?id=16330) № 3 относится к городскому заводу. Уточнить номер и адрес сельского цеха по документам филиала. Сверить приказ о создании леспромхоза с [летописью за 1969 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1969.html#e460) и [краевой хроникой за 1970 год](https://www.fessl.ru/docs-downloads/2021/04_21/AKCH.pdf#page=17).
 
 ### Подгорное
 
-[Пять остановок на Амуре](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#podgornoe) связывают Первый Номер, завод, сельсовет и пристань. Для сравнения выбраны 1949 и 1982 годы.
+[Пять остановок на Амуре](./index.html#podgornoe) связывают Первый Номер, завод, сельсовет и пристань. Для сравнения выбраны 1949 и 1982 годы.
 
 - [Механический завод](https://wolfiejustfine.github.io/nikolaevsk-sovet/1949.html#e267) и судоремонтный с 1959 года показаны на одной условной площадке. Нужен план корпусов и спуска к воде. В [путеводителе по архивам](https://guides.rusarchives.ru/terms/75/12074/vodnogo) годы фонда П-1885 относятся к документам партийной организации.
 - По [справке поселения](https://konstantinofka.ru/vizitnaya-kartochka/istoricheskaya-spravka.html) Горбаза № 1 стала центром сельсовета 30 декабря 1960 года. 2 февраля 1961 года её переименовали в Подгорное. 13 июня 1985 года центр перенесли в Константиновку. В летописи сохранены начальные даты из [перечня архивных документов](https://wolfiejustfine.github.io/nikolaevsk-sovet/orgs.html#arch) — 1957 и 1977 годы. Модели контор появляются с дат размещения сельсоветов.
-- [Рейс ОМ-5](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#om5/1982) воспроизводит поездку с 10:00 до 10:30 за 30 секунд. Время и расстояние взяты из [расписания на 1982–1983 годы](https://djvu.online/file/IBgbPJQai2TSD), лист 102. Берег построен по современной карте. Уточнить положение пристани по снимкам советского периода.
+- [Рейс ОМ-5](./index.html#om5/1982) воспроизводит поездку с 10:00 до 10:30 за 30 секунд. Время и расстояние взяты из [расписания на 1982–1983 годы](https://djvu.online/file/IBgbPJQai2TSD), лист 102. Берег построен по современной карте. Уточнить положение пристани по снимкам советского периода.
 
 ### Следующий посёлок
 
@@ -545,33 +545,287 @@
 
 ### Геологи и энергетика
 
-- [Верхний посёлок](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#chronicle-mnogovershinny-old-camp-1964). [Летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1964.html#e1014) и [краевой очерк, с. 19](https://todaykhv.ru/upload/iblock/565/j18u106490l2vyzxdbske7tfcew078le/ans_mag_block_24_1_uzhatyy.pdf#page=19) связывают первую улицу с 1964 годом. Пожар показан в июне 1966 года, восстановление — в 1967-м. В школьных воспоминаниях пожар отнесён к 1967 году. Его следы и ряд домов на схеме условны.
-- [Нижний посёлок](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-lower). [Муниципальная справка](https://cmokhv.ru/municipalities/127/) относит первые дома к 1967 году. Даты начала строительства в источниках расходятся. Проверить по планам отводы земли 1966–1968 годов. Найти решения о присвоении названия и статусе посёлка в 1973–1975 годах.
-- [Дизельная станция](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnogovershinny-power-station). В основе разреза — описание двух ДГС-300 в материалах архива В. В. Шевченко. Станция доступна по выбору, год на шкале относится к окружающей застройке. Нужны фото, акт приёмки или ведомость оборудования с датой. Место станции относительно старого и нового посёлков неизвестно.
-- [Подстанция](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#locality-mnogovershinny-628). В [истории ДГК, с. 5](https://dvgk.ru/upload/iblock/9d3/7vnwg6rpmb9bum01tn0n0pm6wtpfeekx/2017_803_06.pdf#page=5) ввод линии длиной 136 км датирован январём 1985 года. Остаётся установить, к каким этапам относятся записи за 1982, 1986, 1988 и 1989 годы.
+- [Верхний посёлок](./index.html#chronicle-mnogovershinny-old-camp-1964). [Летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1964.html#e1014) и [краевой очерк, с. 19](https://todaykhv.ru/upload/iblock/565/j18u106490l2vyzxdbske7tfcew078le/ans_mag_block_24_1_uzhatyy.pdf#page=19) связывают первую улицу с 1964 годом. Пожар показан в июне 1966 года, восстановление — в 1967-м. В школьных воспоминаниях пожар отнесён к 1967 году. Его следы и ряд домов на схеме условны.
+- [Нижний посёлок](./index.html#mnog-lower). [Муниципальная справка](https://cmokhv.ru/municipalities/127/) относит первые дома к 1967 году. Даты начала строительства в источниках расходятся. Проверить по планам отводы земли 1966–1968 годов. Найти решения о присвоении названия и статусе посёлка в 1973–1975 годах.
+- [Дизельная станция](./index.html#mnogovershinny-power-station). В основе разреза — описание двух ДГС-300 в материалах архива В. В. Шевченко. Станция доступна по выбору, год на шкале относится к окружающей застройке. Нужны фото, акт приёмки или ведомость оборудования с датой. Место станции относительно старого и нового посёлков неизвестно.
+- [Подстанция](./index.html#locality-mnogovershinny-628). В [истории ДГК, с. 5](https://dvgk.ru/upload/iblock/9d3/7vnwg6rpmb9bum01tn0n0pm6wtpfeekx/2017_803_06.pdf#page=5) ввод линии длиной 136 км датирован январём 1985 года. Остаётся установить, к каким этапам относятся записи за 1982, 1986, 1988 и 1989 годы.
 
 ### Повседневная жизнь и школы
 
-[Очерк на с. 20](https://todaykhv.ru/upload/iblock/565/j18u106490l2vyzxdbske7tfcew078le/ans_mag_block_24_1_uzhatyy.pdf#page=20) дополняет [маршрут по посёлку](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-village) сведениями об учреждениях 1974 года и стройках 1975 года. [Запись № 1023](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023) открывает шесть карточек. Не складывать числа общежитий из разных сводок до проверки инвентарных списков. Уточнить преемственность клубов, детсадов и насосных станций. Для [Светлой, 5](https://rdknikol.ru/f/pasport_dostupnosti_dk_pmnogovershinnyj.pdf#page=1) известен год постройки здания, дата въезда Дома культуры требует подтверждения.
+[Очерк на с. 20](https://todaykhv.ru/upload/iblock/565/j18u106490l2vyzxdbske7tfcew078le/ans_mag_block_24_1_uzhatyy.pdf#page=20) дополняет [маршрут по посёлку](./index.html#mnog-village) сведениями об учреждениях 1974 года и стройках 1975 года. [Запись № 1023](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023) открывает шесть карточек. Не складывать числа общежитий из разных сводок до проверки инвентарных списков. Уточнить преемственность клубов, детсадов и насосных станций. Для [Светлой, 5](https://rdknikol.ru/f/pasport_dostupnosti_dk_pmnogovershinnyj.pdf#page=1) известен год постройки здания, дата въезда Дома культуры требует подтверждения.
 
-[Школьный маршрут](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-schools) сопоставляет летопись с [воспоминаниями Н. М. Кияницыной](https://mnogovershinnyi.khbschool.ru/?section_id=190). Проверить адрес квартиры первой учительницы и участки на Геологов, Пионерской и Лесной. Фундамент 1977 года показан отдельно. Для Лесной указаны 1979 и 1980 годы. Корпус на Черкашина, 37 появляется 1 сентября 1987 года по тексту [записи № 641](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e641).
+[Школьный маршрут](./index.html#mnog-schools) сопоставляет летопись с [воспоминаниями Н. М. Кияницыной](https://mnogovershinnyi.khbschool.ru/?section_id=190). Проверить адрес квартиры первой учительницы и участки на Геологов, Пионерской и Лесной. Фундамент 1977 года показан отдельно. Для Лесной указаны 1979 и 1980 годы. Корпус на Черкашина, 37 появляется 1 сентября 1987 года по тексту [записи № 641](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e641).
 
 ### Рудник и фабрика
 
-[На схеме](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#mnog-gold) раздельно показаны разведка, карьер и фабрика. После [закладки 31 августа 1979 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1979.html#e1024) показано [строительство комплекса](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e627). [«Тихоокеанская звезда»](https://toz.su/press_center/2002_10_18_3_priroda_zoloto_upryatala_nadezhno/) датирует пуск фабрики 29 декабря 1990 года. [Летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e693) и [«Дальневосточный капитал»](https://dvkapital.ru/regionnow/rf_01.10.2005_3285_quotzolotojquot-kurs-quotmnogovershinnogoquot.html) относят первое золото к 1991 году. Для привязки корпусов нужен генплан ГОКа.
+[На схеме](./index.html#mnog-gold) раздельно показаны разведка, карьер и фабрика. После [закладки 31 августа 1979 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1979.html#e1024) показано [строительство комплекса](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e627). [«Тихоокеанская звезда»](https://toz.su/press_center/2002_10_18_3_priroda_zoloto_upryatala_nadezhno/) датирует пуск фабрики 29 декабря 1990 года. [Летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e693) и [«Дальневосточный капитал»](https://dvkapital.ru/regionnow/rf_01.10.2005_3285_quotzolotojquot-kurs-quotmnogovershinnogoquot.html) относят первое золото к 1991 году. Для привязки корпусов нужен генплан ГОКа.
 
 ## Версия 206. По следам геологов
 
-[Общая карта](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists) объединяет четыре места и 16 остановок. На ней можно выбрать любой населённый пункт. Сусанино находится в соседнем Ульчском районе. Линии соединяют места событий, точную трассу поездок и полётов восстановить пока не удалось.
+[Общая карта](./index.html#geologists) объединяет четыре места и 16 остановок. На ней можно выбрать любой населённый пункт. Сусанино находится в соседнем Ульчском районе. Линии соединяют места событий, точную трассу поездок и полётов восстановить пока не удалось.
 
 ### Что и когда переехало
 
-- [Сусанино](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/base/map). После [создания экспедиции в 1957 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1957.html#e1007) первые участки базы построили в 1958-м. Запись за весну 1959-го подтверждает число жилых домов, их расстановка условна. Показ базы заканчивается в 1970 году в связи с отъездом сотрудников. Судьба зданий неизвестна. [Школьный музей](https://mnogovershinnyi.khbschool.ru/?section_id=256) рассказывает о работе В. Р. Поликанова в экспедиции.
-- [Из Сусанино в Красное](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/all/order). [30 мая 1967 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e450) вышел приказ о передаче техники для строительства. [5 сентября 1968 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1968.html#e1017) М. Р. Салихова датирует перевозку базы. [Осенью 1970 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e481) уехали последние сотрудники геологосъёмочных партий. В [записи за 1967 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e453) по-разному датирована закладка жилья на Клубной и Советской. Обе датировки приведены в карточках. На Половинке управление и две лаборатории показаны раздельно, число арендованных зданий на объекте № 94 неизвестно.
-- [Красное](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/yard/map). [Перечень строек за 1972–1974 годы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e517) не даёт точных дат ввода. Семь моделей показаны с 1974 года до раздела экспедиции в 1977-м. Восьмая остановка — [вертолётная площадка](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e518). Важно найти план базы и снимок берега со стоянкой вертолётов.
-- [Многовершинный](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/all/chief). В [1977 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023) перевели руководство. Поисково-съёмочные партии и цеха передали другим организациям. [Лабораторию с Флотской](https://wolfiejustfine.github.io/nikolaevsk-sovet/1975.html#e533) перевели отдельно в [1981 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1981.html#e1025). Оба места открываются и из маршрута по посёлку.
-- [Снова Красное](https://wolfiejustfine.github.io/soviet-nikolaevsk-panorama/#geologists/all/reunion). [Деревянная контора](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e619) и [фундамент дома на 12 квартир](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e1026) отмечены отдельно. У [новой лаборатории 1985 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e631) известны функции помещений на каждом этаже. Планировка условна, адрес и принадлежность требуют проверки. [927 работников в 1986 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e1027) — численность всей экспедиции. Распределение по посёлкам неизвестно.
+- [Сусанино](./index.html#geologists/base/map). После [создания экспедиции в 1957 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1957.html#e1007) первые участки базы построили в 1958-м. Запись за весну 1959-го подтверждает число жилых домов, их расстановка условна. Показ базы заканчивается в 1970 году в связи с отъездом сотрудников. Судьба зданий неизвестна. [Школьный музей](https://mnogovershinnyi.khbschool.ru/?section_id=256) рассказывает о работе В. Р. Поликанова в экспедиции.
+- [Из Сусанино в Красное](./index.html#geologists/all/order). [30 мая 1967 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e450) вышел приказ о передаче техники для строительства. [5 сентября 1968 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1968.html#e1017) М. Р. Салихова датирует перевозку базы. [Осенью 1970 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e481) уехали последние сотрудники геологосъёмочных партий. В [записи за 1967 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1967.html#e453) по-разному датирована закладка жилья на Клубной и Советской. Обе датировки приведены в карточках. На Половинке управление и две лаборатории показаны раздельно, число арендованных зданий на объекте № 94 неизвестно.
+- [Красное](./index.html#geologists/yard/map). [Перечень строек за 1972–1974 годы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e517) не даёт точных дат ввода. Семь моделей показаны с 1974 года до раздела экспедиции в 1977-м. Восьмая остановка — [вертолётная площадка](https://wolfiejustfine.github.io/nikolaevsk-sovet/1974.html#e518). Важно найти план базы и снимок берега со стоянкой вертолётов.
+- [Многовершинный](./index.html#geologists/all/chief). В [1977 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e1023) перевели руководство. Поисково-съёмочные партии и цеха передали другим организациям. [Лабораторию с Флотской](https://wolfiejustfine.github.io/nikolaevsk-sovet/1975.html#e533) перевели отдельно в [1981 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1981.html#e1025). Оба места открываются и из маршрута по посёлку.
+- [Снова Красное](./index.html#geologists/all/reunion). [Деревянная контора](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e619) и [фундамент дома на 12 квартир](https://wolfiejustfine.github.io/nikolaevsk-sovet/1984.html#e1026) отмечены отдельно. У [новой лаборатории 1985 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e631) известны функции помещений на каждом этаже. Планировка условна, адрес и принадлежность требуют проверки. [927 работников в 1986 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1986.html#e1027) — численность всей экспедиции. Распределение по посёлкам неизвестно.
 
 ### Дальше по району
 
 [Половинка, Красное и Сергеевка](#следующие-населённые-пункты). Сопоставить грунтовые дороги 1939 года с автобусным сообщением начала 1950-х. Отдельно проверить места сеансов кинопередвижки № 487 и участок птицефермы на Половинке.
+
+## Версия 207. Дороги вдоль Амура
+
+[Обзорная карта](./index.html#roads) связывает Николаевск, Сергеевку, Половинку и Красное. Пунктир даёт общее направление. Точное прохождение дорог и точки отсчёта расстояний предстоит установить по дорожным паспортам или землеустроительным планам.
+
+### Грунтовые дороги и автобусы
+
+- В [описании района за 1935–1939 годы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1939.html#e1056) указаны 6 км до Сергеевки и 9,2 км до Красного. 1939 год завершает отчётный период. Годы строительства неизвестны.
+- [Лист NN 54-8](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-8_Nikolayevsk-na-Amure.jpg), масштаб 1:250 000. В каталоге указан 1947 год. На [нижнем поле листа](./index.html#roads/map/date) стоит «Compiled in 1950». Составители предупреждают о неточности классификации дорог. Ориентиры на западе и востоке подписаны Sergeyevskoye и Krasnoye. Для отождествления Ogorodnyy с Половинкой нужны дополнительные источники.
+- [В 1950 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e278) городской автобус ходил от Мельзавода до Хлебокомбината. Проезд стоил 25 копеек. С начала 1950-х автобус ходил и [в Красное](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e347). Нужны расписание с остановками и тариф. Остановка на Половинке в эти годы пока не подтверждена.
+
+### Кинопередвижка № 487
+
+[Летопись](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e346) и [история Красносельского поселения](https://cmokhv.ru/municipalities/130/) связывают два села с одной передвижкой. Её обслуживали Геннадий Макарович Грачков и Василий Васильевич Соколкин. Для установления мест сеансов нужны афиши или маршрутные листы. [Школьный кружок](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e348) и [клуб с библиотекой](https://wolfiejustfine.github.io/nikolaevsk-sovet/1959.html#e377) показаны отдельно. Связь с передвижкой не установлена. После [открытия Дома культуры в 1982 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1982.html#e602) показ старого клуба прекращается. Дата сноса неизвестна.
+
+### Хозяйства Половинки
+
+- [Путеводитель по архивам](https://guides.rusarchives.ru/terms/74/11965/selskoe-hozyaystvo) указывает годы документов колхозов «Красный пограничник» (1932–1954) и «Красный партизан» (1934–1935). Точные даты основания и ликвидации требуют проверки.
+- [Воспоминания Натальи Сорокиной](https://www.astv.ru/news/society/2023-10-26-malen-kie-sela-bol-shoj-strany-sahalinskie-i-habarovskie-polovinki-peredali-privety-drug-drugu) подтверждают существование птицефермы на Половинке. Участок, годы работы, количество и устройство корпусов неизвестны. [Условная модель](./index.html#roads/farm) доступна по выбору пользователя.
+- [ГАХК, фонд Р-683-Н, опись 1](https://guides.rusarchives.ru/funds/74/gosudarstvennoe-selskohozyaystvennoe-predpriyatie-pticesovhoz-nikolaevskiy-1938-2004-gg). В декабре 1965 года Николаевский овощеводческий совхоз переименовали в птицеводческий. Принадлежность фермы этому совхозу пока не подтверждена. Проверить приказы по отделениям и производственные планы. Для [птичника из сводки за 1973–1983 годы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1983.html#e611) нужен акт ввода с адресом.
+
+### Следующий этап
+
+Маго и Гырман. Установить места [школы и медпункта](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e279), проследить застройку [Студенческой улицы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1972.html#e493). Проверить, как между Маго и Лазаревом распределялись [59 зданий из сводки за 1970 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e479).
+
+## Версия 208. Маго и Гырман
+
+16 декабря 2026 года. Четыре маршрута объединяют 30 остановок. У 28 есть модели. Для общей жилищной сводки и статистики работы порта показан район поиска. Добавлены восемь карточек. План школы на Мира, 2 основан на современном контуре. Пунктир у остальных моделей сохраняет различие между участком, который предстоит установить, и местом, выбранным для иллюстрации.
+
+### Три карты
+
+[Карта 1950 года](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-8_Nikolayevsk-na-Amure.jpg), лист NN 54-8, масштаб 1:250 000. На нижнем поле напечатано «Compiled in 1950». В названии села на карте использовано написание Gyrman. [Лист N-54-XXVII](https://maps.vlasenko.net/smtm200/n-54-27.jpg) масштаба 1:200 000 издан в 1986 году и отражает состояние местности в 1977–1982 годах. [Лист N-54-101](https://satmaps.info/map.php?s=100k&map=n-54-101) масштаба 1:100 000 издан в 1994 году по состоянию на 1991 год. На каждом листе вручную выбраны области обзора. Береговую линию и дороги между листами не совмещали.
+
+### Гырман
+
+- [История Маго](https://cmokhv.ru/municipalities/126/) описывает переселение с Белой Горы в 1938 году. [В записи за 1939 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1939.html#e155) названы колхоз «Третья пятилетка», председатель Н. Г. Галин и число семей в селе. Число дворов по этим сведениям установить нельзя.
+- [Запись № 279](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e279) подтверждает два события 1950 года. У школы известен [берег протоки](https://www.openstreetmap.org/way/1153681135), у медпункта только село. Постройки показаны в подтверждённом году. Годы закрытия неизвестны. Для уточнения нужны план сельсовета, технические паспорта или фотографии берега. Вместимость класса по макету определить нельзя.
+- По истории поселения подхоз рейда отнесён к Гырману. [Сводка 1957 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1957.html#e356) даёт 28 га посевов, ещё 2,25 га ягодников перечислены отдельно. Дома работников упомянуты в рассказе о развитии хозяйства за много лет. Для них 1957 год означает раздел летописи. [В 1972 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1972.html#e491) хозяйство упомянуто снова.
+
+### Рейд и жильё двух посёлков
+
+- [Школьный рассказ](https://wolfiejustfine.github.io/nikolaevsk-sovet/1954.html#e328) охватывает несколько зданий. Помещение на [Рейдовой](https://www.openstreetmap.org/way/792486477) открыли 4 сентября 1954 года. Одноэтажную школу у Докторской протоки построили к лету 1955-го. Для следующего двухэтажного здания дата не установлена.
+- В [истории поселения](https://cmokhv.ru/municipalities/126/) различаются начало строительства рейда в 1954 году, реорганизация в 1955-м и [начало работы в 1956-м](https://wolfiejustfine.github.io/nikolaevsk-sovet/1956.html#e344). Перевозку леса в «сигарах» прекратили в 1967 году. Модели связок и баржи показывают способы перевозки. Место их погрузки неизвестно. Для постановления о реконструкции указаны разные даты — 14 марта 1964 года в истории посёлка и [14 марта 1969 года в летописи](https://wolfiejustfine.github.io/nikolaevsk-sovet/1969.html#e465). Нужен оригинал документа. [Фонд 1124](https://centrhd.ru/afond/index.php?act=fund&fund=1137) помогает проследить смену подчинения предприятия.
+- [Сводка № 479](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e479) относится к Маго и Лазареву вместе. На 59 зданий приходилось 390 квартир, из них 228 благоустроенных. Обе карточки ссылаются на одну запись. Количество строек в процессе работ и количество сданных зданий учитываются раздельно. Дом по Лесной, 8 датирован 1970 годом по реестру. Для включения в сводку требуется поадресный перечень сдачи. Проверить акты приёмки и годовые отчёты поссоветов и строительных организаций.
+
+### Овсяное Поле
+
+[Стройотряд 1972 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1972.html#e493) дал название [Студенческой](https://www.openstreetmap.org/way/1111714193). В истории посёлка благоустроенные двухквартирные дома датированы 1987 годом без указания улицы. Принадлежность домов к первой застройке не установлена. Для домов № 4 и № 3 на 60 лет Октября годы постройки взяты из реестра. Подтверждена только улица.
+
+[Библиотека](https://wolfiejustfine.github.io/nikolaevsk-sovet/1978.html#e563) и [клуб](https://wolfiejustfine.github.io/nikolaevsk-sovet/1982.html#e599) показаны отдельно. [Районная библиотека](https://niklibrary.ru/about-the-library/veterans) называет Риту Анатольевну Кини заведующей филиалом с 1979 года. В [летописи](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e629) указан ввод школы № 3 на 320 мест в 1985 году. Местная история относит открытие для учеников к 1986-му. На обе даты использован один [контур на Мира, 2](https://www.openstreetmap.org/way/756579823). Для проверки нужны акт ввода и приказ о начале занятий.
+
+### Порт
+
+Воспоминания А. О. Романтеева в истории Маго описывают работу летом 1941 года. [Ввод порта](https://wolfiejustfine.github.io/nikolaevsk-sovet/1942.html#e208) показан отдельно от [старого причала](https://wolfiejustfine.github.io/nikolaevsk-sovet/1924.html#e32). В 1943 году [намывали остров](https://wolfiejustfine.github.io/nikolaevsk-sovet/1943.html#e227). Взаимное положение [комбината и клуба в 1948 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1948.html#e262) дано по описанию, точные границы отсутствуют. Нужен генплан до и после [объединения с портом](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e555). Показатели грузооборота за 1941, [1970](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e480) и 1982 годы сопоставлены по трём отдельным наблюдениям.
+
+### Следующий этап
+
+[Лазарев, Нигирь и Виданово](#следующие-населённые-пункты). Проверить порт, портовую библиотеку и музыкальную школу Лазарева. Уточнить базу Нигирского леспромхоза. Сопоставить строительство библиотек в Нигире и Виданове. Продолжить поиск отдельной жилищной сводки по Лазареву за 1970 год.
+
+## Версия 209. Лазарев, Нигирь и Виданово
+
+16 декабря 2026 года. На четырёх маршрутах 38 остановок, в том числе семь новых карточек. На 35 остановках есть объёмные модели. Для общей жилищной сводки и состава сельсовета сохранены районы поиска. Склад леса отмечен на самом топографическом листе. В общей схеме района появился переход в Виданово.
+
+### Мыс Лазарева и посёлок
+
+- [Фонд Р-293-Н](https://guides.rusarchives.ru/node/18586) описывает приказ от 21 июня 1953 года № 9-п и передачу порту имущества строительства № 6. [Летопись № 316](https://wolfiejustfine.github.io/nikolaevsk-sovet/1953.html#e316) относит ввод порта в строй к 1953 году, [история посёлка](https://cmokhv.ru/municipalities/125/) называет началом работы 1954-й. В карточке сохранены обе датировки. Очертания причала, кран и груз показаны условно.
+- В [записи за 1980 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1980.html#e1120) приведены итоги 1979 года и описано изменение способа зимовки плашкоутов. Из 51 предложения внедрили 43. Место зимовки не установлено. На шкале 1983 года показаны переименование порта в лесоэкспортную базу и объединение базы с леспромхозом.
+- [Запись № 337](https://wolfiejustfine.github.io/nikolaevsk-sovet/1955.html#e337) называет библиотеки в Лазареве, Виданове и Пуире. [Юбилейный очерк районной библиотеки](https://www.niklibrary.ru/news/60-letnij-yubilej-lazarevskoj-biblioteki) ведёт историю Лазаревской библиотеки с 1955 года. В истории посёлка отдельно упомянут 1956 год. Связь между портовой и поселковой библиотеками и адрес первого помещения ещё нужно установить.
+- Корпус школы на Пограничной, 12 построен по современному контуру. Для [детской музыкальной школы](https://wolfiejustfine.github.io/nikolaevsk-sovet/1991.html#e691) установлен год открытия, адрес и инструменты пока неизвестны. Для домов на Лесной использованы годы из реестра. Долю Лазарева в [общей жилищной сводке](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e479) установить не удалось.
+
+### Нигирь и Виданово
+
+[Леспромхоз](https://wolfiejustfine.github.io/nikolaevsk-sovet/1951.html#e301) образован в 1951 году. В [истории поселения](https://xn--c1ajbrs6e.xn--p1ai/poselenie/istoriya-poseleniya/) описаны первые восемнадцать человек, временное жильё и стройки к началу 1952 года. Даты закладки и ввода разделены. Образование сельсовета в 1956 году и начало архивной серии в 1957 году показаны отдельно. Решение об объединении Большого и Малого Нигиря принято 26 июля 1969 года.
+
+[Запись № 554](https://wolfiejustfine.github.io/nikolaevsk-sovet/1977.html#e554) сообщает о завершении строительства библиотеки в Виданове и продолжении работ в Нигире и Оремифе. [Паспорт клуба в Нигире](https://rdknikol.ru/f/pasport_dostupnosti_dk_snigir.pdf#page=1) датирует здание на Центральной, 15 1978 годом. Год переезда библиотеки пока неизвестен. В Виданове известны три улицы, адреса домов и годы по реестру. Места отдельных участков требуют уточнения.
+
+### Карты и границы точности
+
+| Лист | Что читается на карте |
+|---|---|
+| [N-54-140](https://satmaps.info/map.php?s=100k&map=n-54-140) · издание 2001 года | Порт на северной стороне мыса. Лист объединяет данные 1990–1999 годов и захватывает постсоветское время. |
+| [N-54-139](https://satmaps.info/map.php?s=100k&map=n-54-139) · издание 1994 года | На 1990 год подписан склад леса к северо-западу от застройки Нигиря. Для конторы и мастерских 1951 года нужны более ранние планы. |
+| [M-54-7](https://satmaps.info/map.php?s=100k&map=m-54-007) · издание 1993 года | Виданово на 1987 год у северной рамки карты. Видны улицы и дорога на Лазарев. |
+| [Генплан Нигирского поселения](https://www.xn--c1ajbrs6e.xn--p1ai/upload/iblock/799/7993da8c021000d03e81616eec8eae5f.jpg) | Позднейшее состояние обоих сёл. В Нигире № 6 обозначает библиотеку и клуб, № 9 и 10 обозначают пилорамы. Связь этих площадок со складом на карте 1990 года требует проверки. |
+
+### Следующий этап
+
+Чля, Белая Гора, Колчан и Орель-Чля. Сверить ранние карты с данными о руднике и фабрике, найти хозяйства Колчанского золотопродснаба, проверить площадку Ан-2 в Чле и историю школьных зданий.
+
+## Версия 210. Чля и золотые прииски
+
+В [экскурсию](./index.html#chlya) вошли 38 остановок. Для 20 из них добавлены новые записи. В 31 карточке есть объёмная модель. На пяти остановках можно снять крышу. Ещё семь остановок посвящены событиям и картам, для которых отдельная модель здания не требуется.
+
+### Как читались источники
+
+- **Чля.** [Справка поселения](https://www.chlya.ru/vizitnaya-kartochka/istoricheskaya-spravka.html) и [воспоминания Александра Кудрина](https://proza.ru/2019/04/27/532) позволили разнести школу, рабочий клуб, амбулаторию и совхоз по карточкам. Свидетельства о статусе посёлка в конце 1930-х расходятся. [Фотография Дома культуры](https://rdknikol.ru/chlya) помогла передать фасад. Известен адрес, но контур здания на Центральной, 26 ещё нужно уточнить.
+- **Белая Гора.** В [очерке о руднике](https://proza.ru/2019/05/02/578) описана одна чаша в 1932 году и передача фабрики 19 мая 1933 года. В истории Чли указан 1934 год. Датировки сохранены рядом. Устройство [интерактивной фабрики](./index.html#chlya/mill/inside) показано условно. Четыре чаши можно включить для сравнения независимо от года на шкале.
+- **Колчан.** На [листе 1950 года](./index.html#chlya/map/alex) подписан Александровский прииск, на [листе 1991 года](./index.html#chlya/map/tract) видно урочище Колчан. Связь названий, рассказ о драге и переселении на Лесную взяты из [очерка Александра Щербакова](https://proza.ru/2020/02/09/426). Водоём и взаимное расположение построек условны.
+- **Орель-Чля.** [Архивный фонд Р-377-Н](https://xn--80adcv1b.xn--p1ai/terms/74/11960/rybnaya) относится к рыбозаводу. Время работы консервного цеха уточнялось по газетам. История перевезённой в Многовершинный школы опирается на [запись № 503](https://wolfiejustfine.github.io/nikolaevsk-sovet/1973.html#e503) и [воспоминания учителя](https://mnogovershinnyi.khbschool.ru/?section_id=190). В источниках встречаются разные названия школы.
+
+### «Красный маяк» из электронной библиотеки ТГУ
+
+| Номер и страница | Что можно проверить в панораме |
+|---|---|
+| [1941, № 109, с. 1](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_109.pdf#page=1) | [Заготовка срубов](./index.html#chlya/map/works). 11 тысяч банок за смену указывались как проектная мощность. |
+| [1942, № 15, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1942/1942_015.pdf#page=2) | [Отчёт за 1941 год](./index.html#chlya/map/food) и [перечень построек](./index.html#chlya/map/barns). Адреса отдельных дворов не приведены. |
+| [1943, № 182, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1943/1943_182.pdf#page=3) | [Выпуск консервов](./index.html#chlya/map/factory) подтверждён к выходу номера. День пуска цеха неизвестен. |
+| [1946, № 153, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1946/1946_153.pdf#page=2) | [Путина](./index.html#chlya/map/fishing). Процент выполнения плана относится к добыче рыбы. |
+
+### Что предстоит проверить
+
+1. Получить читаемый скан [карты Б. П. Блинова 1939 года, ОФ-4028](https://nik-mkm.ru/collections/predmet.php?back=/collections/kollektsiya.php&id=778&name=27). Пока доступно описание. Проверить, обозначены ли на листе фабрика и приисковые постройки.
+2. Найти схему площадки Ан-2 в Чле. На [листе 1991 года](./index.html#chlya/map/lake) различима пристань. Самолёт иллюстрирует открытие рейсов.
+3. Уточнить границы совхозных полей, даты переезда школы в здание детсада на Пионерской, 1А и положение старой школы в Орель-Чле.
+
+### Следующий этап · версия 211
+
+Иннокентьевка, Вайда, Сахаровка, Тывлино и Архангельское. Начать с [двух станций в 1948 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1948.html#e261) и [передачи избы-читальни в 1954 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1954.html#e331). Проверить колхозы, детский сад и школу на 192 места.
+
+## Версия 211. Пять сёл от Амура до залива Екатерины
+
+В [пяти маршрутах](./index.html#inno) 57 остановок, в том числе 24 новые записи. На 50 остановках есть объёмные модели. Остальные семь ведут к событиям, которые нельзя уверенно связать с отдельным зданием. Общие записи № 91, 261, 331, 562 и 681 открывают выбор связанных мест и дат.
+
+### Что удалось уточнить
+
+- **Иннокентьевка.** [Сводка поселения](https://cmokhv.ru/municipalities/223/) разделяет постройку станции в Иннокентьевке и начало работ в Вайде. На [сцене 1948 года](./index.html#inno/light) дома и станция собраны рядом для сравнения освещения. [Школьная история](https://infourok.ru/scenarij-110-yubileyu-shkoly-6636934.html) помогает различить статусы школы и смену зданий. Привязка [корпуса на 192 места](./index.html#inno/school) к Центральной, 5 остаётся вероятной.
+- **Вайда.** На 1 января 1948 года перечень Иннокентьевского сельсовета содержит Первую Вайду, Вторую Вайду и лесозавод Третья Вайда. Архивная ссылка в справочнике ведёт к МАНК, ф. Р-134, оп. 1, д. 287, л. 4. Село исключено из учёта 14 октября 1976 года решением № 602.
+- **Сахаровка.** Разделены участок овощесовхоза, колхоз «Ленинец» и рыбобаза. Изба-читальня и клуб получили [отдельные карточки](./index.html#inno/books). Сведений о переносе здания читальни в Тывлино нет. На Совхозной показаны пять современных контуров домов с реестровым годом постройки 1988.
+- **Тывлино.** В перечне 1939 года отдельно указаны посёлок и рыбозавод. Сельсовет упразднён 29 января 1959 года решением № 43. Село исключено из учёта 28 декабря 1967 года решением № 791. На [листе 1991 года](./index.html#inno/map/bay) различимо урочище.
+- **Архангельское.** Карточки «Пятилетки» перенесены с общего ориентира Иннокентьевского сельсовета на [отдельную схему](./index.html#inno/arkhangelskoe). В справочнике для исключения из учёта указано 26 июня 1969 года, решение № 392. Остановка осталась в [речном расписании 1982–1983 годов](https://djvu.online/file/IBgbPJQai2TSD). Заездок показан по [этнографическому описанию](https://atlaskmns.ru/page/ru/people_nivhi_life.html).
+
+Административные даты взяты из [справочника «Административно-территориальное устройство Хабаровского края. 1938–2009»](https://ru.djvu.online/file/XLsCQNXDpRBrc), по статьям о Вайдинском, Иннокентьевском, Кольском и Тывлинском сельсоветах. Они не определяют год отъезда последних жителей.
+
+### Три листа и восемь газетных полос
+
+Для сопоставления использованы [NN 54-8 за 1950 год](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-8_Nikolayevsk-na-Amure.jpg), [N-54-101](https://satmaps.info/map.php?s=100k&map=n-54-101) и [N-54-77](https://satmaps.info/map.php?s=100k&map=n-54-077) с состоянием местности на 1991 год. Два последних листа изданы в 1994 году. В маршруте можно перейти от [ранней подписи Архангельского](./index.html#inno/map/ark50) к [помете «нежил.»](./index.html#inno/map/ark91).
+
+| «Красный маяк», электронная библиотека ТГУ | Материалы |
+|---|---|
+| [1940, № 200, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1940/1940_200.pdf#page=3) | [Поле «Ударника» в Вайде](./index.html#inno/map/meadow). |
+| [1941, № 64, с. 1](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_064.pdf#page=1) и [с. 4](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_064.pdf#page=4) | [Парниковые рамы](./index.html#inno/map/glass), [42 гектара и овощехранилища](./index.html#inno/map/crop), [закрытие участка в Вайде](./index.html#inno/map/closed). |
+| [1941, № 68, с. 1](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_068.pdf#page=1) | [Конюшня «Ленинца»](./index.html#inno/map/stable). |
+| [1941, № 89, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_089.pdf#page=2) | [Нехватка соли на рыбобазе Тывлино](./index.html#inno/map/salt). |
+| [1941, № 143, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_143.pdf#page=2) | Соседние списки комиссий в [Архангельском](./index.html#inno/map/district) и [Иннокентьевке](./index.html#inno/map/council). |
+| [1948, № 255, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_255.pdf#page=2) | [Сотрудники колхоза имени Молотова, сельсовета и рыбобазы Сахаровки](./index.html#inno/map/crew). |
+| [1949, № 18, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1949/1949_018.pdf#page=3) | [Письмо Н. Линько об учителе Георгии Федосееве](./index.html#inno/map/tutor). |
+
+### Что предстоит проверить
+
+1. Разделить на местности три Вайды. Найти документы о пуске электростанции и план лесозавода.
+2. Установить участок детсада, заложенного в 1978 году. [Современный адрес «Буратино»](https://firmoteka.ru/2705150143) на Центральной, 6 пока служит подсказкой. Для школы нужен акт ввода 1985 года.
+3. Найти акт передачи читальни и уточнить, какое имущество получили в Тывлине. Сопоставить дома, рыбозавод и рыбобазу на плане побережья.
+
+### Задача на версию 212
+
+Астрахановка, Рождественское, Алеевка и Макаровка. Сопоставить [лыжный маршрут 1941 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1941.html#e1152) с клубами и избой колхозника. Проверить отделения [колхоза имени Блюхера в 1990 году](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e681), включая Оремиф.
+
+## Версия 212. По льду к «Кингисеппу»
+
+[Зимовка и четыре села](./index.html#ski) объединяют 33 остановки, включая 22 новые карточки. На 21 остановке есть объёмная модель. При переходе между главами настройки погоды посетителя сохраняются.
+
+### Поход 4–8 января 1941 года
+
+[Запись № 1152](https://wolfiejustfine.github.io/nikolaevsk-sovet/1941.html#e1152) ссылается на дневник учащихся в «Дальневосточном моряке» от 11 января 1941 года, № 3, с. 4, и заметку А. Фандеева от 18 января, № 5, с. 3. Сведения из дневника приведены по летописи. Её примечание сохраняет неопределённость названия «Н-Проги». Указание на зимовку за мысом Пронге не позволяет вычислить её координаты.
+
+В [«Красном маяке», № 12, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_012.pdf#page=2) фигурирует переход к пароходу на 75 км. В летописи 140 км относятся к полному походу с возвращением. Цифры не суммируются. Выступления подтверждаются для Алеевки и Рождественского. Где находились клубы и в каком селе была изба колхозника, выяснить пока не удалось. Два интерьера иллюстрируют возможные варианты. Судно показано на отдельной схеме без координат. [Скан заметки](./index.html#ski/map/news) включён в архив.
+
+### География и хозяйства
+
+- На листах [NN 54-8](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-8_Nikolayevsk-na-Amure.jpg) и [N-54-102](https://satmaps.info/map.php?s=100k&map=n-54-102) Астрахановка показана на правом берегу Амура. Для остановки похода принято отождествление Астраханки с Астрахановкой из летописи. Старую привязку к Чнырраху сняли.
+- На листе [NN 54-11](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-11_Pogibi.jpg) видны подписи Il’ich и Kolkhoz Imeni Mikoyana. На [N-54-115](https://satmaps.info/map.php?s=100k&map=n-54-115) различаются Алеевка и Алексеевка. На [N-54-103](https://satmaps.info/map.php?s=100k&map=n-54-103) видна Макаровка у мыса Тлангет. Для трёх последних советских листов состояние местности относится к 1991 году, издание вышло в 1994-м.
+- Даты и состав сельсоветов сверены по [справочнику об административно-территориальном устройстве края](https://ru.djvu.online/file/XLsCQNXDpRBrc), раздел «Николаевский район». [Фонд Р-606](https://kazaknikol.ru/fondy-kollekcii) относит Алеевскую МРС к Астрахановке. Годы документов не устанавливают даты открытия или закрытия хозяйств.
+- [Запись № 681](https://wolfiejustfine.github.io/nikolaevsk-sovet/1990.html#e681) и [история поселения](https://cmokhv.ru/municipalities/223/) связывают Оремиф, Алеевку и Макаровку с восстановленным колхозом имени Блюхера. В «Ленинце» остались Иннокентьевка и Сахаровка. Дата относится к реорганизации. Адреса отделений не установлены.
+
+### Что читать в «Красном маяке»
+
+| Полоса из библиотеки ТГУ | Фрагмент в панораме |
+|---|---|
+| [1941, № 1, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_001.pdf#page=3) | [Пелагея Барская, артель имени Микояна](./index.html#ski/map/badge) |
+| [1941, № 7, с. 4](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_007.pdf#page=4) | [Поверка весов в Астрахановке](./index.html#ski/map/weights) |
+| [1941, № 12, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_012.pdf#page=2) | [Вечера в двух сёлах](./index.html#ski/map/show) |
+| [1941, № 18, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_018.pdf#page=3) | [Учительница Щербакова](./index.html#ski/map/school) |
+| [1941, № 73, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_073.pdf#page=2) | [Сено для соседей](./index.html#ski/map/loan) |
+| [1941, № 143, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_143.pdf#page=2) | [Макаровский участок № 8](./index.html#ski/map/poll) |
+| [1948, № 170, с. 1](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_170.pdf#page=1) | [Алеевка, лов кеты](./index.html#ski/map/keta) |
+| [1948, № 255, с. 2](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_255.pdf#page=2) | [Начальник судоремонта и секретарь сельсовета](./index.html#ski/map/repair) |
+
+### Что предстоит проверить
+
+1. Найти судовой журнал и фото «Кингисеппа» зимой 1940/41 года, сверить место стоянки и устройство судна. Проверить дневник по исходной полосе «Дальневосточного моряка».
+2. Найти клубные отчёты за январь 1941 года и планы четырёх сёл. Проверить должность секретаря комиссии Е. Я. Щербаковой по школьным спискам. Одна фамилия не подтверждает личность.
+3. Уточнить положение мастерских МРС, правлений и отделений колхозов. Единственный адресный дом в новой подборке показан по контуру современной застройки, облик реконструирован условно.
+
+## Версия 213 · Школы и промыслы лимана
+
+Шесть маршрутов объединяют 69 остановок. Добавлены 12 карточек, включая привязку существующего сообщения о плане ФЗО. В подборке [17 фрагментов](./index.html#liman/map/exam) из девяти газетных полос и трёх топографических листов. Для промышленной части сохранены модели прежних выпусков. У карточек есть переход между панорамой и классическим атласом.
+
+### Что удалось сверить
+
+- [Нижнее Пронге, № 1073](https://wolfiejustfine.github.io/nikolaevsk-sovet/1940.html#e1073) и [№ 121, с. 3](https://sun.tsu.ru/mminfo/2021/000471289/1940/1940_121.pdf#page=3). По арифметике в четвёртом классе было 20 отличных, 9 хороших, 2 посредственные и 2 плохие работы. Год относится к испытаниям. Позднейшее кирпичное здание показано отдельно. В муниципальном документе остаётся расхождение между 1960 и 1962 годами.
+- [Чныррах](https://wolfiejustfine.github.io/nikolaevsk-sovet/1982.html#e603). В 1982 году летопись зафиксировала открытие школы. Адрес и дата постройки неизвестны. Прежнее название промысла показано до 1936 года. Переименование отнесено к [ноябрю 1937 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1937.html#e1081). [Статья о базе № 1](https://sun.tsu.ru/mminfo/2021/000471289/1940/1940_207.pdf#page=1) указывает на отсутствие света при собственной электростанции.
+- [Озерпах и Пуир в обзоре школ](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_018.pdf#page=3). Для Пуира отдельно приведён [рассказ директора семилетки](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_170.pdf#page=1). Двадцать детей пришли из одного колхоза. [Запись № 329](https://wolfiejustfine.github.io/nikolaevsk-sovet/1954.html#e329) объединяет дату открытия библиотеки и более поздние события. Сентябрь 1968 года установлен по дарственной надписи. [Сводка № 620](https://wolfiejustfine.github.io/nikolaevsk-sovet/1985.html#e620) даёт общую вместимость больниц Озерпаха и Чли.
+- [Набор на путину, 28 марта 1941 года](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_073.pdf#page=2). Для Озерпаха, Нижнего Пронге и Пуира указаны плановые значения. Для Тнейваха и Оремифа даны числа заключённых договоров. На двух диаграммах показаны только поселения экскурсии.
+- [Оремиф, № 166](https://wolfiejustfine.github.io/nikolaevsk-sovet/1939.html#e166). Учебный комбинат назван в обзоре за 1939 год. [Сообщение КрайТАСС](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_113.pdf#page=4) описывает планы 1941 года. В [описи № 27](./index.html#liman/fzu) за 1947–1953 годы фигурирует школа ФЗУ. Для рыбобазы добавлена [полоса 1948 года](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_205.pdf#page=1).
+- [Тнейвах](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_198.pdf#page=1). Отдельно учтены отгруженная продукция и ожидавшая отправки рыба. [В другой заметке](https://sun.tsu.ru/mminfo/2021/000471289/1949/1949_012.pdf#page=2) описана партия икры из Нижнего Пронге. Больше 500 бочек доставили на хранение. После переработки 112 центнеров сдали как нестандартную икру.
+- [Сводка 1950 года](https://wolfiejustfine.github.io/nikolaevsk-sovet/1950.html#e272) указывает на высокие показатели заводов Коль, Тнейвах и Пуир. Два последних включены в экскурсию. В [записи за 1970 год](https://wolfiejustfine.github.io/nikolaevsk-sovet/1970.html#e1082) отдельно отмечены приказы от 10 и 19 ноября 1969 года. В подборку вошли пять предприятий. Завод имени Чкалова остаётся за пределами этих маршрутов.
+
+### Что проверить в дальнейшем
+
+Нужны планы школ и ведомственных посёлков, подтверждение начала занятий ФЗО в Оремифе, адрес заводской библиотеки Пуира в 1955 году и год переезда библиотеки Озерпаха. Современные адреса клубов сами по себе не датируют работу библиотек в этих помещениях.
+
+## Версия 214 · Чардбах и Верхнее Пронге
+
+16 декабря 2026 года. Два маршрута объединили 26 остановок, в том числе 24 новые карточки. В просмотрщике доступно 12 фрагментов шести газетных полос и трёх карт. Для просмотра откройте [панораму](./index.html#banks) или [классический атлас](./atlas.html#banks-ice).
+
+### Проверка дат и источников
+
+Главный источник для сверки — [«Административно-территориальное устройство Хабаровского края. 1938–2009»](https://ru.djvu.online/file/XLsCQNXDpRBrc). Архивные ссылки ниже воспроизводят примечания справочника. Подлинники дел не просматривались.
+
+| Год | Что установлено | Где проверять |
+|---|---|---|
+| 1926 | Верхнее и Нижнее Пронге в списке Алексеевского сельсовета указаны по отдельности | Справочник, с. 368. Список населённых мест Дальневосточного края, 1929, с. 181–183 |
+| К 1931 | Чардбахский сельсовет уже существовал | С. 399, прим. 7–8. ГАХК, ф. Р-1736, оп. 6, д. 4, л. 25. МАНК, ф. Р-134, оп. 1, д. 372, л. 326 |
+| К 1933 | Нижнепронгенский сельсовет уже существовал. Год основания неизвестен | С. 385, прим. 7. ГАХК, ф. Р-1736, оп. 6, д. 9, л. 58 |
+| 1934 | Чардбах и Тнейвах указаны отдельно. Рыбозавод Верхнее Пронге указан в составе Нижнепронгенского сельсовета | С. 399 и 385. МАНК, ф. Р-134, оп. 1, д. 15, л. 8 и 8 об. соответственно |
+| 1943 и 1946 | 15 июня 1943 года и в перечне 1946 года рыбозавод снова назван | С. 386, прим. 3–4. МАНК, ф. Р-264, оп. 4, д. 1, л. 40 и ф. Р-134, оп. 1, д. 248, л. 8 |
+| 1956 | В перечне на 1 ноября Верхнее Пронге не названо. Дата закрытия базы неизвестна | С. 386, прим. 5. МАНК, ф. Р-264, оп. 1, д. 169, л. 2 |
+| 1954–1981 | Объединение сельсоветов в 1954 году, перенос центра в Оремиф в 1967-м. Чардбах и Тнейвах всё ещё перечислены раздельно в 1974-м. Чардбахский сельсовет переименован в 1981-м | С. 399–400. Решения № 284 от 02.07.1954, № 361 от 01.06.1967 и № 588 от 08.10.1981 |
+
+[Авторский текст № 103](https://wolfiejustfine.github.io/nikolaevsk-sovet/1933.html#e103) сохранён. Пояснение к нему разделяет образование сельсовета и состав 1934 года. Дата постройки завода из этих сведений не следует.
+
+### Верхнее Пронге
+
+- В [записке от 4 апреля](https://www.istmat.org/node/44135) и [сводке от 20 июня 1931 года](https://www.istmat.org/node/44130) состояние промысла описано перед путиной. Жильё и чаны требовали ремонта. Объекты Нижнего Пронге в следующей части сводки не переносились на этот берег.
+- В [№ 32 за 8 февраля 1941 года](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_032.pdf#page=1) названы семь рабочих и объём в 800 м³. Работа завершена к 5 февраля. В [№ 35 за 12 февраля](https://sun.tsu.ru/mminfo/2021/000471289/1941/1941_035.pdf#page=3) отдельно описаны вечерняя школа и технический кружок. Кружок посещали 28 человек, из них 12 домохозяек. Совпадение ледников 1931 и 1941 годов не установлено.
+- [Лист NN 54-11](https://commons.wikimedia.org/wiki/File:USSR_map_NN_54-11_Pogibi.jpg) показывает населённый пункт. Точных контуров предприятия на нём нет.
+
+### Чардбах
+
+- [Запись № 16](https://wolfiejustfine.github.io/nikolaevsk-sovet/1923.html#e16) относит открытие школы к 1923 году. [Очерк школы Оремифа](https://kins07-oremif-nikol.narod.ru/p10aa1.html) называет 1930-е. Не установлено, описывают ли обе публикации одно событие. Обе версии доступны в карточке. [Очерку Н. Спижевого](https://slovoart.ru/node/1324) соответствуют два ориентира на листах [N-54-103](https://satmaps.info/map.php?s=100k&map=n-54-103) и [N-54-115](https://satmaps.info/map.php?s=100k&map=n-54-115).
+- [В фонде Р-325-Н](https://guides.rusarchives.ru/funds/74/uchrezhdeniya-i-predpriyatiya-selskogo-hozyaystva-habarovskogo-kraya) по Чардбаху учтены документы колхозов имени Лукса и имени XXI партсъезда. Границы хранения не определяют даты создания и ликвидации.
+- [№ 142 за 22 июня 1940 года](https://sun.tsu.ru/mminfo/2021/000471289/1940/1940_142.pdf#page=4) сообщает об улове 19 июня. [№ 24 за 6 февраля 1945 года](https://sun.tsu.ru/mminfo/2021/000471289/1945/1945_024.pdf#page=2) и [№ 47 за 10 марта](https://sun.tsu.ru/mminfo/2021/000471289/1945/1945_047.pdf#page=2) связывают сельсовет с заводом Тнейвах. [№ 255 за 1948 год](https://sun.tsu.ru/mminfo/2021/000471289/1948/1948_255.pdf#page=2) называет председателя колхоза в пункте 27.
+- [Районный музей](https://nik-mkm.ru/publications/public.php?id=75) опубликовал автобиографию Г. А. Отаиной. [Обзор коллекции ДВХМ](https://habinfo.ru/articles/dalnevostochnyy-hudozhestvennyy-muzey/467) упоминает портрет жителя Чардбаха. Датированных планов и снимков школьного здания или ледника с проверяемой привязкой пока нет.
+
+### Версия 215 · Указатель поселений района
+
+- Общий список и интерактивная карта используют 46 мест из панорамы. Для трёх оставлена только отметка ориентира. Семь отдельных планов вне поселений открываются через список без вымышленных координат.
+- Указатель собирает 1 768 карточек из данных панорамы. На карте Красного различаются Красное и Самоцветы. Листы Маго, Многовершинного и Лазарева объединены по поселениям.
+- Добавлены поиск по вариантам названий, фильтры по отдельным годам, темам и привязке, переходы к объектам и 38 маршрутам. Адрес начинается с `#guide`. Фильтры и положение в списке сохраняются при возврате из карточки.
+- Привязка определяется по геометрии, тематические метки частично рассчитываются по названиям. Историческая точность дат и контуров требует отдельной проверки по первоисточникам.
+
+### Следующий этап · версия 216
+
+Сверить ориентиры Денисовки, Зубаревской Пади и Субботино с летописью, картами и расписаниями речных линий. Добавить первые датированные карточки там, где есть подтверждение. Отдельно продолжить поиск школьной отчётности Чардбаха, документов о переносе рыбобазы и планов Верхнего Пронге.

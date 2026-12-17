@@ -22,7 +22,7 @@ const orbitPitch=.82,orbitSpeed=Math.PI/90;
 const planImage=new Image();
 function redrawMap(){inkMap();texture.needsUpdate=true;schedule()}
 planImage.onload=redrawMap;
-planImage.src='centre-1900.png';
+planImage.src=T.DefaultLoadingManager.resolveURL('centre-1900.png');
 function onDate(e,y){return e.year<=y&&(!e.last||y<=e.last)&&(!e.attestedYears||e.attestedYears.includes(y))}
 function placeTitle(place,year){
  if(place.renamed && year>=place.renamed.year)return place.renamed.year+' · '+place.renamed.name;
@@ -36,7 +36,7 @@ const paperImages={};
 for(const name of ['rag-paper','river-paper','amur-water','amur-bank-shading']){
  const image=new Image();
  image.onload=()=>{paperImages[name]=image;if(name.startsWith('amur-'))schedule();else redrawMap()};
- image.src=name+'.webp';
+ image.src=T.DefaultLoadingManager.resolveURL(name+'.webp');
 }
 function paperFill(context,name,fallback,size){
  const image=paperImages[name];
@@ -286,7 +286,7 @@ const models=events.filter(e=>e.p&&!e.sharedModel)
 const hospitalReturn=[[-24.2347,7.6085],[-23.733,7.6315],[-23.687,6.628],[-24.1887,6.605],[-24.2347,7.6085]];
 const hospitalModels=[models.find(m=>m.e===tradeSchool),addBuilding(tradeSchool,hospitalReturn)];
 models.push(hospitalModels[1]);
-const rings=[...[...survey.entries,...bakeryEvents,nauticalCollege,nauticalSchool,...undatedRings].filter(e=>e.radius).map(e=>({e,r:e.radius})),{e:port,r:1.2},{e:mobil,r:100/27},{e:clinic,r:.6}].map(({e,r})=>{
+const rings=[...[...survey.entries,...bakeryEvents,nauticalCollege,nauticalSchool,...undatedRings].filter(e=>e.radius&&!e.overviewOnly).map(e=>({e,r:e.radius})),{e:port,r:1.2},{e:mobil,r:100/27},{e:clinic,r:.6}].map(({e,r})=>{
  const points=[];for(let i=0;i<=100;i++){const a=i*Math.PI/50;points.push(new T.Vector3(e.xy[0]+r*Math.cos(a),.035,e.xy[1]+r*Math.sin(a)))}
  const line=new T.Line(new T.BufferGeometry().setFromPoints(points),new T.LineDashedMaterial({color:0x9b5936,dashSize:.2,gapSize:.13}));line.computeLineDistances();scene.add(line);return {e,r,line};
 });
@@ -501,9 +501,9 @@ function render(now){
   if(!button.hidden){button.style.left=x+'px';button.style.top=y+'px'}
  }
  const caption=playbackShot?.phase==='caption';
- tag.classList.toggle('house-caption',caption);
+ tag.classList.toggle('house-caption',caption||(!overview&&!playing&&(outskirts.byPlace.has(entry?.id)||mago.stops.has(entry?.id)||strait.stops.has(entry?.id)||chlya.stops.has(entry?.id)||inno.stops.has(entry?.id)||liman.stops.has(entry?.id)||banks.stops.has(entry?.id)||ski.stops.has(entry?.id))));
  if(caption)tag.textContent=entry?.registryAddress?.split(' · ').at(-1)||entry?.mapLabel||entry?.name||'';
- if(yearSpreadState||riverView||(playbackShot&&!caption)||!entry||!onSheet(entry)){tag.hidden=true}
+ if(yearSpreadState||riverView||(playbackShot&&!caption)||!entry||entry.overviewOnly||!onSheet(entry)){tag.hidden=true}
  else if(chapter&&!caption){tag.hidden=true}
  else if(entry){const m=models.find(m=>m.e===entry||m.e.id===entry.sharedModel),[x,y]=screen(m?.g.position.x??entry.xy[0],m?m.top*m.g.scale.y:.14,m?.g.position.z??entry.xy[1]);tag.style.left=x+'px';tag.style.top=y+'px';tag.hidden=x<12||x>w-12||y<30||y>h}
  else tag.hidden=true;
@@ -629,7 +629,7 @@ $('readYear').onclick=()=>{
   article.append(p,a);
   const mapped=placesForRecord(r);
   for(const item of mapped){
-   const b=document.createElement('button');b.textContent=item.mapAction||(item.searchOnSelection?'Показать ориентир для поиска':mapped.length===1?'На карте':item.name);
+   const b=document.createElement('button');b.textContent=(banks.stops.has(item.id)||liman.stops.has(item.id))&&mapped.length>1?item.name:item.mapAction||(item.searchOnSelection?'Показать ориентир для поиска':mapped.length===1?'На карте':item.name);
    b.onclick=()=>{$('journal').close();visitRecord(item,r,year)};article.append(b);
   }
   appendSchoolPhotos(article,r);
@@ -655,7 +655,11 @@ function show(keepRiver=false,holdView=false){
  updateChapter();
  showChronicle();
  for(const tick of $('ticks').children)tick.classList.toggle('current',Number(tick.textContent)===year);
- slider.value=year;$('yearLabel').textContent=year;slider.setAttribute('aria-valuetext',year+' год');
+ const magoStop=mago.stops.get(entry?.id),straitStop=strait.stops.get(entry?.id),chlyaStop=chlya.stops.get(entry?.id),innoStop=inno.stops.get(entry?.id),skiStop=ski.stops.get(entry?.id),limanStop=liman.stops.get(entry?.id),banksStop=banks.stops.get(entry?.id),stopInfo=banksStop||limanStop||skiStop||innoStop||chlyaStop||magoStop||straitStop||outskirts.byPlace.get(entry?.id),undatedFarm=entry?.id===outskirts.bird;
+ $('backToPanorama').href='index.html'+(stopInfo?(banksStop?'#banks':limanStop?'#liman':skiStop?'#ski':innoStop?'#inno':chlyaStop?'#chlya':magoStop?'#mago':straitStop?'#strait':outskirts.prefix)+'/'+stopInfo.key+((limanStop||banksStop)&&year!==stopInfo.year?'@'+year:''):'');
+ $('backToPanorama').textContent=stopInfo?'К экскурсии':'Панорама города';
+ $('yearMeaning').textContent=undatedFarm?'Год фона':'Год на карте';
+ slider.value=year;$('yearLabel').textContent=year;slider.setAttribute('aria-valuetext',(undatedFarm?'Фон, ':'')+year+' год');
  resourcePanel.update(year);
  menu.replaceChildren();
  const available=events.filter(e=>onDate(e,year)&&(!chapter||onSheet(e))).reverse();
@@ -710,7 +714,7 @@ function show(keepRiver=false,holdView=false){
   for(const button of $('portDates').children)button.setAttribute('aria-pressed',String(button.dataset.portId===entry.id));
  }
  updateYearSpread(playbackShot,year,sheet);
- constructionNotice.update(year,chapter);
+ constructionNotice.update(undatedFarm?null:year,chapter);
  $('archive').hidden=!entry?.archive;tag.textContent=entry?.mapLabel||entry?.name||'';
  tag.setAttribute('aria-label',entry?.mapLabel||entry?.name||'Место на карте');
  tag.title=entry?.archive?'Открыть архив':entry?.mapAction||((entry?.landmarkLine||entry?.searchOnSelection)?'Приблизить район поиска':'Приблизить здание');
@@ -962,6 +966,10 @@ const riverButtons=riverPlaces.map(place=>{
   const shownSources=new Set();
   for(const route of historicalRoutes.filter(r=>r.towns.includes(place.id))){
    $('riverNote').textContent+=' '+route.note;
+   if(route.kind==='ski'){
+    const tour=document.createElement('a');tour.href='index.html#ski';tour.textContent='По льду к «Кингисеппу»';
+    evidence.append(tour,document.createTextNode(' '))
+   }
    const sources=[[route.label,route.source],...route.sheets.map(n=>['Лист N-54-'+n,'https://satmaps.info/map.php?s=100k&map=n-54-'+n])];
    for(const [label,url] of sources){
     if(shownSources.has(url))continue;
@@ -1103,8 +1111,8 @@ function fromHash(){
  }
  const [place,position]=(photoPlace||location.hash.slice(1)).split('@'),[atYear,id]=(position||'').split('~');
  const target=byId.get(place);if(!target)return;
- stop();entry=target;year=target===coal?1975:(target.year||(undatedRings.includes(target)?year:max));overview=false;
- if(Number(atYear)>=min&&Number(atYear)<=max&&onDate(target,Number(atYear)))year=Number(atYear);
+ stop();entry=target;year=target.id===outskirts.bird?1984:target===coal?1975:(target.year||(undatedRings.includes(target)?year:max));overview=false;
+ if(Number(atYear)>=min&&Number(atYear)<=max&&(target.id===outskirts.bird||onDate(target,Number(atYear))))year=Number(atYear);
  selectedRecord=recordIndex.get(id)?.row.id;
  if(photoPlace&&!$(target.archive).open)openArchive();
 }

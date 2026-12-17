@@ -468,6 +468,7 @@ function attachMiniature(b){
   x-=scale*(Math.cos(angle)*cx-Math.sin(angle)*cz);
   z-=scale*(Math.sin(angle)*cx+Math.cos(angle)*cz)
  }
+ if(ref.anchor){[x,z]=ref.anchor;scale=1/27}
  if(ref.key==='post'||ref.key==='ped'){
   const [l,r]=b.p.slice(1,3);
   angle=Math.atan2(r[1]-l[1],r[0]-l[0]);scale=1/27;
@@ -505,19 +506,45 @@ function attachMiniature(b){
   const high=b.parts.flatMap(f=>f.p).filter(p=>p[1]>b.h-.004);
   b.highPoint=[high.reduce((v,p)=>v+p[0],0)/high.length,b.h,high.reduce((v,p)=>v+p[2],0)/high.length]
  }
+ if(ref.key==='village-crusher'){
+  // Rotation axes transform with the parent building.
+  for(const f of b.parts)if(f.runner)f.axis=toWorld([f.runner[0],0,f.runner[1]]);
+  b.bowls=1
+ }
+ if(ref.key==='village-powerlane'){
+  b.bulbs=[-25,-5.44,10.41,26].map(u=>toWorld([u,5.63,5.07]));
+  b.laneScale=scale
+ }
  b.yaw=angle/rad+ref.angle
 }
 function activeParts(b){
+ if(b.blackout&&b.e===selected&&b.ref?.key==='village-powerlane')return b.darkParts??=b.parts.map(f=>f.color==='#354554'?{...f,color:'#304055'}:f);
+ if(b.ref?.key==='village-cinema'&&!(b.e===selected&&b.projecting))return b.blank??=b.parts.filter(f=>!f.projection);
+ if(b.ref?.key==='village-crusher')return b.cutaway&&b.e===selected?millFaces(b):(b.exterior??=b.parts.filter(f=>!f.bowls));
+ if(b.e===selected&&b.ref?.key==='village-banks-catch'&&b.crate!=null){
+  b.crates??=[];
+  return b.crates[b.crate]??=b.parts.filter(f=>f.fishIndex==null||Math.floor(f.fishIndex/10)===b.crate)
+ }
+ if(b.cutaway&&b.e===selected&&b.ref?.key==='village-banks-ice'){
+  const n=b.iceLevel??4;
+  b.fills??=[];
+  return b.fills[n]??=b.parts.filter(f=>!f.cover&&(!f.ice||f.ice<=n))
+ }
+ if(b.cutaway&&b.e===selected&&b.grade!=null&&b.ref?.key==='village-reportroom'){
+  b.groups??=[];
+  return b.groups[b.grade]??=b.parts.filter(f=>!f.cover&&(f.grade==null||f.grade===b.grade))
+ }
  if(b.cutaway&&b.e===selected)return b.interior??=b.parts.filter(f=>!f.cover);
  return b.phases?.findLast(stage=>stage.year<=opts.year)?.parts||b.parts
 }
 const miniColors=new Map();
 function materialTone(f,light,selected){
- const key=[f.color,f.s,light,selected].join('/');
+ const key=[f.color,f.s,light,selected,!!f.ice].join('/');
  if(!miniColors.has(key)){
   const col=parseInt(f.color.slice(1),16),v=[col>>16,(col>>8)&255,col&255];
   let lightRGB=[[1,1,1],[1,.96,.89],[.72,.63,.69],[.24,.31,.44]][light];
   if(selected)lightRGB=[1.09,.98,.79];
+  if(f.ice)lightRGB=[.94,1,1.08];
   const rgb=light>=2&&f.color==='#354554'?[255,185,91]:v.map((q,i)=>Math.min(255,Math.round(q*f.s*lightRGB[i])));
   miniColors.set(key,{rgb,hex:'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('')})
  }
@@ -563,6 +590,14 @@ function mapMiniature(b){
  const [x,y,k]=project(b.x,b.z,b.h),size=b.detailSize*k;
  const parts=b.beltAxis&&b.e===selected&&beltOnMap()?advanceTrays(activeParts(b),t*4.2%24,b.beltAxis):activeParts(b);
  paintMiniature(c,parts,([x,h,z])=>project(x,z,h),W,H,size>116?2:size>28?1:0,opts.light,b.e===selected||!!opts.mark&&b.e.year===opts.year,fast?1:Math.min(2,ratio*1.6));
+ if(b.bulbs&&!b.blackout&&opts.light>=2&&b.e===selected&&size>75){
+  for(const [x,h,z] of b.bulbs){
+   const [u,v,s]=project(x,z,h),r=s*b.laneScale;
+   glow(c,u,v,r*3.47,'#ffb03cb0');glow(c,u,v,r*1.11,'#fff6b8fc');
+   const [i,j]=project(x,z,.079);
+   c.save();c.translate(i,j);c.scale(1,S);glow(c,0,0,r*4.29,'#ffc46086');c.restore()
+  }
+ }
  hit.push({x,y,b,p:ground(b.p,b.h),f:ground(b.p)});
 }
 let modelEra,albumIndex=0,albumPhoto=0,orbitYaw=0,orbitPitch=19,orbitZoom=1,albumFrame=0;

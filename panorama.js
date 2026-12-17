@@ -156,11 +156,17 @@ function prepare(){
  // SE at slope 2/3. Keep the surveyed streets and footprints inland,
  // allowing for generalisation of the shore at district scale.
  if(area==='puir')land=pack([[[[-9,-8],[.825,-8],[9,-2.55],[9,8],[-9,8],[-9,-8]]]]);
- if(vershinka.sheets.has(area)){
+ if(vershinka.sheets.has(area)||['nigir','vidanovo'].includes(area)){
   // Inland sheets have no visible ocean at the boundary of the survey.
   land=pack([[[[-360,-360],[360,-360],[360,360],[-360,360]]]])
  }
- if(villageTiles[area]){
+ // Generalised shorelines around the local surveys, schematic dredging pond.
+ if(chlya.sheets.has(area))land=pack(chlyaGround(area));
+ if(inno.sheets.has(area))land=pack(innoGround(area));
+ if(area==='aleevka'||area==='makarovka')land=pack(skiGround(area));
+ if(banks.sheets.has(area)){
+  land=pack(banksGround(area));forests=[];green=[]
+ }else if(villageTiles[area]){
   land=pack(villageTiles[area].land);
   forests=pack(villageTiles[area].wood);
   green=villageTiles[area].trees.map(([x,z,h,k],i)=>({x,z,h,k,i,tree:true,r:h}));
@@ -232,21 +238,24 @@ function prepare(){
   }
  }
  if(area!=='city'&&yards.length)green=green.filter(({x,z,h})=>!yards.some(inside=>inside(x,z,h*.65)));
- if(['red','susanino','polovinka',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area))villageLandscape();
+ if(['red','susanino','polovinka',rightBank.K,rightBank.P].includes(area)||vershinka.sheets.has(area)||mago.sheets.has(area)||strait.sheets.has(area)||chlya.sheets.has(area)||inno.sheets.has(area)||liman.sheets.has(area)||ski.sheets.has(area)||banks.sheets.has(area))villageLandscape();
 }
 function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio||1,1.7,2400/W);
  for(const canvas of [view,fx]){canvas.width=W*ratio;canvas.height=H*ratio;canvas.getContext('2d').setTransform(ratio,0,0,ratio,0,0)}
  if(mode==='expedition')fieldTrip.fit();
+ if(mode==='roads')localTour.fit();
+ if(mode==='village'&&['mago','strait','chlya','inno','ski','liman','banks'].includes(villageRoute?.group))magoView.fit(villageRoute);
  dirty=true;
 }
 function setup(){
  focusHeight=opt.relief&&area==='city'?landscape.height(cam.x,cam.z)*clamp((50-cam.d)/27,0,1):0;
  if(riverFocus!==null)focusHeight=riverFocus;
  midY=H*(W<=700&&!$('panel').hidden&&(selected&&$('panel').dataset.mode==='record'||['coast','village'].includes($('panel').dataset.mode))?.382:.5);
+ if(W<=700&&H<=610&&H>=450&&(ski.sheets.has(area)||liman.sheets.has(area)||banks.sheets.has(area))&&midY<H*.5)midY=H*.411;
  A=Math.cos(cam.a*rad);B=Math.sin(cam.a*rad);S=Math.sin(cam.p*rad);C=Math.cos(cam.p*rad);
  F=Math.max(H*1.02,Math.min(H*1.52,W*1.55));px=F/cam.d;
- night=opts.light===3;twilight=opts.light>=2;winter=opts.weather===2;colors=palette[opts.light];
+ night=opts.light===3;twilight=opts.light>=2;winter=opts.weather===2||skiWinter()||banksWinter();colors=palette[opts.light];
 }
 function project(x,z,y=0){
  y-=focusHeight;
@@ -316,15 +325,16 @@ function base(){
  c.fillStyle=gradient(c,0,H,colors[0],colors[1]);c.fillRect(0,0,W,H);
  c.globalAlpha=night?.27:.84;c.fillStyle=pattern('wave');c.fillRect(0,0,W,H);c.globalAlpha=1;
  if(winter&&area==='city')riverIce();
+ if(winter&&(ski.sheets.has(area)||banks.sheets.has(area)))limanIce();
  const landColor=winter?(night?'#53637a':'#d7dce0'):colors[2];
- if(!land.length){c.fillStyle=landColor;c.fillRect(0,0,W,H)}
+ if(!land.length&&area!=='ice1941'){c.fillStyle=landColor;c.fillRect(0,0,W,H)}
  areas(land,landColor,twilight?'#333e50':'#cab38a',clamp(px*.23,1.5,9));
  areas(forests,winter?(night?'#29354b':'#9aaea8'):colors[3]);
  if(area==='district'){
   for(const p of amurDistrict.border)line(ground(p),'#fff4d679',1.3);
-  for(const p of districtRoutes.road)line(ground(p),'#ffe3bd9e',1);
+  if(mode!=='roads')for(const p of districtRoutes.road)line(ground(p),'#ffe3bd9e',1);
   c.setLineDash([6,5]);
-  for(const r of historicalRoutes)if(r.kind==='water')line(ground(r.points.map(p=>regionPoint(...p))),'#b5ecfe',1.3);
+  if(mode!=='roads')for(const r of historicalRoutes)if(r.kind==='water')line(ground(r.points.map(p=>regionPoint(...p))),'#b5ecfe',1.3);
   c.setLineDash([]);c.restore();return;
  }
  if(vershinka.sheets.has(area)&&opt.relief)mountainContours();
@@ -370,7 +380,7 @@ function base(){
   }
  }
  if(opts.plan&&area==='city'&&planPicture.naturalWidth)planFloor();
- if(twilight)for(const [x,z] of lamps)if(visible(x,z,.5)){
+ if(twilight&&!restoreInnoLight?.lamp.blackout)for(const [x,z] of lamps)if(visible(x,z,.5)){
   const [i,j,k]=project(x,z);glow(c,i,j,Math.min(32,k*.75),'#ffb5635e');
   ellipse(c,i,j,1,.8,'#ffe9b8');
  }
@@ -553,7 +563,7 @@ function tagAt(x,y,name,main=false){
  c.strokeStyle='#151a23a3';c.lineWidth=3.1;c.strokeText(name,x,y);c.fillStyle=main?'#ffe9b8':'#fff';c.fillText(name,x,y);
 }
 function drawSearchArea(){
- if(!selected||!here(selected)||selected.p)return;
+ if(!selected||!here(selected)||selected.p||selected.overviewOnly||area==='ice1941')return;
  const e=selected,[x,z]=placed.get(e),site=e.id==='red-boarding'?[1.02,.52,2.29]:modelForPlace(e.id)?.site;
  const polyline=e.landmarkBoundary||e.landmarkLine||(e===coal?coalArea:null);
  c.setLineDash([6,5]);
@@ -583,27 +593,28 @@ function signage(){
  }
  if(area==='city'&&opts.labels&&opts.approx&&opts.year>=1941&&cam.d>26&&selected?.id!=='airport-1941')
   place(-188.5,-41.04,.04,'Сергеевка · аэродром',byId.get('airport-1941'));
- if(selected&&here(selected)){
+ if(selected&&here(selected)&&!selected.overviewOnly){
   const [x,z]=placed.get(selected);
   const b=buildings.find(b=>b.e===selected&&b.parts&&visibleRecord(b));
   const anchor=b?b.h+.1:.35+(selected.levels||1)*.15;
-  if(b?.ref?.site&&(cam.d<14||b.ref.yard&&cam.d<29)){
+  if(b?.ref?.site&&(area==='ice1941'||cam.d<14||b.ref.yard&&cam.d<29)){
    // Anchor to the actual high point instead of the centre of a long factory.
    const [u,h,v]=b.highPoint;
    const top=b.phases?.findLast(stage=>stage.year<=opts.year)?.maxHeight||h;
-   if(b.ref.yard){
+   if(area==='ice1941'||b.ref.yard||b.ref.key==='village-banks-catch'||b.cutaway&&(mago.stops.has(selected.id)||strait.stops.has(selected.id)||chlya.stops.has(selected.id)||inno.stops.has(selected.id)||liman.stops.has(selected.id)||banks.stops.has(selected.id)||ski.stops.has(selected.id))){
     // Use the top of the projected silhouette, including raised crane arms.
     let ceiling=Infinity;
     for(const f of activeParts(b))if(!f.detail)for(const [x,y,z] of f.p)ceiling=Math.min(ceiling,project(x,z,y)[1]-10);
     if(b.ref.key==='landing'){
      const x=b.x-.29,z=b.z+.11;
      place(x,z,.17,'Гидроаэропорт',selected,true)
-    }else place(b.x,b.z,0,selected.mapLabel||b.ref.title,selected,true,ceiling)
+    }else if(!((b.ref.key==='village-reportroom'||banks.stops.has(selected.id))&&W<=700&&ceiling<158))place(b.x,b.z,0,selected.mapLabel||b.ref.title,selected,true,ceiling)
    }else place(u,v,top+.07,selected.mapLabel||selected.name,selected,true)
   }else place(x,z,anchor,(villageGuide.stops.get(selected.id)?.label||selected.namesByYear?.[opts.year]||selected.mapLabel||selected.name).split(' · ')[0].slice(0,40),selected,true)
  }
  if(area==='district'){
   if(mode==='expedition'){fieldTrip.draw();return}
+  if(mode==='roads'){localTour.draw();return}
   for(const t of [...riverPlaces].sort((a,b)=>Number(b.id==='city')-Number(a.id==='city'))){
    const [x,z]=regionPoint(t.lon,t.lat);
    const [u,v]=project(x,z);
@@ -625,6 +636,7 @@ function signage(){
    if(!opts.buildings||!b.e||!visibleRecord(b)||b.e===selected||!(b.e.year||b.e.visibleFrom)||!valid(b.e)||b.e.registryAddress&&!b.e.archive&&!b.ref?.village||!b.e.p&&!b.e.archive&&!b.ref?.site||b.e.id.startsWith('port')&&!b.ref?.yard)continue;
    if(!opts.approx&&b.approx)continue;
    if(b.ref?.village){
+    if(area==='ice1941'&&(selected||b.e.id==='ski-party-1941'))continue;
     if(cam.d<49)place(b.x,b.z,b.h+.12,b.ref.short,b.e);
     continue
    }
@@ -660,7 +672,7 @@ function render(low=false){
  }
  if(!night&&area!=='district')for(const b of draw)if(!low||cam.d<22||!b.tree)shadow(b);
  // A dashed footprint marks a provisional location even without a selection.
- if(area!=='city'&&area!=='district'&&cam.d<49&&opts.approx){
+ if(area!=='city'&&area!=='district'&&area!=='ice1941'&&cam.d<49&&opts.approx){
   c.save();c.setLineDash([4.3,4.6]);
   for(const b of draw)if((b.ref?.fishery||b.ref?.village)&&b.approx&&b.e!==selected){
    const [w,d,a]=b.ref.site;
@@ -692,7 +704,7 @@ function render(low=false){
  c.fillStyle=gradient(c,0,H*.69,night?'#36476367':opts.weather===1?'#adb6bfaa':winter?'#f5f6f8c7':opts.light===1?'#ffdbb65a':opts.light===0?'#dfedf580':'#a290ab78','#ebd9ce00');
  c.fillRect(0,0,W,H);
  if(!low){c.fillStyle=pattern('grain');c.fillRect(0,0,W,H)}
- if(opts.weather===1){c.fillStyle='#36495e40';c.fillRect(0,0,W,H)}
+ if(opts.weather===1&&!winter){c.fillStyle='#36495e40';c.fillRect(0,0,W,H)}
  signage();
  $('north').firstElementChild.style.transform='rotate('+(-cam.a)+'deg)';
  $('total').textContent=area==='district'?'Николаевский район':'В кадре · '+draw.filter(b=>b.e).length+' из летописи и реестров';
@@ -793,8 +805,8 @@ function animate(t){
    if(twilight)glow(g,rev?u:l,rev?v:m,k*.23,'#ffe9b983');
   }
  }
- if(opts.weather){
-  const snow=opts.weather===2;g.fillStyle='#fff9';g.strokeStyle='#c9d8e56b';g.lineWidth=.85;g.beginPath();
+ if(opts.weather||winter){
+  const snow=winter;g.fillStyle='#fff9';g.strokeStyle='#c9d8e56b';g.lineWidth=.85;g.beginPath();
   for(const [u,v,r] of drops){
    const x=((u+t*.021*(r+.3))%1)*W+(snow?Math.sin(r*87+t)*7:0),y=((v+t*(snow?.075:.68)*(.46+r))%1)*H;
    if(snow)g.fillRect(x,y,1+r*1.7,1+r*1.7);else{g.moveTo(x,y);g.lineTo(x-3,y+8+r*10)}
